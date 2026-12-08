@@ -1,0 +1,43 @@
+/* Identidade visual e variáveis globais do projeto */
+:root {
+  --color-background: #050b18;
+  --color-surface: #0b162b;
+  --color-surface-alt: #142c50;
+  --color-primary: #326bff;
+  --color-accent: #8caeff;
+  --color-text: #f1f5ff;
+}
+
+/* Reset básico para garantir consistência entre navegadores */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Configurações gerais da página */
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: Arial, sans-serif;
+}
+
+/* Garante que a aplicação ocupe toda a altura da tela */
+#root {
+  min-height: 100vh;
+}
+
+/* Mantém imagens responsivas */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Mantém a tipografia consistente nos elementos interativos */
+button,
+input,
+textarea {
+  font: inherit;
+}
