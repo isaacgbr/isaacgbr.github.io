@@ -28,6 +28,11 @@
   padding: 0;
 }
 
+/* Evita deslocamentos ao bloquear a rolagem */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
