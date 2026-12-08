@@ -1,0 +1,344 @@
+/* Estrutura principal da cena */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  min-height: max(760px, 100svh);
+  overflow: hidden;
+
+  background: #000;
+}
+
+/* Ambiente cinematográfico */
+
+.hero-environment {
+  position: absolute;
+  inset: -10%;
+  z-index: -3;
+
+  pointer-events: none;
+}
+
+/* Iluminação ambiental suavizada */
+
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #1b3256 0%,
+    #0e1b30 25%,
+    #060d19 45%,
+    #020408 65%,
+    #000 85%
+  );
+}
+
+/* Iluminação difusa complementar */
+
+.hero-bloom {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 50% 32%,
+    rgba(90, 135, 215, 0.1),
+    transparent 45%
+  );
+
+  filter: blur(70px);
+}
+
+/* Enquadramento da fotografia */
+
+.hero-portrait {
+  position: absolute;
+  top: calc(7% + 40px);
+  left: 0;
+  right: 0;
+  z-index: -1;
+
+  width: min(645px, 85vw);
+  margin-inline: auto;
+
+  pointer-events: none;
+}
+
+.hero-portrait-motion {
+  width: 100%;
+  transform-origin: center 25%;
+}
+
+/* Dissolução natural da fotografia */
+
+.hero-portrait img {
+  width: 100%;
+  height: auto;
+
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 65%,
+    rgba(0, 0, 0, 0.85) 75%,
+    rgba(0, 0, 0, 0.35) 90%,
+    transparent 100%
+  );
+}
+
+/* Integração da fotografia com o ambiente */
+
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 32%,
+    rgba(0, 0, 0, 0.05) 45%,
+    rgba(0, 0, 0, 0.25) 60%,
+    rgba(0, 0, 0, 0.75) 80%,
+    #000 98%
+  );
+
+  pointer-events: none;
+}
+
+/* Escurecimento das extremidades */
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    transparent 30%,
+    rgba(0, 0, 0, 0.2) 60%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* Composição centralizada */
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+
+  min-height: max(760px, 100svh);
+
+  padding: 100px 24px 135px;
+
+  text-align: center;
+}
+
+/* Assinatura com tipografia editorial */
+
+.hero-title {
+  color: #f1ede6;
+
+  font-family: var(--font-heading);
+  font-size: clamp(56px, 6.8vw, 108px);
+  font-weight: 500;
+
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Identificação profissional */
+
+.hero-role {
+  margin-top: 22px;
+
+  color: #b4bfd2;
+
+  font-size: 11px;
+  font-weight: 400;
+
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* Área de ação principal */
+
+.hero-action {
+  margin-top: 34px;
+}
+
+/* Botão minimalista com iluminação interativa */
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 24px;
+  padding: 15px 25px;
+
+  border: 1px solid rgba(132, 153, 189, 0.35);
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  color: #f1f5ff;
+
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: none;
+
+  transition:
+    background 400ms ease,
+    border-color 400ms ease,
+    box-shadow 400ms ease,
+    transform 400ms ease;
+}
+
+.hero-button svg {
+  transition: transform 400ms ease;
+}
+
+.hero-button:hover,
+.hero-button:focus-visible {
+  transform: translateY(-2px);
+
+  background: #203b65;
+  border-color: #8caeff;
+
+  box-shadow: 0 0 28px rgba(50, 107, 255, 0.18);
+}
+
+.hero-button:hover svg,
+.hero-button:focus-visible svg {
+  transform: translate(3px, -3px);
+}
+
+/* Posicionamento das redes profissionais */
+
+.hero-footer {
+  position: absolute;
+  right: 0;
+  bottom: 30px;
+  left: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+  padding: 0 64px;
+
+  pointer-events: none;
+}
+
+/* Redes profissionais */
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  pointer-events: auto;
+}
+
+.hero-socials a {
+  display: inline-flex;
+
+  color: #8494af;
+
+  transition:
+    color 300ms ease,
+    transform 300ms ease,
+    filter 300ms ease;
+}
+
+.hero-socials a:hover,
+.hero-socials a:focus-visible {
+  color: #f1f5ff;
+
+  transform: translateY(-4px);
+
+  filter: drop-shadow(
+    0 0 8px rgba(140, 174, 255, 0.4)
+  );
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: max(680px, 100svh);
+  }
+
+  .hero-portrait {
+    top: 15%;
+    width: min(450px, 94vw);
+  }
+
+  .hero-content {
+    min-height: max(680px, 100svh);
+
+    padding-bottom: 125px;
+  }
+
+  .hero-title {
+    font-size: clamp(48px, 11vw, 78px);
+  }
+
+  .hero-role {
+    margin-top: 18px;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .hero-action {
+    margin-top: 28px;
+  }
+
+  .hero-button {
+    padding: 13px 22px;
+  }
+
+  .hero-footer {
+    bottom: 24px;
+    padding: 0 24px;
+  }
+
+  .hero-socials {
+    gap: 16px;
+  }
+}
+
+/* Acessibilidade para movimentos reduzidos */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::before,
+  .hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-button:hover,
+  .hero-button:focus-visible,
+  .hero-button:hover svg,
+  .hero-button:focus-visible svg,
+  .hero-socials a:hover,
+  .hero-socials a:focus-visible {
+    transform: none;
+  }
+}

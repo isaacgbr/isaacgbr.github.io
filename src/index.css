@@ -1,43 +1,72 @@
-/* Identidade visual e variáveis globais do projeto */
+/* Importação local das fontes do portfólio */
+
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/inter';
+
+/* Identidade visual e tipográfica */
+
 :root {
   --color-background: #050b18;
   --color-surface: #0b162b;
   --color-surface-alt: #142c50;
+
   --color-primary: #326bff;
   --color-accent: #8caeff;
+
   --color-text: #f1f5ff;
+  --color-text-muted: #a3b2ca;
+
+  --font-heading: 'Cormorant Garamond Variable', Georgia, serif;
+  --font-body: 'Inter Variable', sans-serif;
 }
 
-/* Reset básico para garantir consistência entre navegadores */
+/* Normalização global */
+
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
-/* Configurações gerais da página */
 body {
   min-width: 320px;
   min-height: 100vh;
-  background-color: var(--color-background);
+
+  background: var(--color-background);
   color: var(--color-text);
-  font-family: Arial, sans-serif;
+
+  font-family: var(--font-body);
+
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Garante que a aplicação ocupe toda a altura da tela */
 #root {
   min-height: 100vh;
 }
 
-/* Mantém imagens responsivas */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
 img {
   display: block;
   max-width: 100%;
 }
 
-/* Mantém a tipografia consistente nos elementos interativos */
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 5px;
 }

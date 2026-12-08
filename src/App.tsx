@@ -1,12 +1,17 @@
+import Header from "./components/Header";
+import HeroScene from "./scenes/HeroScene";
+
 /**
- * Componente principal do portfólio.
- * Responsável por organizar as seções da Landing Page.
+ * Organiza a navegação e as cenas do portfólio.
  */
 export default function App() {
   return (
-    <main>
-      <h1>Isaac Gabriel</h1>
-      <p>Desenvolvedor Web</p>
-    </main>
+    <>
+      <Header />
+
+      <main>
+        <HeroScene />
+      </main>
+    </>
   );
 }
