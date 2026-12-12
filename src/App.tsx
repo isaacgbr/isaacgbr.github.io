@@ -1,5 +1,6 @@
 import Header from "./components/Header";
 import HeroScene from "./scenes/HeroScene";
+import AboutScene from "./scenes/AboutScene";
 import ProjectsScene from "./scenes/ProjectsScene";
 
 /**
@@ -12,6 +13,7 @@ export default function App() {
 
       <main>
         <HeroScene />
+        <AboutScene />
         <ProjectsScene />
       </main>
     </>

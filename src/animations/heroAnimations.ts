@@ -1,8 +1,11 @@
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Controla a abertura cinematográfica por sombras,
- * iluminação e revelação progressiva da identidade.
+ * Controla a abertura cinematográfica e a transição
+ * entre a apresentação e a seção Sobre mim.
  */
 export function createHeroAnimations(container: HTMLElement) {
   const select = gsap.utils.selector(container);
@@ -17,10 +20,11 @@ export function createHeroAnimations(container: HTMLElement) {
     (context) => {
       const { desktop, reduced } = context.conditions!;
 
-      // Respeita a preferência por movimentos reduzidos.
       if (reduced) return;
 
       const portrait = select(".hero-portrait-motion");
+      const portraitWrapper = select(".hero-portrait");
+
       const environment = select(".hero-environment");
       const ambient = select(".hero-ambient");
       const bloom = select(".hero-bloom");
@@ -30,9 +34,11 @@ export function createHeroAnimations(container: HTMLElement) {
       const action = select(".hero-action");
       const footer = select(".hero-footer");
 
+      const content = select(".hero-content");
+
       const header = document.querySelector(".header");
 
-      // Estado inicial: escuridão absoluta.
+      // Estado inicial da abertura.
       gsap.set(portrait, {
         opacity: 0,
         filter: "brightness(0.15) saturate(0.5)",
@@ -42,7 +48,6 @@ export function createHeroAnimations(container: HTMLElement) {
         opacity: 0,
       });
 
-      // Prepara a revelação progressiva da assinatura.
       gsap.set(title, {
         opacity: 0,
         y: 10,
@@ -66,7 +71,7 @@ export function createHeroAnimations(container: HTMLElement) {
         });
       }
 
-      // Abertura cinematográfica sem aproximação de câmera.
+      // Preserva a abertura cinematográfica aprovada.
       const intro = gsap.timeline({
         defaults: {
           ease: "power3.out",
@@ -74,8 +79,6 @@ export function createHeroAnimations(container: HTMLElement) {
       });
 
       intro
-
-        // A fotografia emerge naturalmente das sombras.
         .to(
           portrait,
           {
@@ -85,8 +88,6 @@ export function createHeroAnimations(container: HTMLElement) {
           },
           0.2,
         )
-
-        // Revela gradualmente os detalhes do rosto.
         .to(
           portrait,
           {
@@ -96,8 +97,6 @@ export function createHeroAnimations(container: HTMLElement) {
           },
           0.2,
         )
-
-        // Apresenta o nome através de uma máscara suave.
         .to(
           title,
           {
@@ -109,8 +108,6 @@ export function createHeroAnimations(container: HTMLElement) {
           },
           0.7,
         )
-
-        // A atmosfera azul ganha presença ao fundo.
         .to(
           ambient,
           {
@@ -120,7 +117,6 @@ export function createHeroAnimations(container: HTMLElement) {
           },
           1.1,
         )
-
         .to(
           bloom,
           {
@@ -130,8 +126,6 @@ export function createHeroAnimations(container: HTMLElement) {
           },
           1.2,
         )
-
-        // Sincroniza a iluminação final do retrato.
         .to(
           portrait,
           {
@@ -141,8 +135,6 @@ export function createHeroAnimations(container: HTMLElement) {
           },
           1.3,
         )
-
-        // Apresenta a identificação profissional.
         .to(
           role,
           {
@@ -152,8 +144,6 @@ export function createHeroAnimations(container: HTMLElement) {
           },
           1.35,
         )
-
-        // Revela a ação principal.
         .to(
           action,
           {
@@ -163,8 +153,6 @@ export function createHeroAnimations(container: HTMLElement) {
           },
           1.6,
         )
-
-        // Finaliza a composição inferior.
         .to(
           footer,
           {
@@ -175,7 +163,6 @@ export function createHeroAnimations(container: HTMLElement) {
           1.6,
         );
 
-      // Integra a navegação superior à abertura.
       if (header) {
         intro.to(
           header,
@@ -188,7 +175,6 @@ export function createHeroAnimations(container: HTMLElement) {
         );
       }
 
-      // Permite acesso imediato pela navegação com teclado.
       function finishIntro() {
         if (intro.progress() < 1) {
           intro.progress(1);
@@ -197,6 +183,55 @@ export function createHeroAnimations(container: HTMLElement) {
 
       container.addEventListener("focusin", finishIntro);
       header?.addEventListener("focusin", finishIntro);
+
+      // Saída cinematográfica vinculada à rolagem.
+      // Utiliza elementos externos à animação de abertura
+      // para evitar conflitos entre as duas timelines.
+      const exit = gsap.timeline({
+        defaults: {
+          ease: "none",
+        },
+
+        scrollTrigger: {
+          trigger: container,
+          start: "top top",
+          end: "bottom 25%",
+          scrub: 0.8,
+
+          onEnter: finishIntro,
+        },
+      });
+
+      exit
+        .to(
+          portraitWrapper,
+          {
+            scale: desktop ? 0.94 : 0.97,
+            y: desktop ? -45 : -20,
+            opacity: 0,
+            duration: 1,
+          },
+          0,
+        )
+        .to(
+          content,
+          {
+            y: -45,
+            opacity: 0,
+            clipPath: "inset(0% 0% 100% 0%)",
+            duration: 0.85,
+          },
+          0.15,
+        )
+        .to(
+          environment,
+          {
+            scale: 1.08,
+            opacity: 0.35,
+            duration: 1,
+          },
+          0,
+        );
 
       // Movimento ambiental discreto após a abertura.
       const lightX = gsap.quickTo(environment, "x", {
@@ -211,6 +246,10 @@ export function createHeroAnimations(container: HTMLElement) {
 
       function handlePointerMove(event: PointerEvent) {
         if (!desktop || intro.isActive()) return;
+
+        if ((exit.scrollTrigger?.progress ?? 0) > 0) {
+          return;
+        }
 
         const bounds = container.getBoundingClientRect();
 
@@ -233,7 +272,7 @@ export function createHeroAnimations(container: HTMLElement) {
         container.addEventListener("pointerleave", handlePointerLeave);
       }
 
-      // Remove os eventos ao desmontar a cena.
+      // Limpeza dos eventos ao desmontar a cena.
       return () => {
         container.removeEventListener("focusin", finishIntro);
 
