@@ -20,7 +20,7 @@ export default function Header() {
 
         <nav className="header-nav" aria-label="Navegação principal">
           <a href="#projetos">Projetos</a>
-          <a href="#tecnologias">Tecnologias</a>
+          <a href="#desenvolvimento">Tecnologias</a>
           <a href="#contato">Contato</a>
         </nav>
 

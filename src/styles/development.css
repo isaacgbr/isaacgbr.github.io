@@ -1,0 +1,1408 @@
+/* ==================================================
+   ESTRUTURA E AMBIENTE
+================================================== */
+
+.immersive-development {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #f1ede6;
+  font-family: var(--font-body);
+}
+
+.immersive-development--active {
+  height: 100svh;
+  min-height: 720px;
+}
+
+.immersive-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #101e35 0%,
+    #070e1b 35%,
+    #020408 70%,
+    #000 100%
+  );
+}
+
+.immersive-world {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.immersive-world canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.immersive-world-vignette {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at center,
+    transparent 20%,
+    rgba(0, 0, 0, 0.08) 45%,
+    rgba(0, 0, 0, 0.35) 85%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+}
+
+.immersive-content {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+}
+
+/* ==================================================
+   INTRODUÇÃO
+================================================== */
+
+.immersive-introduction {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.immersive-introduction h2 {
+  margin: 0;
+
+  color: #f1ede6;
+
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 4.8vw, 84px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+/* ==================================================
+   CAPÍTULOS
+================================================== */
+
+.immersive-chapter {
+  position: absolute;
+  inset: 70px 6% 30px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  width: min(88%, 1320px);
+  margin: 0 auto;
+
+  will-change: transform, opacity;
+}
+
+.immersive-heading {
+  flex-shrink: 0;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.immersive-chapter-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  color: #8caeff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.immersive-chapter-index i {
+  width: 28px;
+  height: 1px;
+  background: #526f99;
+}
+
+.immersive-heading h2 {
+  margin: 10px 0 0;
+
+  color: #f1ede6;
+
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 4.5vw, 74px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+/* Competências */
+
+.immersive-competencies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px 16px;
+
+  margin: 12px 0 0;
+  padding: 0;
+
+  list-style: none;
+
+  color: #b0bed2;
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.immersive-competencies li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.immersive-competencies
+li:not(:first-child)::before {
+  content: "";
+
+  width: 4px;
+  height: 4px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #8caeff;
+}
+
+.immersive-stage {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* ==================================================
+   JANELAS E EDITORES
+================================================== */
+
+.immersive-window {
+  position: relative;
+
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid #304563;
+  border-radius: 10px;
+
+  background: #0a1220;
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.5),
+    0 0 45px rgba(50, 107, 255, 0.035);
+}
+
+.immersive-window-bar {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  min-height: 36px;
+  padding: 8px 14px;
+
+  border-bottom: 1px solid #26374e;
+
+  background: #111d2d;
+  color: #b0c0d8;
+
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.immersive-window-bar small {
+  margin-left: auto;
+  color: #8ca0bd;
+  font-size: 10px;
+}
+
+.immersive-window-dots {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.immersive-window-dots i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #6d829d;
+}
+
+.immersive-window-dots i:first-child {
+  background: #b77a7a;
+}
+
+.immersive-window-dots i:nth-child(2) {
+  background: #bca273;
+}
+
+.immersive-window-dots i:last-child {
+  background: #79a58e;
+}
+
+/* Código */
+
+.immersive-code {
+  box-sizing: border-box;
+
+  height: auto;
+  min-height: 0;
+
+  padding: 12px 14px;
+
+  overflow: visible;
+
+  font-family:
+    "Cascadia Code",
+    Consolas,
+    monospace;
+
+  font-size: clamp(11px, 0.9vw, 13px);
+  line-height: 1.4;
+}
+
+.immersive-code-line {
+  display: flex;
+  align-items: baseline;
+
+  gap: 10px;
+  min-height: 1.4em;
+}
+
+.immersive-line-number {
+  width: 20px;
+
+  flex-shrink: 0;
+
+  color: #71849e;
+
+  text-align: right;
+  user-select: none;
+}
+
+.immersive-code-line code {
+  min-width: 0;
+
+  color: #c8d9ef;
+
+  font-family: inherit;
+  font-size: inherit;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.syntax-keyword {
+  color: #c3a5ed;
+}
+
+.syntax-string {
+  color: #91cbb3;
+}
+
+.syntax-number {
+  color: #e1b88b;
+}
+
+.syntax-punctuation {
+  color: #83a9ed;
+}
+
+.immersive-code-cursor {
+  display: inline-block;
+
+  width: 2px;
+  height: 12px;
+
+  margin-left: 2px;
+
+  background: #8caeff;
+
+  animation: immersive-cursor 900ms infinite;
+}
+
+@keyframes immersive-cursor {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ==================================================
+   FRONTEND
+================================================== */
+
+.immersive-frontend {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    48px
+    minmax(0, 1fr);
+
+  align-items: stretch;
+
+  perspective: 1400px;
+}
+
+.frontend-editor,
+.frontend-preview {
+  transform-origin: center;
+}
+
+.frontend-connection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #8caeff;
+}
+
+.frontend-connection > div {
+  width: 24px;
+  height: 1px;
+
+  background: #8caeff;
+
+  transform-origin: left;
+}
+
+.immersive-application {
+  min-height: 100%;
+  background: #0b1422;
+}
+
+.application-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 18px;
+
+  border-bottom: 1px solid #26374e;
+}
+
+.application-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: #a7c4f5;
+}
+
+.application-brand strong {
+  color: #e8edf6;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.application-header > span {
+  color: #8ca0bd;
+  font-size: 11px;
+}
+
+.application-body {
+  padding: 18px;
+}
+
+.application-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+}
+
+.application-title h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.application-title > span {
+  color: #9baec8;
+  font-size: 11px;
+}
+
+.application-project {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  padding: 11px 0;
+
+  border-top: 1px solid #22324a;
+}
+
+.application-project-icon {
+  display: grid;
+  flex-shrink: 0;
+
+  width: 35px;
+  height: 35px;
+
+  place-items: center;
+
+  border: 1px solid #314766;
+  border-radius: 7px;
+
+  background: #122039;
+  color: #8caeff;
+}
+
+.application-project strong,
+.application-project small {
+  display: block;
+}
+
+.application-project strong {
+  color: #e5edf9;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.application-project small {
+  margin-top: 4px;
+  color: #9baec8;
+  font-size: 11px;
+}
+
+.application-status {
+  margin-left: auto;
+  color: #8cbba6;
+  font-size: 10px;
+}
+
+/* ==================================================
+   BACKEND
+================================================== */
+
+.immersive-backend {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.backend-flow {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto;
+}
+
+.backend-flow-track {
+  position: absolute;
+
+  top: 17px;
+  right: 12.5%;
+  left: 12.5%;
+
+  height: 1px;
+
+  background: #263b59;
+}
+
+.backend-flow-track > div {
+  height: 100%;
+
+  background: #8caeff;
+  box-shadow: 0 0 12px #326bff;
+
+  transform-origin: left;
+}
+
+.backend-node {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 5px;
+
+  color: #8497b1;
+}
+
+.backend-node-marker {
+  display: grid;
+
+  width: 34px;
+  height: 34px;
+
+  margin-bottom: 2px;
+
+  place-items: center;
+
+  border: 1px solid #304563;
+  border-radius: 50%;
+
+  background: #0a1220;
+
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.backend-node strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.backend-node small {
+  font-size: 11px;
+}
+
+.backend-node--active {
+  color: #d9e7ff;
+}
+
+.backend-node--active .backend-node-marker {
+  border-color: #8caeff;
+
+  background: #172b49;
+  color: #a9c7ff;
+
+  box-shadow:
+    0 0 20px rgba(50, 107, 255, 0.18);
+}
+
+.backend-workspace {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0.9fr);
+
+  gap: 20px;
+
+  align-items: stretch;
+}
+
+.backend-response-status {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 10px 16px;
+
+  border-bottom: 1px solid #22324a;
+
+  color: #a3b2ca;
+
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.backend-response-status strong {
+  color: #83c8a7;
+  font-weight: 500;
+}
+
+/* ==================================================
+   BANCO DE DADOS
+================================================== */
+
+.immersive-database {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.2fr);
+
+  align-items: center;
+
+  gap: 22px;
+}
+
+.database-visualization {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.database-tables {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.immersive-data-table {
+  min-width: 0;
+  flex: 1;
+
+  overflow: hidden;
+
+  border: 1px solid #304563;
+  border-radius: 8px;
+
+  background: #0b1524;
+}
+
+.data-table-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+  padding: 12px;
+
+  border-bottom: 1px solid #304563;
+
+  background: #142239;
+  color: #9ab9eb;
+}
+
+.data-table-heading strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.immersive-data-table table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-family: monospace;
+  font-size: 11px;
+
+  text-align: left;
+}
+
+.immersive-data-table th,
+.immersive-data-table td {
+  padding: 10px 7px;
+
+  border-bottom: 1px solid #22324a;
+
+  overflow-wrap: anywhere;
+}
+
+.immersive-data-table th {
+  color: #9aacc5;
+  font-weight: 400;
+}
+
+.immersive-data-table td {
+  color: #c5d7f1;
+}
+
+.immersive-data-table
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.database-relationship {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  gap: 4px;
+  padding: 0 5px;
+
+  color: #8caeff;
+
+  font-family: monospace;
+  font-size: 10px;
+}
+
+.database-relationship > div {
+  width: 24px;
+  height: 1px;
+
+  background: #304563;
+}
+
+.database-relationship i {
+  display: block;
+
+  height: 100%;
+
+  background: #8caeff;
+
+  box-shadow: 0 0 10px #326bff;
+
+  transform-origin: left;
+}
+
+.database-query {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+  padding: 15px;
+
+  border: 1px solid #263b59;
+  border-radius: 7px;
+
+  background: #0b1524;
+}
+
+.database-query > span {
+  color: #9aacc5;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.database-query code {
+  color: #b8cce8;
+
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.database-query code b {
+  color: #c3a5ed;
+  font-weight: 500;
+}
+
+.database-query small {
+  color: #83c8a7;
+  font-size: 11px;
+}
+
+/* ==================================================
+   IA E FERRAMENTAS
+================================================== */
+
+.immersive-tools {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+
+  align-items: center;
+
+  gap: 36px;
+}
+
+.terminal-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 13px;
+
+  min-height: 250px;
+  padding: 18px;
+}
+
+.terminal-command {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.terminal-command code {
+  color: #c0d6f5;
+  overflow-wrap: anywhere;
+}
+
+.terminal-command > span {
+  color: #83c8a7;
+  font-size: 11px;
+}
+
+.tools-workflow {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.workflow-step {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+  padding: 8px 0;
+
+  border-bottom: 1px solid #263b59;
+}
+
+.workflow-icon {
+  display: grid;
+  flex-shrink: 0;
+
+  width: 39px;
+  height: 39px;
+
+  place-items: center;
+
+  border: 1px solid #304563;
+  border-radius: 8px;
+
+  background: #122039;
+  color: #a4c3f5;
+}
+
+.workflow-step > span {
+  color: #e1eaf8;
+  font-size: 13px;
+}
+
+.workflow-check {
+  flex-shrink: 0;
+
+  margin-left: auto;
+
+  color: #83c8a7;
+}
+
+/* ==================================================
+   TECNOLOGIAS
+================================================== */
+
+.immersive-technologies {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px 28px;
+
+  width: min(100%, 1150px);
+
+  margin: 20px auto 0;
+  padding-top: 16px;
+
+  border-top:
+    1px solid rgba(140, 174, 255, 0.18);
+}
+
+.immersive-technology {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 13px;
+
+  min-width: 0;
+}
+
+.immersive-technology img {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  object-fit: contain;
+}
+
+.immersive-monochrome {
+  filter: brightness(0) invert(1);
+}
+
+.immersive-technology-symbol {
+  display: grid;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  place-items: center;
+
+  color: #a3c2f7;
+
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.immersive-technology h3 {
+  margin: 0 0 4px;
+
+  color: #e5edf8;
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.immersive-technology p {
+  margin: 0;
+
+  color: #b0bed2;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.immersive-demo-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  margin-top: 12px;
+
+  color: #8294b1;
+
+  font-size: 10px;
+}
+
+/* ==================================================
+   PROGRESSO
+================================================== */
+
+.immersive-progress {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 2px;
+
+  background: #101b2c;
+}
+
+.immersive-progress > div {
+  height: 100%;
+
+  background: #8caeff;
+
+  transform-origin: left;
+}
+
+/* ==================================================
+   DESKTOP
+================================================== */
+
+@media (min-width: 1000px) {
+  .immersive-introduction h2 {
+    white-space: nowrap;
+  }
+}
+
+/* ==================================================
+   TELAS COM MENOR ALTURA
+================================================== */
+
+@media (max-height: 850px) and (min-width: 1000px) {
+  .immersive-development--active
+  .immersive-chapter {
+    inset: 55px 6% 18px;
+  }
+
+  .immersive-development--active
+  .immersive-heading {
+    margin-bottom: 14px;
+  }
+
+  .immersive-development--active
+  .immersive-heading h2 {
+    font-size: clamp(38px, 4vw, 60px);
+  }
+
+  .immersive-competencies {
+    margin-top: 9px;
+    font-size: 12px;
+  }
+
+  .immersive-development--active
+  .immersive-code {
+    padding: 10px 12px;
+
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .immersive-development--active
+  .immersive-code-line {
+    min-height: 1.35em;
+  }
+
+  .immersive-development--active
+  .immersive-technologies {
+    gap: 12px 24px;
+
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+
+  .immersive-development--active
+  .immersive-technology p {
+    font-size: 11px;
+  }
+
+  .immersive-development--active
+  .immersive-demo-label {
+    margin-top: 9px;
+  }
+
+  .immersive-development--active
+  .terminal-content {
+    min-height: 230px;
+    gap: 11px;
+  }
+
+  .immersive-development--active
+  .backend-flow {
+    margin-bottom: 0;
+  }
+
+  .immersive-development--active
+  .immersive-backend {
+    gap: 12px;
+  }
+}
+
+/* ==================================================
+   EXPERIÊNCIA ESTÁTICA
+================================================== */
+
+.immersive-development--static {
+  min-height: 100svh;
+  padding: 70px 6%;
+}
+
+.immersive-static-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 90px;
+}
+
+.immersive-static-content
+.immersive-introduction {
+  position: relative;
+  inset: auto;
+
+  min-height: 50svh;
+  padding: 20px 0;
+}
+
+.immersive-static-content
+.immersive-chapter {
+  position: relative;
+  inset: auto;
+
+  width: 100%;
+  margin: 0;
+}
+
+.immersive-static-content
+.immersive-code {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+
+/* ==================================================
+   TABLETS E MOBILE
+================================================== */
+
+@media (max-width: 999px) {
+  .immersive-introduction h2 {
+    font-size: clamp(32px, 7vw, 65px);
+    white-space: normal;
+  }
+
+  .immersive-heading h2 {
+    font-size: clamp(40px, 8vw, 72px);
+  }
+
+  .immersive-competencies {
+    font-size: 12px;
+    gap: 8px 12px;
+  }
+
+  .immersive-competencies li::before {
+    display: none;
+  }
+
+  .immersive-frontend,
+  .backend-workspace,
+  .immersive-database,
+  .immersive-tools {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .frontend-connection {
+    transform: rotate(90deg);
+    padding: 8px;
+  }
+
+  .immersive-technologies {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 22px 18px;
+  }
+
+  .immersive-code {
+    font-size: 12px;
+  }
+
+  .backend-node strong {
+    font-size: 11px;
+  }
+
+  .backend-node small {
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .database-tables {
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 10px;
+  }
+
+  .database-relationship {
+    justify-content: center;
+
+    transform: rotate(90deg);
+
+    margin: 20px 0;
+  }
+
+  .immersive-data-table table {
+    font-size: 12px;
+  }
+
+  .terminal-content {
+    min-height: 230px;
+  }
+
+  .immersive-static-content {
+    gap: 75px;
+  }
+}
+
+@media (max-width: 480px) {
+  .immersive-development--static {
+    padding: 50px 5%;
+  }
+
+  .immersive-technologies {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .immersive-competencies {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .application-body {
+    padding: 15px;
+  }
+
+  .application-title h3 {
+    font-size: 18px;
+  }
+
+  .application-status {
+    max-width: 75px;
+    text-align: right;
+  }
+
+  .immersive-window-bar {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .immersive-window-bar small {
+    display: none;
+  }
+
+  .immersive-code {
+    padding: 13px 8px;
+    font-size: 11px;
+  }
+
+  .immersive-code-line {
+    gap: 8px;
+  }
+
+  .immersive-line-number {
+    width: 17px;
+  }
+
+  .backend-node small {
+    font-size: 9px;
+  }
+
+  .terminal-content {
+    padding: 16px;
+  }
+
+  .terminal-command {
+    font-size: 11px;
+  }
+}
+
+/* ==================================================
+   ACESSIBILIDADE
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .immersive-code-cursor {
+    animation: none;
+  }
+
+  .immersive-chapter,
+  .immersive-introduction {
+    will-change: auto;
+  }
+}
+
+/* Refinamentos finais — Cena 03 */
+
+.immersive-heading h2 {
+  margin-top: 0;
+}
+
+.immersive-custom-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  color: #a3c2f7;
+}
+
+.immersive-demo-label {
+  margin-top: 28px;
+  font-size: 11px;
+}
+
+.immersive-development--active .immersive-chapter {
+  justify-content: flex-start;
+  inset: 0 6%;
+  padding-top: 14vh;
+  padding-bottom: 70px;
+}
+
+.immersive-development--active .immersive-heading {
+  margin-bottom: 24px;
+}
+
+.immersive-development--active .immersive-demo-label {
+  position: absolute;
+  bottom: 5vh;
+  left: 0;
+  right: 0;
+  margin: 0;
+}
+
+@media (max-height: 850px) and (min-width: 1000px) {
+  .immersive-development--active .immersive-chapter {
+    padding-top: 11vh;
+  }
+
+  .immersive-development--active .immersive-heading {
+    margin-bottom: 18px;
+  }
+
+  .immersive-development--active .immersive-demo-label {
+    bottom: 3vh;
+  }
+}
+
+/* Ajuste final de posicionamento */
+
+.immersive-development--active .immersive-chapter {
+  padding-top: 10vh;
+}
+
+@media (max-height: 850px) and (min-width: 1000px) {
+  .immersive-development--active .immersive-chapter {
+    padding-top: 7vh;
+  }
+}
+
+/* Espaçamento entre título e competências */
+
+.immersive-development--active .immersive-competencies {
+  margin-top: 24px;
+}
+
+.immersive-development--active .immersive-heading {
+  margin-bottom: 28px;
+}
+
+/* Refinamentos das demonstrações técnicas */
+
+.backend-flow {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.backend-flow-track {
+  left: 10%;
+  right: 10%;
+}
+
+.database-query-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #263b59;
+}
+
+.database-query-results > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: monospace;
+  font-size: 11px;
+  color: #b8cce8;
+}
+
+.database-query-results > div span:last-child {
+  color: #83c8a7;
+}
