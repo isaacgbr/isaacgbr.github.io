@@ -1,0 +1,169 @@
+/* ==================================================
+   AMBIENTE ESPACIAL GLOBAL
+================================================== */
+
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+.global-space-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #1b3254 0%,
+    #0c192d 30%,
+    #03070e 65%,
+    #000 100%
+  );
+}
+
+.global-space-background canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.global-space-vignette {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    transparent 25%,
+    rgba(0, 0, 0, 0.08) 50%,
+    rgba(0, 0, 0, 0.35) 85%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+/* ==================================================
+   INTEGRAÇÃO DAS CENAS
+================================================== */
+
+#root .hero,
+#root .about-scene,
+#root .immersive-development,
+#root .projects-scene,
+#root .contact-scene {
+  background: transparent;
+}
+
+#root .hero-ambient,
+#root .hero-bloom,
+#root .about-environment,
+#root .immersive-background,
+#root .projects-environment,
+#root .contact-environment {
+  background: transparent;
+}
+
+/* Integração do retrato com o cenário global */
+
+#root .hero-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 32%,
+    rgba(0, 0, 0, 0.05) 45%,
+    rgba(0, 0, 0, 0.18) 60%,
+    rgba(0, 0, 0, 0.28) 80%,
+    transparent 100%
+  );
+}
+
+#root .hero-vignette {
+  background: transparent;
+}
+
+/* ==================================================
+   APRESENTAÇÃO INDIVIDUAL DOS PROJETOS
+================================================== */
+
+#root .showcase-environment {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #1b3254 0%,
+    #0c192d 30%,
+    #03070e 65%,
+    #000 100%
+  );
+}
+
+#root .showcase-environment::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(1px 1px at 23px 45px, #a5bce0 80%, transparent),
+    radial-gradient(1px 1px at 97px 126px, #7189ad 80%, transparent),
+    radial-gradient(1px 1px at 175px 62px, #d1def5 80%, transparent),
+    radial-gradient(1px 1px at 210px 190px, #839dc4 80%, transparent);
+
+  background-size:
+    173px 151px,
+    217px 189px,
+    269px 227px,
+    313px 271px;
+
+  opacity: 0.75;
+}
+
+#root .showcase-environment::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(1.5px 1.5px at 72px 83px, #dce8ff 70%, transparent),
+    radial-gradient(1px 1px at 193px 215px, #a8c5f5 80%, transparent);
+
+  background-size:
+    287px 247px,
+    363px 279px;
+
+  opacity: 0.8;
+}
+
+/* Refinamento cinematográfico da apresentação */
+
+.global-space-background canvas {
+  mask-image: radial-gradient(
+    ellipse at 50% 38%,
+    rgba(0, 0, 0, var(--space-center-opacity, 0.45)) 0%,
+    rgba(0, 0, 0, var(--space-center-opacity, 0.45)) 12%,
+    #000 48%
+  );
+}
+
+#root .hero-bloom {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(90, 135, 215, 0.09),
+    transparent 48%
+  );
+}
+
+#root .hero-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 35%,
+    rgba(2, 4, 8, 0.05) 45%,
+    rgba(2, 4, 8, 0.2) 60%,
+    rgba(2, 4, 8, 0.5) 78%,
+    rgba(2, 4, 8, 0.25) 90%,
+    transparent 100%
+  );
+}

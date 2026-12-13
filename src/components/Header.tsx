@@ -1,11 +1,7 @@
-import { ArrowUpRight } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
 import "../styles/header.css";
 
-/**
- * Apresenta a identidade visual e a navegação
- * principal entre as cenas do portfólio.
- */
 export default function Header() {
   return (
     <header className="header">
@@ -19,15 +15,33 @@ export default function Header() {
         </a>
 
         <nav className="header-nav" aria-label="Navegação principal">
-          <a href="#projetos">Projetos</a>
+          <a href="#sobre">Sobre mim</a>
           <a href="#desenvolvimento">Tecnologias</a>
+          <a href="#projetos">Projetos</a>
           <a href="#contato">Contato</a>
         </nav>
 
-        <a href="#contato" className="header-resume">
-          Currículo
-          <ArrowUpRight size={16} />
-        </a>
+        <div className="header-socials">
+          <a
+            href="https://github.com/isaacgbr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <FaGithub size={20} />
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/isaacgbr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <FaLinkedin size={19} />
+          </a>
+        </div>
       </div>
     </header>
   );

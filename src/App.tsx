@@ -1,15 +1,26 @@
+import { useEffect } from "react";
+
 import Header from "./components/Header";
+import SpaceBackground from "./components/SpaceBackground";
 import HeroScene from "./scenes/HeroScene";
 import AboutScene from "./scenes/AboutScene";
 import DevelopmentScene from "./scenes/DevelopmentScene";
 import ProjectsScene from "./scenes/ProjectsScene";
 
-/**
- * Organiza a navegação e as cenas do portfólio.
- */
+import { createSceneTransition } from "./animations/sceneTransition";
+
+import "./styles/space-atmosphere.css";
+import "./styles/scene-transition.css";
+
 export default function App() {
+  useEffect(() => {
+    return createSceneTransition();
+  }, []);
+
   return (
     <>
+      <SpaceBackground />
+
       <Header />
 
       <main>
@@ -18,6 +29,8 @@ export default function App() {
         <DevelopmentScene />
         <ProjectsScene />
       </main>
+
+      <div className="scene-transition" aria-hidden="true" />
     </>
   );
 }

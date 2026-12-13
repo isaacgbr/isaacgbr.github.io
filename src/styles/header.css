@@ -1,11 +1,10 @@
-/* Estrutura principal da navegação */
+/* Estrutura principal */
 
 .header {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 100;
-
   width: 100%;
 }
 
@@ -15,7 +14,6 @@
   align-items: center;
 
   max-width: 1600px;
-
   margin: 0 auto;
   padding: 28px 64px;
 }
@@ -26,7 +24,6 @@
   width: fit-content;
 
   color: #f1f5ff;
-
   font-size: 32px;
   font-weight: 800;
   letter-spacing: -2px;
@@ -49,7 +46,6 @@
 
 .header-logo:hover span {
   color: #8caeff;
-
   text-shadow: 0 0 16px rgba(140, 174, 255, 0.7);
 }
 
@@ -63,12 +59,10 @@
 
 .header-nav a {
   position: relative;
-
   display: inline-block;
   padding: 8px 0;
 
   color: #aab6ca;
-
   font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.2px;
@@ -79,8 +73,6 @@
     transform 350ms ease,
     text-shadow 350ms ease;
 }
-
-/* Sublinhado animado */
 
 .header-nav a::after {
   position: absolute;
@@ -97,8 +89,7 @@
     transparent
   );
 
-  content: '';
-
+  content: "";
   opacity: 0;
   transform: scaleX(0);
   transform-origin: center;
@@ -111,9 +102,7 @@
 .header-nav a:hover,
 .header-nav a:focus-visible {
   color: #fff;
-
   transform: translateY(-2px);
-
   text-shadow: 0 0 20px rgba(140, 174, 255, 0.35);
 }
 
@@ -123,59 +112,47 @@
   transform: scaleX(1);
 }
 
-/* Acesso ao currículo */
+/* Redes profissionais */
 
-.header-resume {
-  display: inline-flex;
+.header-socials {
+  display: flex;
   align-items: center;
   justify-self: end;
+  gap: 22px;
+}
 
-  gap: 12px;
-  padding: 11px 20px;
+.header-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-  border: 1px solid rgba(132, 153, 189, 0.35);
-  border-radius: 100px;
+  width: 36px;
+  height: 36px;
 
-  background: rgba(255, 255, 255, 0.025);
-
-  color: #f1f5ff;
-
-  font-size: 12px;
-  font-weight: 400;
+  color: #aab6ca;
   text-decoration: none;
 
   transition:
-    background 400ms ease,
-    border-color 400ms ease,
-    box-shadow 400ms ease,
-    transform 400ms ease;
+    color 300ms ease,
+    transform 300ms ease,
+    filter 300ms ease;
 }
 
-.header-resume svg {
-  transition: transform 400ms ease;
+.header-socials a:hover,
+.header-socials a:focus-visible {
+  color: #f1f5ff;
+  transform: translateY(-3px);
+
+  filter: drop-shadow(
+    0 0 8px rgba(140, 174, 255, 0.4)
+  );
 }
 
-.header-resume:hover,
-.header-resume:focus-visible {
-  transform: translateY(-2px);
-
-  background: #203b65;
-  border-color: #8caeff;
-
-  box-shadow: 0 0 25px rgba(50, 107, 255, 0.15);
-}
-
-.header-resume:hover svg,
-.header-resume:focus-visible svg {
-  transform: translate(3px, -3px);
-}
-
-/* Adaptação para dispositivos móveis */
+/* Responsividade */
 
 @media (max-width: 768px) {
   .header-container {
     grid-template-columns: 1fr 1fr;
-
     padding: 20px 24px;
   }
 
@@ -186,9 +163,13 @@
   .header-logo {
     font-size: 28px;
   }
+
+  .header-socials {
+    gap: 10px;
+  }
 }
 
-/* Acessibilidade para movimentos reduzidos */
+/* Acessibilidade */
 
 @media (prefers-reduced-motion: reduce) {
   .header *,
@@ -200,10 +181,8 @@
   .header-logo:hover,
   .header-nav a:hover,
   .header-nav a:focus-visible,
-  .header-resume:hover,
-  .header-resume:focus-visible,
-  .header-resume:hover svg,
-  .header-resume:focus-visible svg {
+  .header-socials a:hover,
+  .header-socials a:focus-visible {
     transform: none;
   }
 }

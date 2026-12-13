@@ -32,7 +32,6 @@ export function createHeroAnimations(container: HTMLElement) {
       const title = select(".hero-title");
       const role = select(".hero-role");
       const action = select(".hero-action");
-      const footer = select(".hero-footer");
 
       const content = select(".hero-content");
 
@@ -59,7 +58,7 @@ export function createHeroAnimations(container: HTMLElement) {
         y: 6,
       });
 
-      gsap.set([action, footer], {
+      gsap.set(action, {
         opacity: 0,
         y: 8,
       });
@@ -71,7 +70,7 @@ export function createHeroAnimations(container: HTMLElement) {
         });
       }
 
-      // Preserva a abertura cinematográfica aprovada.
+      // Abertura cinematográfica.
       const intro = gsap.timeline({
         defaults: {
           ease: "power3.out",
@@ -152,17 +151,9 @@ export function createHeroAnimations(container: HTMLElement) {
             duration: 0.8,
           },
           1.6,
-        )
-        .to(
-          footer,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-          },
-          1.6,
         );
 
+      // O Header inclui os links profissionais.
       if (header) {
         intro.to(
           header,

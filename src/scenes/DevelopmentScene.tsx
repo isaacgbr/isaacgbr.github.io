@@ -4,7 +4,6 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import SpaceBackground from "../components/development/SpaceBackground";
 import DevelopmentExperience from "../components/development/DevelopmentExperience";
 
 import "../styles/development.css";
@@ -88,38 +87,25 @@ export default function DevelopmentScene() {
       ref={root}
       id="desenvolvimento"
       aria-label="Tecnologias e Competências"
+      data-space-progress={progress}
       className={`immersive-development ${
         immersive
           ? "immersive-development--active"
           : "immersive-development--static"
       }`}
     >
-      <div className="immersive-background" aria-hidden="true" />
-
       {immersive ? (
-        <>
-          <SpaceBackground progress={progress} reducedMotion={false} />
-
-          <div className="immersive-content">
-            {chapter !== 4 && (
-              <DevelopmentExperience
-                key={chapter}
-                chapter={chapter}
-                progress={progress}
-                localProgress={local}
-                reducedMotion={false}
-              />
-            )}
-          </div>
-
-          <div className="immersive-progress" aria-hidden="true">
-            <div
-              style={{
-                transform: `scaleX(${progress})`,
-              }}
+        <div className="immersive-content">
+          {chapter !== 4 && (
+            <DevelopmentExperience
+              key={chapter}
+              chapter={chapter}
+              progress={progress}
+              localProgress={local}
+              reducedMotion={false}
             />
-          </div>
-        </>
+          )}
+        </div>
       ) : (
         <div className="immersive-static-content">
           {[-1, 0, 1, 2, 3].map((i) => (
