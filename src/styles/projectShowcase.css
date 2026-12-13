@@ -1,7 +1,6 @@
-/* Estrutura principal da apresentação */
-.project-showcase {
-  --showcase-backdrop: 1;
+/* Apresentação expandida */
 
+.project-showcase {
   position: fixed;
   inset: 0;
 
@@ -14,480 +13,565 @@
   padding: 0;
 
   border: none;
-  overflow: auto;
-
   background: transparent;
-  color: var(--color-text);
+  color: #f1ede6;
+
+  overflow: auto;
 }
 
 .project-showcase::backdrop {
-  background: rgba(0, 0, 0, var(--showcase-backdrop));
+  background: transparent;
 }
 
-/* Atmosfera cinematográfica */
-.showcase-environment {
-  position: fixed;
-  inset: 0;
+/* Estrutura da cabine */
 
-  background: radial-gradient(
-    ellipse at 30% 48%,
-    #1b3254 0%,
-    #0b1628 35%,
-    #03060c 75%
+.showcase-shell {
+  display: grid;
+  place-items: center;
+
+  min-height: 100%;
+  padding: 48px;
+}
+
+.showcase-panel {
+  --cockpit-shape: polygon(
+    28px 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% calc(100% - 28px),
+    calc(100% - 28px) 100%,
+    28px 100%,
+    0 calc(100% - 28px),
+    0 28px
+  );
+
+  position: relative;
+  isolation: isolate;
+
+  width: min(1320px, 100%);
+  min-height: 620px;
+
+  padding: 38px 46px 46px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Acabamento metálico */
+
+.showcase-panel-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  clip-path: var(--cockpit-shape);
+
+  background: linear-gradient(
+    145deg,
+    #46586d 0%,
+    #243345 18%,
+    #111b29 48%,
+    #1b293b 75%,
+    #43536a 100%
   );
 
   pointer-events: none;
 }
 
-/* Limita e centraliza o conteúdo */
-.showcase-shell {
-  position: relative;
+/* Camada interna */
 
-  display: flex;
-  flex-direction: column;
+.showcase-panel-surface::before {
+  position: absolute;
+  inset: 2px;
 
-  width: 100%;
-  max-width: 1600px;
-  min-height: 100%;
+  content: "";
 
-  margin: 0 auto;
-  padding: 40px 80px;
+  clip-path: var(--cockpit-shape);
+
+  background: linear-gradient(
+    145deg,
+    #1c2939,
+    #0a111c 35%,
+    #080e17 70%,
+    #162131
+  );
 }
 
-/* Navegação superior */
+/* Painel interno */
+
+.showcase-panel-surface::after {
+  position: absolute;
+  inset: 12px;
+
+  content: "";
+
+  clip-path: var(--cockpit-shape);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(120, 160, 220, 0.035),
+      transparent 30%
+    ),
+    #0b121d;
+
+  border: 1px solid rgba(130, 165, 215, 0.13);
+}
+
+/* Iluminação estrutural */
+
+.showcase-panel::before,
+.showcase-panel::after {
+  position: absolute;
+  z-index: 2;
+
+  left: 8%;
+  right: 8%;
+
+  height: 2px;
+
+  content: "";
+  pointer-events: none;
+
+  opacity: var(--cockpit-light-opacity, 1);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #648bb8 8%,
+    #a0c6f5 16%,
+    transparent 32%,
+    transparent 68%,
+    #a0c6f5 84%,
+    #648bb8 92%,
+    transparent
+  );
+
+  filter: drop-shadow(
+    0 0 5px rgba(110, 165, 245, 0.45)
+  );
+}
+
+.showcase-panel::before {
+  top: 1px;
+}
+
+.showcase-panel::after {
+  bottom: 1px;
+}
+
+/* Cabeçalho */
+
 .showcase-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+
+  border-bottom: 1px solid rgba(130, 165, 215, 0.12);
 }
 
 .showcase-category {
-  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 
-  font-size: 11px;
+  color: #a0b4d0;
+
+  font-family: var(--font-body, Inter, sans-serif);
+  font-size: 10px;
+  font-weight: 500;
   letter-spacing: 3px;
   text-transform: uppercase;
 }
+
+/* Indicador luminoso */
+
+.showcase-category::before {
+  width: 5px;
+  height: 5px;
+
+  content: "";
+
+  background: #91baff;
+  border-radius: 50%;
+
+  box-shadow: 0 0 9px rgba(145, 186, 255, 0.55);
+}
+
+/* Numeração dos projetos */
+
+.showcase-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.showcase-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #a0b4d0;
+
+  font-family: var(--font-body, Inter, sans-serif);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+.showcase-counter span {
+  color: #43536a;
+}
+
+/* Controle de fechamento */
 
 .showcase-close {
   display: grid;
   place-items: center;
 
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
 
-  border: 1px solid rgba(140, 174, 255, 0.25);
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.025);
-  color: var(--color-text);
-
-  cursor: pointer;
-
-  transition:
-    background 350ms ease,
-    border-color 350ms ease,
-    transform 350ms ease;
-}
-
-.showcase-close:hover {
-  background: #203b65;
-  border-color: var(--color-accent);
-
-  transform: rotate(8deg);
-}
-
-/* Composição principal em duas colunas */
-.showcase-layout {
-  display: grid;
-
-  grid-template-columns:
-    minmax(0, 1.2fr)
-    minmax(0, 0.8fr);
-
-  align-items: center;
-  gap: 90px;
-
-  flex: 1;
-
-  padding: 65px 0;
-}
-
-/* Área de apresentação visual */
-.showcase-visual {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Estrutura do notebook */
-.showcase-device {
-  position: relative;
-
-  width: 100%;
-  max-width: 720px;
-}
-
-/* Moldura superior do notebook */
-.showcase-device-lid {
-  position: relative;
-
-  width: 94%;
-  margin-inline: auto;
-
-  padding: 13px 10px 12px;
-
-  border: 1px solid #626b79;
-  border-radius: 14px 14px 3px 3px;
+  border: 1px solid rgba(140, 174, 255, 0.22);
+  border-radius: 7px;
 
   background: linear-gradient(
     145deg,
-    #30343b,
-    #11151b 35%,
-    #090c11
+    #1c2b3e,
+    #101925
   );
 
-  box-shadow:
-    0 0 0 2px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #dce6f5;
+  cursor: pointer;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
 }
 
-/* Câmera integrada à moldura */
-.showcase-device-camera {
-  position: absolute;
+/* Composição interna */
 
-  top: 4px;
-  left: 50%;
+.showcase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 
-  width: 5px;
-  height: 5px;
+  align-items: center;
+  flex: 1;
 
-  border-radius: 50%;
-
-  background: #59616d;
-
-  transform: translateX(-50%);
+  gap: 44px;
 }
 
-/* Tela do notebook */
-.showcase-device-screen {
+/* Visor principal */
+
+.showcase-visual {
   position: relative;
 
   width: 100%;
+  min-width: 0;
   aspect-ratio: 16 / 9;
 
-  padding: 0;
-
-  border-radius: 4px;
   overflow: hidden;
 
-  background: #0b162b;
+  background: #030810;
+  border-radius: 5px;
+
+  box-shadow:
+    0 0 0 1px #35475e,
+    0 0 0 6px #080e17,
+    0 0 0 7px #263548,
+    0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* Imagem real do projeto */
-.showcase-device-image {
-  position: absolute;
-  inset: 0;
+/* Captura sem efeitos sobre a imagem */
 
+.showcase-image {
   display: block;
 
   width: 100%;
   height: 100%;
 
+  border-radius: inherit;
+
   object-fit: cover;
   object-position: center;
+
+  image-rendering: auto;
 
   user-select: none;
   pointer-events: none;
 }
 
-/* Base metálica do notebook */
-.showcase-device-base {
-  position: relative;
+/* Painel de informações */
 
-  width: 100%;
-  height: 16px;
-
-  border-radius: 1px 1px 45% 45%;
-
-  background: linear-gradient(
-    to bottom,
-    #939ba7,
-    #69717d 20%,
-    #454c57 60%,
-    #242a33
-  );
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 4px 6px rgba(0, 0, 0, 0.4);
-}
-
-.showcase-device-base::before {
-  position: absolute;
-
-  top: 0;
-  left: 50%;
-
-  width: 18%;
-  height: 5px;
-
-  border-radius: 0 0 5px 5px;
-
-  background: #353c47;
-
-  transform: translateX(-50%);
-
-  content: '';
-}
-
-/* Sombra projetada abaixo do notebook */
-.showcase-device-shadow {
-  position: absolute;
-
-  right: 8%;
-  bottom: -35px;
-  left: 8%;
-
-  height: 30px;
-
-  border-radius: 50%;
-
-  background: rgba(0, 0, 0, 0.85);
-
-  filter: blur(22px);
-
-  pointer-events: none;
-}
-
-/* Informações sobre o projeto */
 .showcase-information {
   min-width: 0;
-  max-width: 520px;
+
+  padding-left: 28px;
+
+  border-left: 1px solid rgba(130, 165, 215, 0.13);
+}
+
+.showcase-project-category {
+  color: #91a9cc;
+
+  font-family: var(--font-body, Inter, sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.6px;
 }
 
 .showcase-title {
+  margin-top: 10px;
+
   color: #f1ede6;
 
   font-family: var(--font-heading);
-  font-size: clamp(36px, 3.3vw, 56px);
+  font-size: clamp(36px, 4vw, 60px);
   font-weight: 500;
-
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
 .showcase-description {
-  margin-top: 24px;
+  margin-top: 18px;
 
-  color: var(--color-text-muted);
+  color: #bac6d8;
 
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.8;
 }
 
-/* Seções de funcionalidades e tecnologias */
+/* Seções */
+
 .showcase-section {
-  margin-top: 32px;
+  margin-top: 26px;
 }
 
 .showcase-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
   margin-bottom: 16px;
 
-  color: #f1f5ff;
+  color: #a6bbd8;
 
-  font-family: var(--font-body);
-  font-size: 11px;
+  font-family: var(--font-body, Inter, sans-serif);
+  font-size: 10px;
   font-weight: 500;
-
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-/* Lista de funcionalidades */
+.showcase-section h3::after {
+  flex: 1;
+
+  height: 1px;
+
+  content: "";
+
+  background: linear-gradient(
+    90deg,
+    rgba(130, 165, 215, 0.2),
+    transparent
+  );
+}
+
+/* Funcionalidades */
+
 .showcase-features {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 12px;
+
+  padding: 0;
 
   list-style: none;
 }
 
 .showcase-features li {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 10px;
 
-  color: var(--color-text-muted);
+  color: #bac6d8;
 
   font-size: 13px;
+  line-height: 1.6;
 }
 
 .showcase-features svg {
   flex-shrink: 0;
 
-  color: var(--color-accent);
+  margin-top: 3px;
+
+  color: #91baff;
 }
 
-/* Organiza as tecnologias de forma compacta */
+/* Tecnologias */
+
 .showcase-technologies {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
+
+  gap: 18px;
 }
 
-/* Define a apresentação individual das tecnologias */
 .showcase-technology {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
-  gap: 8px;
-  min-width: 48px;
+  gap: 9px;
 
-  transition: transform 300ms ease;
-}
-
-.showcase-technology svg {
-  flex-shrink: 0;
-
-  transition: filter 300ms ease;
+  min-width: 46px;
+  padding: 4px 0;
 }
 
 .showcase-technology span {
-  color: var(--color-text-muted);
+  color: #aab8ce;
 
   font-size: 10px;
-  font-weight: 400;
-
   text-align: center;
 }
 
-/* Interação visual dos ícones */
-.showcase-technology:hover {
-  transform: translateY(-3px);
-}
+/* Controles de acesso */
 
-.showcase-technology:hover svg {
-  filter: drop-shadow(0 0 10px currentColor);
-}
-
-/* Links públicos do projeto */
 .showcase-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
 
-  margin-top: 36px;
+  gap: 12px;
+
+  margin-top: 28px;
 }
 
 .showcase-actions:empty {
   display: none;
 }
 
-/* Estilo compartilhado dos botões */
 .showcase-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   gap: 12px;
 
   padding: 13px 22px;
 
-  border: 1px solid rgba(140, 174, 255, 0.3);
-  border-radius: 100px;
+  border: 1px solid rgba(140, 174, 255, 0.25);
+  border-radius: 6px;
 
-  background: rgba(255, 255, 255, 0.025);
-  color: var(--color-text);
+  background: linear-gradient(
+    145deg,
+    #19283a,
+    #101925
+  );
 
-  font-size: 13px;
+  color: #e5edf9;
+
+  font-size: 12px;
   text-decoration: none;
 
   transition:
-    background 350ms ease,
-    border-color 350ms ease,
-    transform 350ms ease;
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
 }
 
-/* Botão principal */
 .showcase-button--primary {
-  background: #203b65;
-  border-color: var(--color-accent);
+  background: linear-gradient(
+    145deg,
+    #263f61,
+    #15263d
+  );
 }
 
-.showcase-button:hover {
-  background: #294a7b;
-  border-color: var(--color-accent);
+.showcase-button:hover,
+.showcase-button:focus-visible,
+.showcase-close:hover,
+.showcase-close:focus-visible {
+  border-color: rgba(140, 174, 255, 0.8);
 
-  transform: translateY(-2px);
+  background: #233b5b;
+
+  box-shadow: 0 0 18px rgba(80, 130, 220, 0.15);
 }
 
-/* Superfície temporária utilizada na transição */
-.showcase-transition {
-  position: fixed;
+/* Responsividade */
 
-  top: 0;
-  left: 0;
-  z-index: 20;
+@media (max-width: 1100px) {
+  .showcase-panel {
+    min-height: auto;
+    padding: 32px;
+  }
 
-  width: 0;
-  height: 0;
+  .showcase-layout {
+    gap: 32px;
+  }
 
-  border-radius: 10px;
-
-  visibility: hidden;
-  overflow: hidden;
-
-  background: #0b162b;
-
-  pointer-events: none;
-
-  transform-origin: top left;
-
-  transition: none;
-  animation: none;
-
-  backface-visibility: hidden;
-  will-change: transform;
+  .showcase-information {
+    padding-left: 20px;
+  }
 }
 
-/* Mantém a imagem consistente durante a transformação */
-.showcase-transition-image {
-  position: absolute;
-  inset: 0;
+@media (max-width: 900px) {
+  .showcase-shell {
+    padding: 24px;
+  }
 
-  display: block;
+  .showcase-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
 
-  width: 100%;
-  height: 100%;
+  .showcase-information {
+    padding-left: 0;
+    padding-top: 24px;
 
-  object-fit: cover;
-  object-position: center;
-
-  pointer-events: none;
-  user-select: none;
+    border-left: none;
+    border-top: 1px solid rgba(130, 165, 215, 0.13);
+  }
 }
 
-/* Respeita a preferência por movimentos reduzidos */
+@media (max-width: 480px) {
+  .showcase-shell {
+    padding: 12px;
+  }
+
+  .showcase-panel {
+    padding: 24px;
+  }
+
+  .showcase-header {
+    margin-bottom: 20px;
+  }
+
+  .showcase-header-controls {
+    gap: 12px;
+  }
+
+  .showcase-category {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .showcase-description {
+    font-size: 13px;
+  }
+
+  .showcase-technologies {
+    gap: 14px;
+  }
+}
+
+/* Acessibilidade */
+
 @media (prefers-reduced-motion: reduce) {
-  .showcase-close,
   .showcase-button,
-  .showcase-technology,
-  .showcase-technology svg {
+  .showcase-close {
     transition: none;
-  }
-
-  .showcase-close:hover,
-  .showcase-button:hover,
-  .showcase-technology:hover {
-    transform: none;
-  }
-
-  .showcase-transition {
-    display: none;
   }
 }

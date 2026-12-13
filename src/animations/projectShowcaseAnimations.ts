@@ -1,8 +1,8 @@
 import gsap from "gsap";
 
 /**
- * Controla a transformação entre a imagem da galeria
- * e a tela do notebook.
+ * Controla a expansão proporcional da imagem
+ * e a revelação da cabine do projeto.
  */
 export function createProjectShowcaseAnimation(
   container: HTMLElement,
@@ -10,17 +10,33 @@ export function createProjectShowcaseAnimation(
   sourceBounds: DOMRect,
   onClose: () => void,
 ) {
-  const select = gsap.utils.selector(container);
+  const panel = container.querySelector<HTMLElement>(".showcase-panel");
 
-  const transition = container.querySelector<HTMLElement>(
-    ".showcase-transition",
+  const visual = container.querySelector<HTMLElement>(".showcase-visual");
+
+  const surface = container.querySelector<HTMLElement>(
+    ".showcase-panel-surface",
   );
 
-  const screen = container.querySelector<HTMLElement>(
-    ".showcase-device-screen",
+  const information = container.querySelector<HTMLElement>(
+    ".showcase-information",
   );
 
-  const device = container.querySelector<HTMLElement>(".showcase-device");
+  const header = container.querySelector<HTMLElement>(".showcase-header");
+
+  const scene = sourceElement.closest(".projects-scene");
+
+  const galleryElements = scene
+    ? Array.from(
+        scene.querySelectorAll<HTMLElement>(
+          ".projects-heading, .projects-controls, .projects-pagination, .project-card",
+        ),
+      ).filter((element) => element !== sourceElement)
+    : [];
+
+  const galleryCards = scene
+    ? Array.from(scene.querySelectorAll<HTMLElement>(".project-card"))
+    : [];
 
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -28,207 +44,145 @@ export function createProjectShowcaseAnimation(
 
   let closing = false;
 
-  /* Alternativa acessível sem animações */
-  if (
-    reducedMotion ||
-    !transition ||
-    !screen ||
-    !device ||
-    sourceBounds.width === 0 ||
-    sourceBounds.height === 0
-  ) {
+  if (!panel || !visual || !surface || !information || !header) {
     return {
-      close() {
-        if (closing) return;
-
-        closing = true;
-        onClose();
-      },
-
-      destroy() {
-        // Nenhuma animação precisa ser removida.
-      },
+      close: onClose,
+      destroy() {},
     };
   }
 
-  const environment = select(".showcase-environment");
-  const header = select(".showcase-header");
-  const information = select(".showcase-information");
+  const target = visual.getBoundingClientRect();
 
-  /* Captura as dimensões da tela definitiva */
-  const targetBounds = screen.getBoundingClientRect();
+  const scale = target.width > 0 ? sourceBounds.width / target.width : 1;
 
-  /* Calcula o deslocamento da imagem */
-  const offsetX = targetBounds.left - sourceBounds.left;
-  const offsetY = targetBounds.top - sourceBounds.top;
-
-  const scaleX = targetBounds.width / sourceBounds.width;
-  const scaleY = targetBounds.height / sourceBounds.height;
+  const offsetX = sourceBounds.left - target.left;
+  const offsetY = sourceBounds.top - target.top;
 
   const context = gsap.context(() => {}, container);
 
-  let timeline: gsap.core.Timeline;
+  let timeline: gsap.core.Timeline | undefined;
 
   context.add(() => {
-    /* Posiciona a imagem temporária sobre o card */
-    gsap.set(transition, {
-      top: sourceBounds.top,
-      left: sourceBounds.left,
+    /* Evita conflitos entre CSS e GSAP */
 
-      width: sourceBounds.width,
-      height: sourceBounds.height,
-
-      x: 0,
-      y: 0,
-
-      scaleX: 1,
-      scaleY: 1,
-
-      transformOrigin: "top left",
-
-      opacity: 1,
-      visibility: "visible",
-
-      borderRadius: 10,
-
-      force3D: true,
+    gsap.set(galleryCards, {
+      transition: "none",
     });
 
-    /* Prepara o ambiente da apresentação */
-    gsap.set(container, {
-      "--showcase-backdrop": 0,
-    });
+    /* A imagem expandida substitui o card original */
 
-    gsap.set(environment, {
-      opacity: 0,
-    });
-
-    gsap.set(device, {
-      opacity: 0,
-    });
-
-    gsap.set(screen, {
-      visibility: "hidden",
-    });
-
-    gsap.set(header, {
-      opacity: 0,
-      y: -8,
-    });
-
-    gsap.set(information, {
-      opacity: 0,
-      y: 12,
-    });
-
-    /* Evita a duplicação da imagem original */
     gsap.set(sourceElement, {
       visibility: "hidden",
     });
 
-    /* Sequência única de abertura e retorno */
-    timeline = gsap.timeline({
-      paused: true,
+    if (reducedMotion || sourceBounds.width === 0 || target.width === 0) {
+      gsap.set(galleryElements, {
+        opacity: 0,
+      });
 
+      return;
+    }
+
+    /* Posição inicial da imagem */
+
+    gsap.set(visual, {
+      x: offsetX,
+      y: offsetY,
+      scale,
+      transformOrigin: "top left",
+      force3D: false,
+    });
+
+    /* Oculta os elementos antes da expansão */
+
+    gsap.set([surface, header, information], {
+      opacity: 0,
+    });
+
+    gsap.set(panel, {
+      "--cockpit-light-opacity": 0,
+    });
+
+    gsap.set(information, {
+      y: 10,
+    });
+
+    timeline = gsap.timeline({
       defaults: {
-        ease: "sine.inOut",
+        ease: "power3.inOut",
       },
     });
 
-    /* ETAPA 01 — Isolamento da imagem */
-    timeline.to(
-      container,
-      {
-        "--showcase-backdrop": 1,
-        duration: 0.22,
-      },
-      0,
-    );
+    timeline
+      /* Desaparecimento da galeria */
 
-    timeline.to(
-      environment,
-      {
-        opacity: 1,
-        duration: 0.28,
-      },
-      0,
-    );
+      .to(
+        galleryElements,
+        {
+          opacity: 0,
+          duration: 0.3,
+        },
+        0,
+      )
 
-    /* ETAPA 02 — Deslocamento da imagem */
-    timeline.to(
-      transition,
-      {
-        x: offsetX,
-        y: offsetY,
+      /* Expansão proporcional */
 
-        scaleX,
-        scaleY,
+      .to(
+        visual,
+        {
+          x: 0,
+          y: 0,
+          scale: 1,
+          force3D: false,
+          duration: 0.6,
+        },
+        0,
+      )
 
-        borderRadius: 4 / scaleX,
+      /* Revelação da estrutura */
 
-        duration: 0.52,
+      .to(
+        surface,
+        {
+          opacity: 1,
+          duration: 0.4,
+        },
+        0.25,
+      )
 
-        ease: "power2.inOut",
-      },
-      0.28,
-    );
+      /* Iluminação da cabine */
 
-    /* ETAPA 03 — Revelação da moldura do notebook */
-    timeline.to(
-      device,
-      {
-        opacity: 1,
-        duration: 0.2,
-      },
-      0.8,
-    );
+      .to(
+        panel,
+        {
+          "--cockpit-light-opacity": 1,
+          duration: 0.4,
+        },
+        0.35,
+      )
 
-    /* Troca as imagens na mesma posição */
-    timeline.set(
-      screen,
-      {
-        visibility: "visible",
-      },
-      1,
-    );
+      /* Informações do projeto */
 
-    timeline.set(
-      transition,
-      {
-        visibility: "hidden",
-      },
-      1,
-    );
+      .to(
+        information,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+        },
+        0.45,
+      )
 
-    /* ETAPA 04 — Revelação das informações */
-    timeline.to(
-      information,
-      {
-        opacity: 1,
-        y: 0,
+      /* Cabeçalho e fechamento */
 
-        duration: 0.24,
-
-        ease: "power2.out",
-      },
-      1,
-    );
-
-    timeline.to(
-      header,
-      {
-        opacity: 1,
-        y: 0,
-
-        duration: 0.24,
-
-        ease: "power2.out",
-      },
-      1,
-    );
-
-    /* Mantém a velocidade atual */
-    timeline.timeScale(1.45).play();
+      .to(
+        header,
+        {
+          opacity: 1,
+          duration: 0.3,
+        },
+        0.45,
+      );
   });
 
   /**
@@ -240,6 +194,11 @@ export function createProjectShowcaseAnimation(
 
     closing = true;
 
+    if (!timeline || reducedMotion) {
+      onClose();
+      return;
+    }
+
     if (timeline.time() === 0) {
       onClose();
       return;
@@ -247,14 +206,14 @@ export function createProjectShowcaseAnimation(
 
     timeline.eventCallback("onReverseComplete", onClose);
 
-    timeline.timeScale(1.45).reverse();
+    timeline.timeScale(1.25).reverse();
   }
 
-  /* Encerra a apresentação após redimensionamento */
   function handleResize() {
     if (closing) return;
 
     closing = true;
+
     onClose();
   }
 
@@ -263,7 +222,6 @@ export function createProjectShowcaseAnimation(
   return {
     close,
 
-    /* Restaura os estilos originais */
     destroy() {
       window.removeEventListener("resize", handleResize);
 
