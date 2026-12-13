@@ -210,13 +210,11 @@
       0 0 30px rgba(50, 107, 255, 0.18);
   }
 
-  /* Deslocamento suave do reflexo */
   .project-card[data-position='0']:hover::after {
     opacity: 1;
     transform: translateX(100%);
   }
 
-  /* Iluminação dos projetos laterais */
   .project-card[data-position='-1']:hover,
   .project-card[data-position='1']:hover {
     opacity: 1;
@@ -326,39 +324,6 @@
 
 .projects-pagination span.is-active {
   background: var(--color-accent);
-}
-
-/* Estabiliza a galeria durante a apresentação */
-.projects-scene.is-showcasing .project-card {
-  transition: none;
-}
-
-.projects-scene.is-showcasing
-  .project-card[data-position='0'] {
-  transform: translate(-50%, -50%) scale(1);
-
-  box-shadow:
-    0 25px 50px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(140, 174, 255, 0.18);
-}
-
-.projects-scene.is-showcasing
-  .project-card[data-position='-1'],
-.projects-scene.is-showcasing
-  .project-card[data-position='1'] {
-  opacity: 0.75;
-  filter: brightness(0.82);
-}
-
-/* Desativa efeitos durante a transformação */
-.projects-scene.is-showcasing .project-card-image {
-  transform: none;
-  transition: none;
-}
-
-.projects-scene.is-showcasing .project-card::after {
-  opacity: 0;
-  transition: none;
 }
 
 /* Acessibilidade para movimentos reduzidos */
