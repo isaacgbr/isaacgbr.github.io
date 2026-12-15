@@ -32,6 +32,8 @@ export const projects: Project[] = [
       "Seleção de referências visuais",
     ],
 
+    website: "https://projetae.pages.dev/",
+
     repository: "https://github.com/isaacgbr/projetae",
   },
 
