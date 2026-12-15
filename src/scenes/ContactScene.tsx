@@ -10,6 +10,8 @@ import { SiGmail } from "react-icons/si";
 
 import ContactForm from "../components/ContactForm";
 
+import PrivacyPolicy from "../components/PrivacyPolicy";
+
 import "../styles/contact.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -133,6 +135,8 @@ export default function ContactScene() {
 
       <footer className="contact-footer">
         <span>© {new Date().getFullYear()} Isaac Gabriel</span>
+
+        <PrivacyPolicy />
 
         <a href="#inicio">
           Voltar ao início
