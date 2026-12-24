@@ -1,3 +1,4 @@
+# Otimiza imagens selecionadas de public com Pillow e preserva a primeira cópia em uma pasta externa ao projeto.
 from pathlib import Path
 from shutil import copy2
 from PIL import Image, ImageOps
@@ -6,11 +7,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 BACKUP = ROOT.parent / "backup-imagens-portfolio"
 
+# Cada item define o caminho, os limites de largura e altura e a qualidade usada apenas para WebP.
 images = [
     ("favicon.png", (48, 48), 95),
     ("images/brand/logo.png", (256, 256), 95),
     ("images/brand/og-image.png", (1200, 630), 90),
-    ("images/profile/hero-portrait-03.png", (1000, 1400), 95),
+    ("images/profile/hero-portrait.png", (1000, 1400), 95),
     ("images/projects/projetae.webp", (1280, 720), 85),
     ("images/projects/studio-voce-bonita.webp", (1280, 720), 85),
     ("images/projects/edivaldo-bebidas.webp", (1280, 720), 85),
@@ -40,6 +42,7 @@ for relative_path, dimensions, quality in images:
         f"{source.stem}.tmp{source.suffix}"
     )
 
+    # Parte da cópia inicial para evitar perdas sucessivas. Corrige a orientação e reduz sem ampliar nem deformar.
     with Image.open(backup) as original:
         image = ImageOps.exif_transpose(original)
         image.thumbnail(dimensions, Image.Resampling.LANCZOS)
@@ -58,6 +61,7 @@ for relative_path, dimensions, quality in images:
                 optimize=True
             )
 
+    # Substitui a versão atual somente se o arquivo temporário ocupar menos espaço.
     if temporary.stat().st_size < before:
         temporary.replace(source)
     else:

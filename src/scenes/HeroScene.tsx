@@ -1,3 +1,4 @@
+// Monta a apresentação inicial e associa suas camadas à animação de abertura e saída.
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
@@ -32,10 +33,11 @@ export default function HeroScene() {
         <div className="hero-bloom" />
       </div>
 
+      {/* A camada externa acompanha a rolagem e a interna recebe a iluminação de abertura. */}
       <div className="hero-portrait">
         <div className="hero-portrait-motion">
           <img
-            src={`${import.meta.env.BASE_URL}images/profile/hero-portrait-03.png`}
+            src={`${import.meta.env.BASE_URL}images/profile/hero-portrait.png`}
             alt="Retrato de Isaac Gabriel"
             fetchPriority="high"
           />
