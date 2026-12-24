@@ -23,9 +23,12 @@ export default function App() {
 
   return (
     <>
-      <Suspense fallback={null}>
-        <SpaceBackground />
-      </Suspense>
+      <div className="global-space-background" aria-hidden="true">
+        <Suspense fallback={null}>
+          <SpaceBackground />
+        </Suspense>
+        <div className="global-space-vignette" />
+      </div>
 
       <Header />
 

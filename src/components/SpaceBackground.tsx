@@ -101,7 +101,7 @@ function Space({ light, reducedMotion }: SpaceProps) {
         String(1 - visibility * 0.55),
       );
 
-      gl.domElement.style.opacity = String(1 - visibility * 0.05);
+      gl.domElement.style.setProperty("--space-opacity", String(1 - visibility * 0.05));
 
       lastVisibility.current = visibility;
     }
@@ -151,7 +151,15 @@ function Space({ light, reducedMotion }: SpaceProps) {
   return (
     <group ref={group}>
       {animatedStars.map((positions, index) => (
-        <points key={index} frustumCulled={false}>
+        <points
+          key={index}
+          frustumCulled={false}
+          onAfterRender={(renderer) => {
+            if (!renderer.domElement.hasAttribute("data-ready")) {
+              renderer.domElement.setAttribute("data-ready", "");
+            }
+          }}
+        >
           <bufferGeometry>
             <bufferAttribute
               attach="attributes-position"
@@ -184,25 +192,21 @@ export default function SpaceBackground() {
   const light = compact || touch;
 
   return (
-    <div className="global-space-background" aria-hidden="true">
-      <Canvas
-        camera={{
-          position: [0, 0, 12],
-          fov: 60,
-          near: 0.1,
-          far: 220,
-        }}
-        dpr={light ? 1 : [1, 1.5]}
-        frameloop={light || reducedMotion ? "demand" : "always"}
-        gl={{
-          alpha: true,
-          antialias: !light,
-        }}
-      >
-        <Space light={light} reducedMotion={reducedMotion} />
-      </Canvas>
-
-      <div className="global-space-vignette" />
-    </div>
+    <Canvas
+      camera={{
+        position: [0, 0, 12],
+        fov: 60,
+        near: 0.1,
+        far: 220,
+      }}
+      dpr={light ? 1 : [1, 1.5]}
+      frameloop={light || reducedMotion ? "demand" : "always"}
+      gl={{
+        alpha: true,
+        antialias: !light,
+      }}
+    >
+      <Space light={light} reducedMotion={reducedMotion} />
+    </Canvas>
   );
 }
