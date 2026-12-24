@@ -1,30 +1,37 @@
-﻿import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 
 import { useGSAP } from "@gsap/react";
 
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { MapPin, FileCode2, Pause, Play } from "lucide-react";
+import { MapPin, FileCode2, Pause, Play, X, Code2 } from "lucide-react";
+
+import {
+  compactViewportQuery,
+  reducedMotionQuery,
+  useMediaQuery,
+  wideViewportQuery,
+} from "../hooks/useMediaQuery";
+
+import { createAnimatedContent } from "../animations/animatedContent";
 
 import "../styles/about.css";
 
-gsap.registerPlugin(ScrollTrigger);
+const spatialViewportQuery =
+  "(max-width: 1024px) and (orientation: portrait), " +
+  "(max-width: 1024px) and (max-height: 500px)";
 
 const sourceCode = `interface Developer {
+  role: string;
   education: string;
-  experience: string[];
   focus: string;
   interests: string[];
   location: string;
 }
 
 const about: Developer = {
-  education: "ADS",
-  experience: [
-    "Projetos próprios",
-    "Projetos comerciais"
-  ],
+  role: "Web Developer",
+  education: "ADS — Em conclusão",
   focus: "Full Stack",
   interests: [
     "Engenharia de Software",
@@ -137,39 +144,32 @@ const CodeLine = memo(function CodeLine({
   );
 });
 
-/** Editor com digitação automática e controle de pausa. */
-function CodeEditor() {
+type CodeEditorProps = {
+  floating?: boolean;
+  onClose?: () => void;
+};
+
+/** Editor compartilhado entre desktop e dispositivos compactos. */
+function CodeEditor({ floating = false, onClose }: CodeEditorProps) {
   const editorRef = useRef<HTMLDivElement>(null);
 
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false);
   const [position, setPosition] = useState(0);
 
-  const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const compact = useMediaQuery(compactViewportQuery);
+  const reducedMotion = useMediaQuery(reducedMotionQuery);
+
+  // A digitação automática permanece exclusiva do desktop.
+  const showFullCode = reducedMotion || compact || floating;
 
   const complete = position >= sourceCode.length;
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    function handleChange() {
-      setReducedMotion(media.matches);
-    }
-
-    media.addEventListener("change", handleChange);
-
-    return () => {
-      media.removeEventListener("change", handleChange);
-    };
-  }, []);
 
   // Suspende a digitação quando o editor sai da tela.
   useEffect(() => {
     const element = editorRef.current;
 
-    if (!element) return;
+    if (!element || showFullCode) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -181,11 +181,11 @@ function CodeEditor() {
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, []);
+  }, [showFullCode]);
 
-  // Reinicia a digitação seis segundos após sua conclusão.
+  // Reinicia a digitação desktop após sua conclusão.
   useEffect(() => {
-    if (reducedMotion || !visible || paused) return;
+    if (showFullCode || !visible || paused) return;
 
     const delay = complete ? 6000 : 18;
 
@@ -196,9 +196,9 @@ function CodeEditor() {
     }, delay);
 
     return () => window.clearTimeout(timer);
-  }, [position, complete, visible, paused, reducedMotion]);
+  }, [position, complete, visible, paused, showFullCode]);
 
-  const displayedPosition = reducedMotion ? sourceCode.length : position;
+  const displayedPosition = showFullCode ? sourceCode.length : position;
 
   return (
     <div ref={editorRef} className="about-editor">
@@ -215,7 +215,7 @@ function CodeEditor() {
         </div>
 
         <div className="about-editor-actions">
-          {!reducedMotion && (
+          {!showFullCode && (
             <button
               type="button"
               title={paused ? "Continuar digitação" : "Pausar digitação"}
@@ -226,6 +226,17 @@ function CodeEditor() {
               onClick={() => setPaused((current) => !current)}
             >
               {paused ? <Play size={15} /> : <Pause size={15} />}
+            </button>
+          )}
+
+          {onClose && (
+            <button
+              type="button"
+              aria-label="Fechar editor"
+              title="Fechar editor"
+              onClick={onClose}
+            >
+              <X size={18} />
             </button>
           )}
         </div>
@@ -245,7 +256,7 @@ function CodeEditor() {
               );
 
               const active =
-                !reducedMotion &&
+                !showFullCode &&
                 displayedPosition >= line.start &&
                 displayedPosition <= line.start + line.length;
 
@@ -272,7 +283,7 @@ function CodeEditor() {
   );
 }
 
-/** Inclinação interativa do editor. */
+/** Inclinação interativa do editor desktop. */
 function InteractiveEditor() {
   const perspectiveRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -287,7 +298,7 @@ function InteractiveEditor() {
       const media = gsap.matchMedia();
 
       media.add(
-        "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+        `${wideViewportQuery} and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`,
         () => {
           const rotationX = gsap.quickTo(tilt, "rotationX", {
             duration: 0.45,
@@ -334,10 +345,12 @@ function InteractiveEditor() {
           }
 
           perspective.addEventListener("pointermove", handleMove);
+
           perspective.addEventListener("pointerleave", handleLeave);
 
           return () => {
             perspective.removeEventListener("pointermove", handleMove);
+
             perspective.removeEventListener("pointerleave", handleLeave);
 
             gsap.killTweensOf(tilt);
@@ -359,88 +372,124 @@ function InteractiveEditor() {
   );
 }
 
+/** Artefato espacial interativo para dispositivos compactos. */
+function SpatialEditorCard() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const [opened, setOpened] = useState(false);
+
+  useEffect(() => {
+    if (!opened) return;
+
+    const dialog = dialogRef.current;
+    const trigger = triggerRef.current;
+
+    if (!dialog) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+
+      document.body.style.overflow = previousOverflow;
+
+      if (trigger?.isConnected) {
+        trigger.focus({
+          preventScroll: true,
+        });
+      }
+    };
+  }, [opened]);
+
+  function closeEditor() {
+    setOpened(false);
+  }
+
+  return (
+    <div className="about-spatial-experience">
+      <button
+        ref={triggerRef}
+        type="button"
+        className="about-spatial-card"
+        aria-haspopup="dialog"
+        aria-expanded={opened}
+        aria-label="Abrir perfil em código TypeScript"
+        onClick={() => setOpened(true)}
+      >
+        <span className="about-card-language">TypeScript</span>
+
+        <Code2 size={42} strokeWidth={1.3} aria-hidden="true" />
+
+        <span className="about-card-filename">about.ts</span>
+
+        <span className="about-card-indicator" aria-hidden="true" />
+      </button>
+
+      {opened && (
+        <dialog
+          ref={dialogRef}
+          className="about-spatial-dialog"
+          aria-label="Perfil em código TypeScript"
+          onCancel={(event) => {
+            event.preventDefault();
+            closeEditor();
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              closeEditor();
+            }
+          }}
+        >
+          <CodeEditor floating onClose={closeEditor} />
+        </dialog>
+      )}
+    </div>
+  );
+}
+
+/** Cena de apresentação profissional. */
 export default function AboutScene() {
   const sceneRef = useRef<HTMLElement>(null);
 
+  const spatialLayout = useMediaQuery(spatialViewportQuery);
+
+  // Revelação progressiva inspirada no AnimatedContent.
   useGSAP(
     () => {
-      const media = gsap.matchMedia();
+      if (!sceneRef.current) return;
 
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        const entrance = gsap.timeline({
-          scrollTrigger: {
-            trigger: sceneRef.current,
-            start: "top 90%",
-            end: "top 15%",
-            scrub: 0.8,
-          },
-        });
-
-        entrance
-          .from(
-            ".about-heading h2",
-            {
-              yPercent: 110,
-              duration: 1,
-              ease: "power3.out",
-            },
-            0,
-          )
-          .from(
-            ".about-reveal",
-            {
-              opacity: 0,
-              y: 25,
-              stagger: 0.12,
-              duration: 0.8,
-            },
-            0.15,
-          )
-          .from(
-            ".about-divider",
-            {
-              scaleX: 0,
-              duration: 1,
-            },
-            0.35,
-          )
-          .from(
-            ".about-perspective",
-            {
-              opacity: 0,
-              x: 45,
-              duration: 1.2,
-              ease: "power3.out",
-            },
-            0.1,
-          );
-
-        gsap.fromTo(
-          ".about-environment",
-          { xPercent: -5 },
-          {
-            xPercent: 8,
-            ease: "none",
-
-            scrollTrigger: {
-              trigger: sceneRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2,
-            },
-          },
-        );
-      });
-
-      return () => media.revert();
+      return createAnimatedContent(
+        sceneRef.current,
+        ".about-heading, .about-reveal, .about-divider, .about-perspective, .about-spatial-experience",
+        {
+          distance: 20,
+          duration: 0.8,
+          stagger: 0.1,
+          blur: 0,
+        },
+      );
     },
-    { scope: sceneRef },
+    {
+      scope: sceneRef,
+      dependencies: [spatialLayout],
+      revertOnUpdate: true,
+    },
   );
 
   return (
     <section
       ref={sceneRef}
       id="sobre"
+      tabIndex={-1}
       className="about-scene"
       aria-labelledby="about-title"
     >
@@ -453,12 +502,13 @@ export default function AboutScene() {
           </div>
 
           <p className="about-education about-reveal">
-            Estudante de Análise e Desenvolvimento de Sistemas.
+            Desenvolvedor Web Freelancer.
           </p>
 
           <p className="about-description about-reveal">
-            Minha experiência prática vem da criação de projetos pessoais e
-            comerciais, desde o planejamento até a publicação.
+            Estudante de Análise e Desenvolvimento de Sistemas, em fase de
+            conclusão. Desenvolvo sites e aplicações web, desde o planejamento
+            até a publicação.
           </p>
 
           <div className="about-divider" aria-hidden="true" />
@@ -467,8 +517,9 @@ export default function AboutScene() {
             <h3>Objetivos profissionais</h3>
 
             <p>
-              Atuar como desenvolvedor Full Stack e aprofundar meus
-              conhecimentos em Engenharia de Software e Gestão de Projetos.
+              Integrar uma equipe de tecnologia, evoluir no desenvolvimento Full
+              Stack e aprofundar meus conhecimentos em Engenharia de Software e
+              Gestão de Projetos.
             </p>
           </div>
 
@@ -479,7 +530,7 @@ export default function AboutScene() {
           </div>
         </div>
 
-        <InteractiveEditor />
+        {spatialLayout ? <SpatialEditorCard /> : <InteractiveEditor />}
       </div>
     </section>
   );

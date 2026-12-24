@@ -12,7 +12,6 @@
   padding: 65px 32px;
 
   overflow: hidden;
-  background: #000;
 }
 
 /* Iluminação cinematográfica */
@@ -23,13 +22,6 @@
 
   pointer-events: none;
 
-  background: radial-gradient(
-    ellipse at 50% 48%,
-    #1b3254 0%,
-    #0c192d 30%,
-    #03070e 60%,
-    #000 85%
-  );
 }
 
 /* Identidade tipográfica */
@@ -108,9 +100,9 @@
     0 0 0 1px rgba(140, 174, 255, 0.18);
 
   transition:
-    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 650ms ease,
-    filter 650ms ease,
+    transform var(--gallery-transform-duration, 850ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity var(--gallery-fade-duration, 650ms) ease,
+    filter var(--gallery-fade-duration, 650ms) ease,
     box-shadow 400ms ease;
 }
 
@@ -202,24 +194,19 @@
 }
 
 /* Destaque interativo do projeto central */
-@media (hover: hover) {
-  .project-card[data-position='0']:hover {
+@media (hover: hover) {@media (hover: hover) and (pointer: fine) {.project-card[data-position='0']:hover{
     box-shadow:
       0 35px 75px rgba(0, 0, 0, 0.55),
       0 0 0 1px rgba(140, 174, 255, 0.65),
       0 0 30px rgba(50, 107, 255, 0.18);
-  }
-
-  .project-card[data-position='0']:hover::after {
+  }}@media (hover: hover) and (pointer: fine) {.project-card[data-position='0']:hover::after{
     opacity: 1;
     transform: translateX(100%);
-  }
-
-  .project-card[data-position='-1']:hover,
-  .project-card[data-position='1']:hover {
+  }}@media (hover: hover) and (pointer: fine) {.project-card[data-position='-1']:hover,
+  .project-card[data-position='1']:hover{
     opacity: 1;
     filter: brightness(0.95);
-  }
+  }}
 }
 
 /* Preserva o foco para navegação pelo teclado */
@@ -236,10 +223,6 @@
 .projects-gallery.is-dragging,
 .projects-gallery.is-dragging .project-card {
   cursor: grabbing;
-}
-
-.projects-gallery.is-dragging .project-card-image {
-  transform: none;
 }
 
 /* Controles da galeria */
@@ -270,12 +253,10 @@
   transition:
     background 350ms ease,
     border-color 350ms ease;
-}
-
-.projects-controls button:hover {
+}@media (hover: hover) and (pointer: fine) {.projects-controls button:hover{
   background: #203b65;
   border-color: var(--color-accent);
-}
+}}
 
 /* Identificação do projeto selecionado */
 .projects-caption {
@@ -334,11 +315,6 @@
   .projects-controls button,
   .projects-pagination span {
     transition: none;
-  }
-
-  .project-card[data-position='0']:hover
-    .project-card-image {
-    transform: none;
   }
 
   .project-card::after {

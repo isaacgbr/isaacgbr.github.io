@@ -17,6 +17,8 @@ import {
 import { FaWhatsapp } from "react-icons/fa6";
 import { SiGmail } from "react-icons/si";
 
+import { compactViewportQuery } from "../hooks/useMediaQuery";
+
 const EMAILJS_CONFIG = {
   serviceId: "service_portfolio",
   templateId: "template_1xc54ei",
@@ -206,9 +208,11 @@ export default function ContactForm() {
 
   useEffect(() => {
     if (showFeedback) {
-      feedbackRef.current?.focus({
-        preventScroll: true,
-      });
+      feedbackRef.current?.focus({ preventScroll: true });
+
+      if (window.matchMedia(compactViewportQuery).matches) {
+        feedbackRef.current?.scrollIntoView({ block: "center", behavior: "instant" });
+      }
     }
   }, [showFeedback]);
 
@@ -290,7 +294,7 @@ export default function ContactForm() {
     window.requestAnimationFrame(() => {
       formRef.current
         ?.querySelector<HTMLInputElement>("#contact-name")
-        ?.focus({ preventScroll: true });
+        ?.focus({ preventScroll: !window.matchMedia(compactViewportQuery).matches });
     });
   }
 

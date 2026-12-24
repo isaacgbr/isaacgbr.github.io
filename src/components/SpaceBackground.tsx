@@ -1,32 +1,48 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 
 import * as THREE from "three";
 
-const boundaries = [0.1, 0.31, 0.52, 0.73, 0.94];
+import {
+  compactViewportQuery,
+  reducedMotionQuery,
+  useMediaQuery,
+} from "../hooks/useMediaQuery";
 
 const clamp = (value: number) => THREE.MathUtils.clamp(value, 0, 1);
 
-function Space() {
+interface SpaceProps {
+  light: boolean;
+  reducedMotion: boolean;
+}
+
+function Space({ light, reducedMotion }: SpaceProps) {
   const group = useRef<THREE.Group>(null);
-  const material = useRef<THREE.PointsMaterial>(null);
+
+  const heroVisibility = useRef(1);
+  const lastVisibility = useRef(-1);
 
   const distance = useRef(0);
   const speed = useRef(0);
 
+  const invalidate = useThree((state) => state.invalidate);
+
+  const starCount = light ? 440 : 900;
+
   const stars = useMemo(
     () =>
       Array.from({ length: 3 }, (_, layer) => {
-        const positions = new Float32Array(900 * 3);
+        const positions = new Float32Array(starCount * 3);
 
-        for (let i = 0; i < 900; i++) {
+        for (let i = 0; i < starCount; i++) {
           const angle = i * 2.399963 + layer * 1.7;
 
           const radius =
             1.5 + 35 * Math.sqrt(((i * 73 + layer * 19) % 997) / 997);
 
           positions[i * 3] = Math.cos(angle) * radius;
+
           positions[i * 3 + 1] = Math.sin(angle) * radius;
 
           positions[i * 3 + 2] = 10 - ((i * 137 + layer * 31) % 1900) / 10;
@@ -34,115 +50,111 @@ function Space() {
 
         return positions;
       }),
-    [],
+    [starCount],
   );
 
-  useFrame(({ camera, gl }, delta) => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+  const animatedStars = useMemo(
+    () => stars.map((positions) => positions.slice()),
+    [stars],
+  );
 
+  useEffect(() => {
     const hero = document.getElementById("inicio");
-    const heroBounds = hero?.getBoundingClientRect();
 
-    const heroVisibility = heroBounds
-      ? clamp(heroBounds.bottom / window.innerHeight)
-      : 0;
+    function updateVisibility() {
+      const bounds = hero?.getBoundingClientRect();
 
-    // Reduz as estrelas na região central da Home.
-    const centerOpacity = 1 - heroVisibility * 0.55;
+      const visibility = bounds ? clamp(bounds.bottom / window.innerHeight) : 0;
 
-    gl.domElement.style.setProperty(
-      "--space-center-opacity",
-      String(centerOpacity),
-    );
+      if (visibility !== heroVisibility.current) {
+        heroVisibility.current = visibility;
 
-    gl.domElement.style.opacity = String(1 - heroVisibility * 0.05);
+        invalidate();
+      }
+    }
 
-    if (reducedMotion) return;
+    updateVisibility();
 
-    const development = document.getElementById("desenvolvimento");
+    window.addEventListener("scroll", updateVisibility, { passive: true });
 
-    const bounds = development?.getBoundingClientRect();
+    window.addEventListener("resize", updateVisibility);
 
-    const progress = clamp(Number(development?.dataset.spaceProgress ?? 0));
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
 
-    const isDevelopment =
-      development?.classList.contains("immersive-development--active") &&
-      bounds &&
-      Math.abs(bounds.top) < 5;
+      window.removeEventListener("resize", updateVisibility);
+    };
+  }, [invalidate]);
 
-    const pulse = isDevelopment
-      ? Math.max(
-          ...boundaries.map((boundary) =>
-            Math.exp(-Math.pow((progress - boundary) / 0.014, 2)),
-          ),
-        )
-      : 0;
+  useFrame(({ camera, gl }, delta) => {
+    const visibility = heroVisibility.current;
 
-    // Movimento mais lento durante a apresentação.
-    const ambientSpeed = THREE.MathUtils.lerp(0.18, 0.055, heroVisibility);
+    if (visibility !== lastVisibility.current) {
+      // Reduz as estrelas na região central da Home.
 
-    const targetSpeed = isDevelopment ? 0.65 + pulse * 12 : ambientSpeed;
+      gl.domElement.style.setProperty(
+        "--space-center-opacity",
+        String(1 - visibility * 0.55),
+      );
+
+      gl.domElement.style.opacity = String(1 - visibility * 0.05);
+
+      lastVisibility.current = visibility;
+    }
+
+    if (reducedMotion || light) return;
+
+    // Movimento ambiente mais lento durante a Home.
+
+    const ambientSpeed = THREE.MathUtils.lerp(0.18, 0.055, visibility);
 
     const step = Math.min(delta, 0.05);
 
-    speed.current = THREE.MathUtils.damp(speed.current, targetSpeed, 3, step);
+    speed.current = THREE.MathUtils.damp(speed.current, ambientSpeed, 3, step);
 
     distance.current += speed.current * step;
 
     camera.position.z = 12;
 
-    if (group.current) {
-      group.current.rotation.z +=
-        step * THREE.MathUtils.lerp(0.003, 0.0008, heroVisibility);
+    if (!group.current) return;
 
-      group.current.children.forEach((child, index) => {
-        const points = child as THREE.Points;
+    group.current.rotation.z +=
+      step * THREE.MathUtils.lerp(0.003, 0.0008, visibility);
 
-        const positions = points.geometry.getAttribute(
-          "position",
-        ) as THREE.BufferAttribute;
+    group.current.children.forEach((child, index) => {
+      const points = child as THREE.Points;
 
-        const original = stars[index];
+      const positions = points.geometry.getAttribute(
+        "position",
+      ) as THREE.BufferAttribute;
 
-        for (let i = 0; i < positions.count; i++) {
-          const z = original[i * 3 + 2];
+      const original = stars[index];
 
-          positions.setZ(
-            i,
-            10 -
-              THREE.MathUtils.euclideanModulo(10 - z - distance.current, 190),
-          );
-        }
+      for (let i = 0; i < positions.count; i++) {
+        const z = original[i * 3 + 2];
 
-        positions.needsUpdate = true;
-      });
-    }
+        positions.setZ(
+          i,
+          10 - THREE.MathUtils.euclideanModulo(10 - z - distance.current, 190),
+        );
+      }
 
-    if (material.current) {
-      material.current.size = THREE.MathUtils.damp(
-        material.current.size,
-        0.055 + pulse * 0.035,
-        4,
-        step,
-      );
-    }
+      positions.needsUpdate = true;
+    });
   });
 
   return (
     <group ref={group}>
-      {stars.map((positions, index) => (
+      {animatedStars.map((positions, index) => (
         <points key={index} frustumCulled={false}>
           <bufferGeometry>
             <bufferAttribute
               attach="attributes-position"
-              args={[positions.slice(), 3]}
+              args={[positions, 3]}
             />
           </bufferGeometry>
 
           <pointsMaterial
-            ref={index === 2 ? material : undefined}
             color={["#7996c4", "#d6e5ff", "#ffffff"][index]}
             size={[0.035, 0.045, 0.055][index]}
             opacity={[0.38, 0.65, 0.85][index]}
@@ -157,6 +169,14 @@ function Space() {
 }
 
 export default function SpaceBackground() {
+  const compact = useMediaQuery(compactViewportQuery);
+
+  const touch = useMediaQuery("(pointer: coarse)");
+
+  const reducedMotion = useMediaQuery(reducedMotionQuery);
+
+  const light = compact || touch;
+
   return (
     <div className="global-space-background" aria-hidden="true">
       <Canvas
@@ -166,13 +186,14 @@ export default function SpaceBackground() {
           near: 0.1,
           far: 220,
         }}
-        dpr={[1, 1.5]}
+        dpr={light ? 1 : [1, 1.5]}
+        frameloop={light || reducedMotion ? "demand" : "always"}
         gl={{
           alpha: true,
-          antialias: true,
+          antialias: !light,
         }}
       >
-        <Space />
+        <Space light={light} reducedMotion={reducedMotion} />
       </Canvas>
 
       <div className="global-space-vignette" />

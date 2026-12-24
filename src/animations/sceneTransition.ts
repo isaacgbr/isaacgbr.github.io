@@ -1,7 +1,15 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import {
+  compactViewportQuery,
+  reducedMotionQuery,
+} from "../hooks/useMediaQuery";
+
 gsap.registerPlugin(ScrollTrigger);
+
+const mobileViewportQuery =
+  "(max-width: 640px), " + "(max-width: 1024px) and (max-height: 500px)";
 
 export function createSceneTransition() {
   const main = document.querySelector("main");
@@ -12,11 +20,25 @@ export function createSceneTransition() {
   let transitioning = false;
   let timeline: gsap.core.Timeline | null = null;
 
-  function navigate(target: HTMLElement, hash: string) {
-    window.scrollTo({
-      top: target.getBoundingClientRect().top + window.scrollY,
-      behavior: "instant",
-    });
+  function navigate(
+    target: HTMLElement,
+    hash: string,
+    compact: boolean,
+    smooth = false,
+  ) {
+    if (compact) {
+      target.focus({ preventScroll: true });
+
+      target.scrollIntoView({
+        block: "start",
+        behavior: smooth ? "smooth" : "instant",
+      });
+    } else {
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY,
+        behavior: "instant",
+      });
+    }
 
     ScrollTrigger.update();
 
@@ -39,9 +61,13 @@ export function createSceneTransition() {
 
     if (!(event.target instanceof Element)) return;
 
-    const link = event.target.closest<HTMLAnchorElement>(
-      ".header-logo, .header-nav a, .hero-button",
-    );
+    const mobile = window.matchMedia(mobileViewportQuery).matches;
+
+    const selector = mobile
+      ? ".header-logo, .header-nav a, .hero-button, .contact-back-top"
+      : ".header-logo, .header-nav a, .hero-button";
+
+    const link = event.target.closest<HTMLAnchorElement>(selector);
 
     if (!link) return;
 
@@ -55,16 +81,17 @@ export function createSceneTransition() {
 
     event.preventDefault();
 
-    if (transitioning) return;
+    const compact = window.matchMedia(compactViewportQuery).matches;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reducedMotion = window.matchMedia(reducedMotionQuery).matches;
 
-    if (reducedMotion) {
-      navigate(target, hash);
+    if (compact || reducedMotion) {
+      navigate(target, hash, compact, mobile && !reducedMotion);
+
       return;
     }
+
+    if (transitioning) return;
 
     transitioning = true;
 
@@ -107,7 +134,7 @@ export function createSceneTransition() {
         0,
       )
       .call(() => {
-        navigate(target, hash);
+        navigate(target, hash, false);
       })
       .to(
         main,

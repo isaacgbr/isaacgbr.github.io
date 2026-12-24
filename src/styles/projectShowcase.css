@@ -23,6 +23,10 @@
   background: transparent;
 }
 
+.project-showcase[open] {
+  overscroll-behavior: contain;
+}
+
 /* Estrutura da cabine */
 
 .showcase-shell {
@@ -488,84 +492,22 @@
     #15263d
   );
 }
-
-.showcase-button:hover,
 .showcase-button:focus-visible,
-.showcase-close:hover,
-.showcase-close:focus-visible {
+.showcase-close:focus-visible{
   border-color: rgba(140, 174, 255, 0.8);
 
   background: #233b5b;
 
   box-shadow: 0 0 18px rgba(80, 130, 220, 0.15);
 }
+@media (hover: hover) and (pointer: fine) {.showcase-button:hover,
+.showcase-close:hover{
+  border-color: rgba(140, 174, 255, 0.8);
 
-/* Responsividade */
+  background: #233b5b;
 
-@media (max-width: 1100px) {
-  .showcase-panel {
-    min-height: auto;
-    padding: 32px;
-  }
-
-  .showcase-layout {
-    gap: 32px;
-  }
-
-  .showcase-information {
-    padding-left: 20px;
-  }
-}
-
-@media (max-width: 900px) {
-  .showcase-shell {
-    padding: 24px;
-  }
-
-  .showcase-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-
-  .showcase-information {
-    padding-left: 0;
-    padding-top: 24px;
-
-    border-left: none;
-    border-top: 1px solid rgba(130, 165, 215, 0.13);
-  }
-}
-
-@media (max-width: 480px) {
-  .showcase-shell {
-    padding: 12px;
-  }
-
-  .showcase-panel {
-    padding: 24px;
-  }
-
-  .showcase-header {
-    margin-bottom: 20px;
-  }
-
-  .showcase-header-controls {
-    gap: 12px;
-  }
-
-  .showcase-category {
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-
-  .showcase-description {
-    font-size: 13px;
-  }
-
-  .showcase-technologies {
-    gap: 14px;
-  }
-}
+  box-shadow: 0 0 18px rgba(80, 130, 220, 0.15);
+}}
 
 /* Acessibilidade */
 

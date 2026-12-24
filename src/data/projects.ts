@@ -38,30 +38,24 @@ export const projects: Project[] = [
   },
 
   {
-    id: "focuslist",
-    name: "FocusList",
-    category: "Produtividade e Organização",
-    type: "personal",
-    image: "/images/projects/focuslist.webp",
+    id: "studio-voce-bonita",
+    name: "Studio Você Bonita",
+    category: "Landing Page — Beleza e Estética",
+    type: "commercial",
+    image: "/images/projects/studio-voce-bonita.webp",
 
     description:
-      "Aplicação web para organizar atividades em áreas, listas e tarefas, com acompanhamento de prazos, prioridades e progresso.",
+      "Landing page desenvolvida para um estúdio de beleza, com apresentação de procedimentos, galeria de resultados e agendamento pelo WhatsApp.",
 
-    technologies: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "React Router",
-      "Tailwind CSS",
-    ],
+    technologies: ["React", "TypeScript", "CSS", "Vite", "Cloudflare"],
 
     features: [
-      "Organização por áreas, listas e tarefas",
-      "Dashboard com indicadores de progresso",
-      "Gestão de tarefas e instalação como PWA",
+      "Navegação com transições cinematográficas",
+      "Catálogo de procedimentos e resultados",
+      "Agendamento pelo WhatsApp",
     ],
 
-    repository: "https://github.com/isaacgbr/focus-list",
+    website: "https://studio-voce-bonita.pages.dev/",
   },
 
   {
@@ -91,45 +85,5 @@ export const projects: Project[] = [
     ],
 
     website: "https://edivaldo-bebidas.pages.dev/",
-  },
-
-  {
-    id: "studio-mary-jane",
-    name: "Studio Você Bonita",
-    category: "Landing Page — Beleza e Estética",
-    type: "commercial",
-    image: "/images/projects/studio-voce-bonita.webp",
-
-    description:
-      "Landing page desenvolvida para um estúdio de beleza, com apresentação de procedimentos, galeria de resultados e agendamento pelo WhatsApp.",
-
-    technologies: ["React", "TypeScript", "CSS", "Vite", "Cloudflare"],
-
-    features: [
-      "Navegação com transições cinematográficas",
-      "Catálogo de procedimentos e resultados",
-      "Agendamento pelo WhatsApp",
-    ],
-
-    website: "https://studio-voce-bonita.pages.dev/",
-  },
-
-  {
-    id: "lyluhxz-3d",
-    name: "Lyluhxz 3D",
-    category: "Landing Page — Impressão 3D",
-    type: "commercial",
-    image: "/images/projects/lyluhxz-3d.webp",
-
-    description:
-      "Landing page cinematográfica para um estúdio de action figures personalizadas em resina 3D, apresentando seu processo de produção, inspirações e trabalhos.",
-
-    technologies: ["React", "TypeScript", "CSS", "Vite", "GSAP"],
-
-    features: [
-      "Animações cinematográficas controladas pela rolagem",
-      "Carrossel interativo de personagens",
-      "Solicitação de orçamentos pelo WhatsApp",
-    ],
   },
 ];

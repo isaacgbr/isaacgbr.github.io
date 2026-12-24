@@ -1,85 +1,30 @@
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Draggable } from "gsap/Draggable";
 
-gsap.registerPlugin(ScrollTrigger, Draggable);
+import { reducedMotionQuery } from "../hooks/useMediaQuery";
+import { createAnimatedContent } from "./animatedContent";
+
+gsap.registerPlugin(Draggable);
 
 /**
- * Controla a entrada cinematográfica da cena
- * e sua reversão durante a rolagem.
+ * Revelação progressiva da cena de projetos.
  */
 export function createProjectsAnimations(container: HTMLElement) {
-  const select = gsap.utils.selector(container);
-  const media = gsap.matchMedia();
-
-  media.add("(prefers-reduced-motion: no-preference)", () => {
-    const entrance = gsap.timeline({
-      scrollTrigger: {
-        trigger: container,
-        start: "top 90%",
-        end: "top 15%",
-        scrub: 0.6,
-      },
-    });
-
-    /* Revelação da iluminação ambiental */
-    entrance.fromTo(
-      select(".projects-environment"),
-      { opacity: 0 },
-      {
-        opacity: 1,
-        duration: 1.2,
-        ease: "sine.inOut",
-      },
-      0,
-    );
-
-    /* Entrada suave do título */
-    entrance.fromTo(
-      select(".projects-heading"),
-      { opacity: 0, y: 25 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-        ease: "power2.out",
-      },
-      0.1,
-    );
-
-    /* Revelação da galeria */
-    entrance.fromTo(
-      select(".projects-gallery"),
-      { opacity: 0, y: 30 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: "power2.out",
-      },
-      0.25,
-    );
-
-    /* Entrada dos controles */
-    entrance.fromTo(
-      select(".projects-controls"),
-      { opacity: 0, y: 8 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        ease: "power2.out",
-      },
-      0.75,
-    );
-  });
-
-  return () => media.revert();
+  return createAnimatedContent(
+    container,
+    ".projects-heading, .projects-gallery, .projects-controls, .projects-pagination",
+    {
+      distance: 18,
+      duration: 0.8,
+      stagger: 0.12,
+      blur: 0,
+    },
+  );
 }
 
 /**
  * Permite navegar horizontalmente pela galeria
- * utilizando o movimento de arraste do mouse.
+ * com arraste por toque ou mouse.
  */
 export function createProjectsDrag(
   gallery: HTMLElement,
@@ -89,15 +34,12 @@ export function createProjectsDrag(
 
   if (!track) return;
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+  const reducedMotion = window.matchMedia(reducedMotionQuery);
 
-  /* Controla a distinção entre clique e arraste */
   let suppressClick = false;
 
   function handleClick(event: MouseEvent) {
-    if (!suppressClick) return;
+    if (!suppressClick || event.detail === 0) return;
 
     event.preventDefault();
     event.stopPropagation();
@@ -109,6 +51,7 @@ export function createProjectsDrag(
     type: "x",
     trigger: gallery,
     dragClickables: true,
+    allowNativeTouchScrolling: true,
     minimumMovement: 8,
     dragResistance: 0.35,
 
@@ -120,7 +63,6 @@ export function createProjectsDrag(
     cursor: "grab",
     activeCursor: "grabbing",
 
-    /* Prepara uma nova interação */
     onPress() {
       suppressClick = false;
 
@@ -130,14 +72,12 @@ export function createProjectsDrag(
       this.update();
     },
 
-    /* Impede a abertura acidental de projetos */
     onDragStart() {
       suppressClick = true;
 
       gallery.classList.add("is-dragging");
     },
 
-    /* Define o próximo projeto após o arraste */
     onDragEnd() {
       const distance = this.x;
 
@@ -147,21 +87,22 @@ export function createProjectsDrag(
         onNavigate(distance < 0 ? 1 : -1);
       }
 
-      /* Retorna suavemente ao centro */
       gsap.to(track, {
         x: 0,
-        duration: reducedMotion ? 0 : 0.45,
+        duration: reducedMotion.matches ? 0 : 0.45,
         ease: "power3.out",
       });
     },
   });
 
-  /* Remove eventos e animações ao desmontar */
   return () => {
     draggable.kill();
 
     gsap.killTweensOf(track);
-    gsap.set(track, { clearProps: "transform" });
+
+    gsap.set(track, {
+      clearProps: "transform",
+    });
 
     gallery.removeEventListener("click", handleClick, true);
 

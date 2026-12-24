@@ -23,6 +23,7 @@ export default function HeroScene() {
     <section
       ref={heroRef}
       id="inicio"
+      tabIndex={-1}
       className="hero"
       aria-labelledby="hero-title"
     >
@@ -42,7 +43,6 @@ export default function HeroScene() {
       </div>
 
       <div className="hero-fade" aria-hidden="true" />
-      <div className="hero-vignette" aria-hidden="true" />
 
       <div className="hero-content">
         <h1 id="hero-title" className="hero-title">

@@ -47,7 +47,9 @@ export default function PrivacyPolicy() {
         aria-haspopup="dialog"
         onClick={openPolicy}
       >
-        Política de Privacidade
+        <span className="privacy-label-desktop">Política de Privacidade</span>
+
+        <span className="privacy-label-mobile">Privacidade</span>
       </button>
 
       <dialog
@@ -253,11 +255,14 @@ export default function PrivacyPolicy() {
                 <li>Confirmação da existência de tratamento;</li>
                 <li>Acesso aos seus dados pessoais;</li>
                 <li>Correção de dados incompletos ou incorretos;</li>
+
                 <li>
                   Anonimização, bloqueio ou eliminação de dados desnecessários
                   ou tratados irregularmente;
                 </li>
+
                 <li>Informações sobre o compartilhamento de dados;</li>
+
                 <li>
                   Portabilidade, oposição ao tratamento e demais direitos
                   previstos na legislação.

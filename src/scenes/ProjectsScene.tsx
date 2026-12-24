@@ -34,6 +34,7 @@ export default function ProjectsScene() {
   const activeProject = projects[activeIndex];
 
   /* Inicializa as animações e o arraste */
+
   useGSAP(
     () => {
       if (!projectsRef.current || !galleryRef.current) {
@@ -60,6 +61,7 @@ export default function ProjectsScene() {
   );
 
   /* Navegação circular entre os projetos */
+
   function navigate(direction: number) {
     if (selection) return;
 
@@ -68,7 +70,16 @@ export default function ProjectsScene() {
     });
   }
 
+  /* Navegação direta pelos indicadores */
+
+  function navigateTo(index: number) {
+    if (selection) return;
+
+    setActiveIndex(index);
+  }
+
   /* Calcula a posição relativa dos cards */
+
   function getPosition(index: number) {
     const total = projects.length;
 
@@ -82,6 +93,7 @@ export default function ProjectsScene() {
   }
 
   /* Seleciona ou abre o projeto central */
+
   function handleProjectSelect(project: Project, element: HTMLButtonElement) {
     if (selection) return;
 
@@ -101,6 +113,7 @@ export default function ProjectsScene() {
   }
 
   /* Retorna à galeria preservando sua posição */
+
   function handleShowcaseClose() {
     setSelection(null);
   }
@@ -110,13 +123,16 @@ export default function ProjectsScene() {
       <section
         ref={projectsRef}
         id="projetos"
+        tabIndex={-1}
         className="projects-scene"
         aria-labelledby="projects-title"
       >
         {/* Iluminação ambiental */}
+
         <div className="projects-environment" aria-hidden="true" />
 
         {/* Identidade da cena */}
+
         <div className="projects-heading">
           <h2 id="projects-title">Projetos</h2>
 
@@ -124,6 +140,7 @@ export default function ProjectsScene() {
         </div>
 
         {/* Galeria interativa */}
+
         <div ref={galleryRef} className="projects-gallery">
           <div className="projects-track">
             {projects.map((project, index) => (
@@ -138,9 +155,11 @@ export default function ProjectsScene() {
         </div>
 
         {/* Controles e identificação do projeto */}
+
         <div className="projects-controls">
           <button
             type="button"
+            className="projects-prev"
             onClick={() => navigate(-1)}
             aria-label="Projeto anterior"
           >
@@ -148,20 +167,50 @@ export default function ProjectsScene() {
           </button>
 
           <div className="projects-caption" aria-live="polite">
+            <span className="projects-mobile-counter">
+              {String(activeIndex + 1).padStart(2, "0")}
+              {" / "}
+              {String(projects.length).padStart(2, "0")}
+            </span>
+
             <h3>{activeProject.name}</h3>
+
             <p>{activeProject.category}</p>
           </div>
 
           <button
             type="button"
+            className="projects-next"
             onClick={() => navigate(1)}
             aria-label="Próximo projeto"
           >
             <ArrowRight size={19} strokeWidth={1.5} />
           </button>
+
+          {/* Indicadores interativos mobile */}
+
+          <div
+            className="projects-mobile-pagination"
+            role="group"
+            aria-label="Selecionar projeto"
+          >
+            {projects.map((project, index) => (
+              <button
+                key={project.id}
+                type="button"
+                className={index === activeIndex ? "is-active" : undefined}
+                aria-label={`Selecionar ${project.name}`}
+                aria-current={index === activeIndex ? "true" : undefined}
+                onClick={() => navigateTo(index)}
+              >
+                <span aria-hidden="true" />
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Indicadores da posição atual */}
+        {/* Indicadores desktop */}
+
         <div className="projects-pagination" aria-hidden="true">
           {projects.map((project, index) => (
             <span
@@ -173,6 +222,7 @@ export default function ProjectsScene() {
       </section>
 
       {/* Apresentação imersiva do projeto selecionado */}
+
       {selection && (
         <ProjectShowcase
           key={selection.project.id}

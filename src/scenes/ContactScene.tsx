@@ -1,20 +1,22 @@
-﻿import { useRef } from "react";
+﻿import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUp, ArrowUpRight, MapPin, X } from "lucide-react";
 
-import { ArrowUp, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa6";
+
 import { SiGmail } from "react-icons/si";
 
 import ContactForm from "../components/ContactForm";
-
 import PrivacyPolicy from "../components/PrivacyPolicy";
+
+import { useMediaQuery } from "../hooks/useMediaQuery";
+
+import { createAnimatedContent } from "../animations/animatedContent";
 
 import "../styles/contact.css";
 
-gsap.registerPlugin(ScrollTrigger);
+const contactCompactQuery = "(max-width: 1024px)";
 
 const gmailParams = new URLSearchParams({
   view: "cm",
@@ -61,35 +63,85 @@ const contactLinks = [
 export default function ContactScene() {
   const sceneRef = useRef<HTMLElement>(null);
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const previousOverflow = useRef<string | null>(null);
+
+  const compact = useMediaQuery(contactCompactQuery);
+
+  /* Restaura a rolagem após fechar o formulário. */
+
+  function restoreScroll() {
+    if (previousOverflow.current !== null) {
+      document.body.style.overflow = previousOverflow.current;
+
+      previousOverflow.current = null;
+    }
+  }
+
+  /* Abre o formulário em dispositivos compactos. */
+
+  function openContact() {
+    const dialog = dialogRef.current;
+
+    if (!dialog || dialog.open) return;
+
+    dialog.showModal();
+
+    previousOverflow.current = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeContact() {
+    dialogRef.current?.close();
+
+    restoreScroll();
+  }
+
+  /* Limpeza ao desmontar ou alterar o layout. */
+
+  useEffect(() => {
+    return () => {
+      if (previousOverflow.current !== null) {
+        document.body.style.overflow = previousOverflow.current;
+
+        previousOverflow.current = null;
+      }
+    };
+  }, [compact]);
+
+  /* Revelação progressiva inspirada no AnimatedContent. */
+
   useGSAP(
     () => {
-      const media = gsap.matchMedia();
+      if (!sceneRef.current) return;
 
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".contact-reveal", {
-          opacity: 0,
-          y: 24,
-          duration: 0.9,
-          stagger: 0.12,
-          ease: "power3.out",
-
-          scrollTrigger: {
-            trigger: sceneRef.current,
-            start: "top 75%",
-            toggleActions: "play none none reverse",
-          },
-        });
-      });
-
-      return () => media.revert();
+      return createAnimatedContent(
+        sceneRef.current,
+        ".contact-reveal, .contact-modal-trigger",
+        {
+          distance: 16,
+          duration: 0.7,
+          stagger: 0.1,
+          blur: 0,
+        },
+      );
     },
-    { scope: sceneRef },
+    {
+      scope: sceneRef,
+      dependencies: [compact],
+      revertOnUpdate: true,
+    },
   );
 
   return (
     <section
       ref={sceneRef}
       id="contato"
+      tabIndex={-1}
       className="contact-scene"
       aria-labelledby="contact-title"
     >
@@ -97,8 +149,7 @@ export default function ContactScene() {
         <div className="contact-content">
           <h2 id="contact-title" className="contact-reveal">
             Vamos
-            <br />
-            conversar?
+            <br /> conversar?
           </h2>
 
           <p className="contact-description contact-reveal">
@@ -107,6 +158,7 @@ export default function ContactScene() {
 
           <div className="contact-location contact-reveal">
             <MapPin size={16} strokeWidth={1.5} />
+
             <span>Teresina — PI, Brasil</span>
           </div>
 
@@ -122,26 +174,98 @@ export default function ContactScene() {
                 rel="noopener noreferrer"
               >
                 <Icon size={23} aria-hidden="true" />
+
                 <span>{name}</span>
               </a>
             ))}
           </nav>
+
+          {compact && (
+            <button
+              ref={triggerRef}
+              type="button"
+              className="contact-modal-trigger"
+              aria-haspopup="dialog"
+              aria-controls="contact-message-dialog"
+              onClick={openContact}
+            >
+              Enviar mensagem
+              <ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" />
+            </button>
+          )}
         </div>
 
-        <div className="contact-form-container contact-reveal">
-          <ContactForm />
-        </div>
+        {/* Formulário responsivo. */}
+
+        {compact ? (
+          <dialog
+            ref={dialogRef}
+            id="contact-message-dialog"
+            className="contact-message-dialog"
+            aria-label="Envie uma mensagem"
+            onClose={() => {
+              restoreScroll();
+
+              triggerRef.current?.focus({
+                preventScroll: true,
+              });
+            }}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                closeContact();
+              }
+            }}
+          >
+            <div className="contact-modal-content">
+              <button
+                type="button"
+                className="contact-modal-close"
+                aria-label="Fechar formulário"
+                onClick={closeContact}
+              >
+                <X size={20} strokeWidth={1.5} />
+              </button>
+
+              <ContactForm />
+            </div>
+          </dialog>
+        ) : (
+          <div className="contact-form-container contact-reveal">
+            <ContactForm />
+          </div>
+        )}
       </div>
 
+      {/* Rodapé responsivo. */}
+
       <footer className="contact-footer">
-        <span>© {new Date().getFullYear()} Isaac Gabriel</span>
+        <span className="contact-copyright">
+          © {new Date().getFullYear()} Isaac Gabriel
+        </span>
 
-        <PrivacyPolicy />
+        {compact ? (
+          <>
+            <a
+              href="#inicio"
+              className="contact-back-top"
+              aria-label="Voltar ao topo"
+            >
+              <ArrowUp size={12} strokeWidth={1.5} aria-hidden="true" />
+              Voltar ao topo
+            </a>
 
-        <a href="#inicio">
-          Voltar ao início
-          <ArrowUp size={15} strokeWidth={1.5} />
-        </a>
+            <PrivacyPolicy />
+          </>
+        ) : (
+          <>
+            <PrivacyPolicy />
+
+            <a href="#inicio">
+              Voltar ao início
+              <ArrowUp size={15} strokeWidth={1.5} />
+            </a>
+          </>
+        )}
       </footer>
     </section>
   );

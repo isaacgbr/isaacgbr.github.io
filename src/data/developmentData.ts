@@ -1,15 +1,13 @@
 export interface Technology {
   name: string;
-  description: string;
   icon?: string;
-  symbol?: string;
+  symbol?: "api" | "jwt" | "sql";
   monochrome?: boolean;
 }
 
-export interface Chapter {
+export interface TechnologyGroup {
   title: string;
-  subtitle: string;
-  competencies: string[];
+  competencies: string;
   technologies: Technology[];
 }
 
@@ -19,173 +17,135 @@ function icon(name: string) {
   return `${base}/${name}/${name}-original.svg`;
 }
 
-export const chapters: Chapter[] = [
+export const technologyGroups: TechnologyGroup[] = [
   {
     title: "Frontend",
-    subtitle: "Interfaces e experiências interativas.",
 
-    competencies: [
-      "Desenvolvimento de interfaces web",
-      "Design responsivo",
-      "Componentização",
-    ],
+    competencies:
+      "Interfaces responsivas, componentização, gerenciamento de estado e integração com APIs.",
 
     technologies: [
       {
         name: "HTML5",
         icon: icon("html5"),
-        description: "HTML semântico, formulários e acessibilidade.",
       },
       {
         name: "CSS3",
         icon: icon("css3"),
-        description: "Layouts responsivos com Flexbox e Grid.",
       },
       {
         name: "JavaScript",
         icon: icon("javascript"),
-        description: "Lógica, eventos e operações assíncronas.",
       },
       {
         name: "React",
         icon: icon("react"),
-        description: "Estado, hooks e consumo de APIs.",
       },
       {
-        name: "GSAP",
-        symbol: "GSAP",
-        description: "Animações e experiências controladas por scroll.",
+        name: "Tailwind CSS",
+        icon: icon("tailwindcss"),
       },
       {
-        name: "Three.js",
-        icon: icon("threejs"),
-        monochrome: true,
-        description: "Cenas, câmera e renderização 3D.",
+        name: "Vite",
+        icon: icon("vitejs"),
       },
     ],
   },
 
   {
     title: "Backend",
-    subtitle: "Lógica, processamento e comunicação.",
 
-    competencies: [
-      "Desenvolvimento de APIs REST",
-      "Lógica e regras de negócio",
-      "Validação de dados",
-    ],
+    competencies:
+      "Desenvolvimento de APIs REST, arquitetura em camadas, regras de negócio, validação e autenticação.",
 
     technologies: [
       {
         name: "TypeScript",
         icon: icon("typescript"),
-        description: "Tipos, interfaces e contratos de dados.",
       },
       {
         name: "Node.js",
         icon: icon("nodejs"),
-        description: "Execução de JavaScript no servidor.",
       },
       {
         name: "Express",
         icon: icon("express"),
         monochrome: true,
-        description: "Rotas, middlewares e tratamento de erros.",
       },
       {
         name: "REST API",
-        symbol: "API",
-        description: "Endpoints HTTP e operações CRUD.",
+        symbol: "api",
       },
       {
         name: "JWT",
-        symbol: "JWT",
-        description: "Tokens de autenticação e rotas protegidas.",
+        symbol: "jwt",
       },
     ],
   },
 
   {
-    title: "Banco de Dados",
-    subtitle: "Estrutura, persistência e relacionamentos.",
+    title: "Banco de dados",
 
-    competencies: [
-      "Modelagem de dados",
-      "Relacionamentos entre tabelas",
-      "Consultas SQL",
-    ],
+    competencies:
+      "Modelagem de dados relacionais, consultas SQL e persistência de dados.",
 
     technologies: [
       {
-        name: "SQL",
-        symbol: "SQL",
-        description: "Consultas, filtros e junções.",
-      },
-      {
         name: "PostgreSQL",
         icon: icon("postgresql"),
-        description: "Modelagem relacional e integridade.",
       },
       {
-        name: "SQLite",
-        icon: icon("sqlite"),
-        description: "Persistência em banco local embarcado.",
+        name: "SQL",
+        symbol: "sql",
       },
       {
-        name: "Prisma ORM",
+        name: "Prisma",
         icon: icon("prisma"),
         monochrome: true,
-        description: "Modelos, migrations e consultas tipadas.",
       },
       {
         name: "Supabase",
         icon: icon("supabase"),
-        description: "Banco gerenciado e controle de acesso.",
       },
     ],
   },
 
   {
-    title: "IA & Ferramentas",
-    subtitle: "Apoio ao desenvolvimento e à entrega.",
+    title: "Ferramentas e IA",
 
-    competencies: [
-      "Planejamento técnico",
-      "Controle de versão",
-      "Validação e publicação",
-    ],
+    competencies:
+      "Versionamento, testes de APIs, publicação de aplicações, produção de materiais visuais e desenvolvimento assistido por IA.",
 
     technologies: [
       {
-        name: "ChatGPT",
-        symbol: "GPT",
-        description: "Planejamento, documentação e esclarecimento de dúvidas.",
-      },
-      {
-        name: "Codex",
-        symbol: ">_",
-        description: "Implementação, refatoração e revisão de código.",
-      },
-      {
         name: "Git",
         icon: icon("git"),
-        description: "Histórico e controle de alterações.",
       },
       {
         name: "GitHub",
         icon: icon("github"),
         monochrome: true,
-        description: "Repositórios e colaboração com pull requests.",
       },
       {
         name: "Postman",
         icon: icon("postman"),
-        description: "Validação de requisições e respostas HTTP.",
       },
       {
         name: "Cloudflare",
         icon: icon("cloudflare"),
-        description: "Publicação de aplicações web.",
+      },
+      {
+        name: "Canva",
+        icon: icon("canva"),
+      },
+      {
+        name: "ChatGPT",
+        icon: "/images/technologies/chatgpt.svg",
+        monochrome: true,
+      },
+      {
+        name: "Codex",
+        icon: "/images/technologies/codex.svg",
       },
     ],
   },

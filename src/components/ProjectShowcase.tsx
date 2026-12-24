@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, Check, X } from "lucide-react";
 
@@ -20,6 +20,8 @@ import type { IconType } from "react-icons";
 import { projects, type Project } from "../data/projects";
 
 import { createProjectShowcaseAnimation } from "../animations/projectShowcaseAnimations";
+
+import { compactViewportQuery, useMediaQuery } from "../hooks/useMediaQuery";
 
 import "../styles/projectShowcase.css";
 
@@ -81,6 +83,7 @@ const technologyIcons: Record<string, { icon: IconType; color: string }> = {
 /**
  * Apresentação expandida do projeto selecionado.
  */
+
 export default function ProjectShowcase({
   project,
   sourceElement,
@@ -89,6 +92,12 @@ export default function ProjectShowcase({
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const closeAnimationRef = useRef<(() => void) | null>(null);
+
+  const [featuresExpanded, setFeaturesExpanded] = useState(false);
+
+  const compact = useMediaQuery(compactViewportQuery);
+
+  const showFeatures = !compact || featuresExpanded;
 
   const projectNumber = String(
     projects.findIndex((item) => item.id === project.id) + 1,
@@ -110,19 +119,21 @@ export default function ProjectShowcase({
 
       dialog.showModal();
 
-      const sourceBounds = sourceElement.getBoundingClientRect();
+      const isCompact = window.matchMedia(compactViewportQuery).matches;
 
-      const animation = createProjectShowcaseAnimation(
-        dialog,
-        sourceElement,
-        sourceBounds,
-        onClose,
-      );
+      const animation = isCompact
+        ? null
+        : createProjectShowcaseAnimation(
+            dialog,
+            sourceElement,
+            sourceElement.getBoundingClientRect(),
+            onClose,
+          );
 
-      closeAnimationRef.current = animation.close;
+      closeAnimationRef.current = animation?.close ?? onClose;
 
       return () => {
-        animation.destroy();
+        animation?.destroy();
 
         dialog.close();
 
@@ -150,6 +161,11 @@ export default function ProjectShowcase({
       onCancel={(event) => {
         event.preventDefault();
         handleClose();
+      }}
+      onClick={(event) => {
+        if (compact && event.target === event.currentTarget) {
+          handleClose();
+        }
       }}
     >
       <div className="showcase-shell">
@@ -180,7 +196,7 @@ export default function ProjectShowcase({
                 aria-label="Fechar projeto"
                 autoFocus
               >
-                <X size={22} strokeWidth={1.5} />
+                <X size={20} strokeWidth={1.5} />
               </button>
             </div>
           </header>
@@ -208,35 +224,27 @@ export default function ProjectShowcase({
                 {project.name}
               </h2>
 
-              <p className="showcase-description">{project.description}</p>
-
-              {/* Funcionalidades */}
-
-              {project.features.length > 0 && (
-                <section className="showcase-section">
-                  <h3>Funcionalidades</h3>
-
-                  <ul className="showcase-features">
-                    {project.features.map((feature) => (
-                      <li key={feature}>
-                        <Check size={15} strokeWidth={1.5} aria-hidden="true" />
-
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+              {compact && <div className="showcase-segments" role="group" aria-label="Informa??es do projeto">
+                <button type="button" aria-pressed={!featuresExpanded} onClick={() => setFeaturesExpanded(false)}>Vis?o geral</button>
+                <button type="button" aria-pressed={featuresExpanded} onClick={() => setFeaturesExpanded(true)}>Funcionalidades</button>
+              </div>}
+              <div className="showcase-details">
+                <p className="showcase-description" hidden={compact && featuresExpanded}>{project.description}</p>
+                <section className="showcase-section" hidden={!showFeatures}>
+                  {!compact && <h3>Funcionalidades</h3>}
+                  <ul className="showcase-features">{project.features.map(feature => <li key={feature}><Check size={15} aria-hidden="true" /><span>{feature}</span></li>)}</ul>
                 </section>
-              )}
-
+              </div>
               {/* Tecnologias */}
 
               {project.technologies.length > 0 && (
-                <section className="showcase-section">
+                <section className="showcase-section showcase-technology-section">
                   <h3>Tecnologias</h3>
 
                   <div className="showcase-technologies">
                     {project.technologies.map((technology) => {
                       const item = technologyIcons[technology];
+
                       const Icon = item?.icon;
 
                       return (

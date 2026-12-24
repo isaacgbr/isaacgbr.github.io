@@ -1,7 +1,6 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 
 import Header from "./components/Header";
-import SpaceBackground from "./components/SpaceBackground";
 import HeroScene from "./scenes/HeroScene";
 import AboutScene from "./scenes/AboutScene";
 import DevelopmentScene from "./scenes/DevelopmentScene";
@@ -13,6 +12,8 @@ import { createSceneTransition } from "./animations/sceneTransition";
 import "./styles/space-atmosphere.css";
 import "./styles/scene-transition.css";
 
+const SpaceBackground = lazy(() => import("./components/SpaceBackground"));
+
 export default function App() {
   useEffect(() => {
     return createSceneTransition();
@@ -20,7 +21,9 @@ export default function App() {
 
   return (
     <>
-      <SpaceBackground />
+      <Suspense fallback={null}>
+        <SpaceBackground />
+      </Suspense>
 
       <Header />
 

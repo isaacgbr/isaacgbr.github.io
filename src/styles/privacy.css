@@ -15,15 +15,15 @@
   cursor: pointer;
 
   transition: color 200ms ease;
-}
-
-.privacy-trigger:hover {
+}@media (hover: hover) and (pointer: fine) {.privacy-trigger:hover{
   color: #f1ede6;
-}
+}}
 
 /* Modal */
 
 .privacy-dialog {
+  --privacy-max-height: min(840px, 88dvh);
+
   box-sizing: border-box;
 
   position: fixed;
@@ -31,7 +31,7 @@
 
   width: min(800px, calc(100% - 40px));
   max-width: none;
-  max-height: min(840px, 88dvh);
+  max-height: var(--privacy-max-height);
 
   margin: auto;
   padding: 0;
@@ -49,6 +49,7 @@
     inset 0 1px 0 rgba(140, 174, 255, 0.08);
 
   font-family: var(--font-body);
+  text-align: start;
   color-scheme: dark;
 }
 
@@ -80,7 +81,7 @@
   display: flex;
   flex-direction: column;
 
-  max-height: min(840px, 88dvh);
+  max-height: var(--privacy-max-height);
   min-height: 0;
 }
 
@@ -146,12 +147,10 @@
   transition:
     background 200ms ease,
     color 200ms ease;
-}
-
-.privacy-close:hover {
+}@media (hover: hover) and (pointer: fine) {.privacy-close:hover{
   background: #243650;
   color: #f1ede6;
-}
+}}
 
 /* Área de leitura */
 
@@ -173,8 +172,8 @@
   line-height: 1.85;
 }
 
-.privacy-content:focus {
-  outline: none;
+.privacy-content:focus-visible {
+  outline-offset: -3px;
 }
 
 .privacy-content .privacy-introduction {
@@ -263,11 +262,9 @@
   text-underline-offset: 4px;
 
   overflow-wrap: anywhere;
-}
-
-.privacy-content a:hover {
+}@media (hover: hover) and (pointer: fine) {.privacy-content a:hover{
   color: #d6e4ff;
-}
+}}
 
 .privacy-external-links {
   display: flex;
@@ -313,11 +310,9 @@
   cursor: pointer;
 
   transition: background 200ms ease;
-}
-
-.privacy-footer button:hover {
+}@media (hover: hover) and (pointer: fine) {.privacy-footer button:hover{
   background: #385b89;
-}
+}}
 
 /* Acessibilidade */
 
@@ -325,61 +320,6 @@
 .privacy-dialog a:focus-visible {
   outline: 2px solid #8caeff;
   outline-offset: 4px;
-}
-
-/* Responsividade */
-
-@media (max-width: 540px) {
-  .privacy-dialog {
-    width: calc(100% - 24px);
-    max-height: 90dvh;
-  }
-
-  .privacy-panel {
-    max-height: 90dvh;
-  }
-
-  .privacy-header {
-    padding: 24px 20px;
-  }
-
-  .privacy-header h2 {
-    padding-right: 34px;
-
-    font-size: 32px;
-  }
-
-  .privacy-header p {
-    font-size: 11px;
-  }
-
-  .privacy-close {
-    top: 16px;
-    right: 16px;
-
-    width: 32px;
-    height: 32px;
-  }
-
-  .privacy-content {
-    padding: 24px 20px;
-
-    font-size: 15px;
-    line-height: 1.75;
-  }
-
-  .privacy-content section {
-    margin-bottom: 24px;
-    padding-bottom: 22px;
-  }
-
-  .privacy-content h3 {
-    font-size: 16px;
-  }
-
-  .privacy-footer {
-    padding: 14px 20px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

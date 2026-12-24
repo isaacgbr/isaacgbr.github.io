@@ -1,0 +1,2792 @@
+/* ==================================================
+   DESKTOP COM ALTURA REDUZIDA
+================================================== */
+
+@media (width > 1024px) and (max-height: 850px) {
+  .development-scene {
+    padding-block: 85px 45px;
+  }
+
+  .development-heading {
+    margin-bottom: 26px;
+  }
+
+  .development-heading h2 {
+    font-size: clamp(44px, 4.5vw, 64px);
+  }
+
+  .development-group {
+    padding: 22px 26px;
+  }
+
+  .development-group-heading {
+    margin-bottom: 18px;
+  }
+
+  .development-technologies {
+    margin-bottom: 18px;
+  }
+}
+
+/* ==================================================
+   TRANSIÇÃO ENTRE DESKTOP E TABLET
+================================================== */
+
+@media (max-width: 1100px) {
+  .showcase-panel {
+    min-height: auto;
+    padding: 32px;
+  }
+
+  .showcase-layout {
+    gap: 32px;
+  }
+
+  .showcase-information {
+    padding-left: 20px;
+  }
+
+  .contact-layout {
+    gap: 40px;
+  }
+
+  .contact-socials {
+    gap: 18px;
+  }
+}
+
+/* ==================================================
+   TABLETS NA HORIZONTAL
+================================================== */
+
+@media (max-width: 1024px) {
+  :root {
+    --compact-header-height: 64px;
+    --compact-gutter: clamp(20px, 5vw, 48px);
+    color-scheme: dark;
+  }
+
+  main > section[id]:not(.hero) {
+    scroll-margin-top: calc(
+      var(--compact-header-height) + env(safe-area-inset-top)
+    );
+  }
+
+  /* Cabeçalho */
+
+  .header {
+    position: fixed;
+    background: #080f1bef;
+    box-shadow: inset 0 -1px rgba(140, 174, 255, 0.16);
+  }
+
+  .header-container {
+    grid-template-columns: 1fr auto;
+    gap: 0 14px;
+
+    min-height: calc(var(--compact-header-height) + env(safe-area-inset-top));
+
+    padding: env(safe-area-inset-top) var(--compact-gutter) 0;
+  }
+
+  .header-logo {
+    font-size: 28px;
+  }
+
+  .header-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+    padding: 0 11px;
+
+    border: 1px solid rgba(140, 174, 255, 0.23);
+    border-radius: 6px;
+
+    background: #101b2b;
+    color: var(--color-text);
+
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .header-menu-toggle[aria-expanded="true"] {
+    border-color: var(--color-accent);
+  }
+
+  .header-menu {
+    position: absolute;
+    top: 100%;
+    right: var(--compact-gutter);
+
+    display: none;
+
+    width: min(320px, calc(100% - 2 * var(--compact-gutter)));
+
+    max-height: calc(
+      100dvh - var(--compact-header-height) - env(safe-area-inset-top) -
+        env(safe-area-inset-bottom) - 12px
+    );
+
+    padding: 8px 18px 12px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    border: 1px solid rgba(140, 174, 255, 0.24);
+    border-radius: 0 0 10px 10px;
+
+    background: #0c1727;
+    box-shadow: 0 16px 44px #0008;
+  }
+
+  .header-menu[data-open="true"] {
+    display: block;
+  }
+
+  .header-nav {
+    display: grid;
+    gap: 0;
+  }
+
+  .header-nav a,
+  .header-nav .header-menu-home {
+    display: flex;
+    align-items: center;
+
+    min-height: 46px;
+    padding: 8px 4px;
+
+    border-bottom: 1px solid rgba(140, 174, 255, 0.14);
+
+    font-size: 14px;
+  }
+  .header-nav a:focus-visible {
+    transform: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .header-nav a:hover {
+      transform: none;
+    }
+  }
+
+  .header-socials {
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .header-socials a {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Apresentação */
+
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero-content {
+    min-height: max(580px, 100svh);
+
+    padding: clamp(310px, 58svh, 660px) var(--compact-gutter)
+      clamp(48px, 10svh, 116px);
+  }
+
+  .hero-portrait {
+    top: max(
+      calc(var(--compact-header-height) + 18px + env(safe-area-inset-top)),
+      10svh
+    );
+
+    width: min(58vw, 64svh, 545px);
+  }
+
+  .hero-title {
+    font-size: clamp(52px, 8vw, 88px);
+  }
+
+  /* Sobre mim */
+
+  .about-scene {
+    min-height: auto;
+    padding-block: clamp(72px, 10vw, 112px);
+  }
+
+  .about-container {
+    gap: clamp(32px, 5vw, 60px);
+  }
+
+  .about-heading h2 {
+    font-size: clamp(48px, 8vw, 76px);
+  }
+
+  .about-education {
+    font-size: clamp(29px, 4vw, 35px);
+  }
+
+  /* Tecnologias e competências */
+
+  .development-scene {
+    min-height: auto;
+
+    padding: clamp(64px, 9vw, 96px) var(--compact-gutter);
+  }
+
+  .development-heading {
+    margin-bottom: 30px;
+  }
+
+  .development-heading h2 {
+    font-size: clamp(44px, 6vw, 66px);
+  }
+
+  .development-group {
+    padding: 24px;
+  }
+
+  .development-group-heading h3 {
+    font-size: 30px;
+  }
+
+  .development-technologies {
+    gap: 16px 12px;
+  }
+
+  .development-technology {
+    min-width: 54px;
+  }
+
+  .development-technology img,
+  .development-technology-symbol,
+  .development-concept-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .development-competencies {
+    min-height: calc(16px + 5.1em + 1px);
+  }
+
+  /* Galeria */
+
+  .projects-scene {
+    min-height: min(670px, 100svh);
+
+    padding: clamp(64px, 9vw, 96px) var(--compact-gutter);
+  }
+
+  .projects-heading {
+    top: auto;
+  }
+
+  .projects-heading h2 {
+    font-size: clamp(50px, 8vw, 76px);
+  }
+
+  .projects-heading p {
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  .projects-gallery {
+    --gallery-card-width: min(540px, 55vw);
+    --gallery-neighbor-offset: 51%;
+    --gallery-neighbor-scale: 0.65;
+    --gallery-transform-duration: 460ms;
+    --gallery-fade-duration: 340ms;
+
+    height: calc(var(--gallery-card-width) * 0.5625 + 16px);
+  }
+
+  .project-card {
+    width: var(--gallery-card-width);
+  }
+
+  .project-card-image,
+  .showcase-image {
+    object-fit: contain;
+  }
+
+  .project-card[data-position="-1"] {
+    transform: translate(-50%, -50%)
+      translateX(calc(-1 * var(--gallery-neighbor-offset)))
+      scale(var(--gallery-neighbor-scale));
+  }
+
+  .project-card[data-position="1"] {
+    transform: translate(-50%, -50%) translateX(var(--gallery-neighbor-offset))
+      scale(var(--gallery-neighbor-scale));
+  }
+
+  .projects-controls button {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Cabine */
+
+  .project-showcase {
+    height: 100dvh;
+  }
+
+  .project-showcase::backdrop {
+    background: rgba(2, 5, 10, 0.86);
+  }
+
+  .showcase-shell {
+    padding: max(16px, env(safe-area-inset-top)) var(--compact-gutter)
+      max(16px, env(safe-area-inset-bottom));
+
+    place-items: start center;
+  }
+
+  .showcase-panel {
+    width: min(740px, 100%);
+  }
+
+  .showcase-header {
+    position: sticky;
+    z-index: 3;
+
+    top: env(safe-area-inset-top);
+
+    gap: 12px;
+    min-height: 58px;
+    padding-block: 6px;
+
+    background: #0b121d;
+  }
+
+  .showcase-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .showcase-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .showcase-information {
+    padding: 24px 0 0;
+
+    border: 0;
+    border-top: 1px solid rgba(130, 165, 215, 0.13);
+  }
+
+  .showcase-button {
+    min-height: 44px;
+  }
+
+  /* Contato */
+
+  .contact-field input,
+  .contact-field textarea,
+  .contact-select-trigger {
+    font-size: 16px;
+    scroll-margin-block: 80px 24px;
+  }
+
+  .contact-select-menu {
+    position: static;
+    margin-top: 7px;
+  }
+
+  .contact-select-option {
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
+
+/* ==================================================
+   TABLETS NA VERTICAL
+================================================== */
+
+@media (max-width: 768px) {
+  /* Apresentação */
+
+  .hero-content {
+    min-height: max(620px, 100svh);
+    padding-top: max(360px, 60svh);
+  }
+
+  .hero-portrait {
+    width: min(86vw, 56svh, 485px);
+  }
+
+  .hero-title {
+    font-size: clamp(48px, 11vw, 78px);
+  }
+
+  .hero-role {
+    margin-top: 18px;
+    letter-spacing: 3px;
+  }
+
+  .hero-action {
+    margin-top: 26px;
+  }
+
+  /* Sobre mim */
+
+  .about-scene {
+    padding-inline: var(--compact-gutter);
+  }
+
+  .about-container {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 580px;
+    gap: 44px;
+  }
+
+  /* Tecnologias e competências */
+
+  .development-heading h2 {
+    font-size: clamp(42px, 7vw, 58px);
+  }
+
+  .development-group {
+    padding: 22px 20px;
+  }
+
+  .development-group-heading {
+    margin-bottom: 20px;
+  }
+
+  .development-group-heading h3 {
+    font-size: 28px;
+  }
+
+  .development-technologies {
+    gap: 14px 12px;
+  }
+
+  .development-technology img,
+  .development-technology-symbol,
+  .development-concept-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .development-competencies {
+    font-size: 13px;
+  }
+
+  /* Galeria */
+
+  .projects-gallery {
+    --gallery-card-width: 64vw;
+    --gallery-neighbor-offset: 42%;
+    --gallery-neighbor-scale: 0.59;
+  }
+
+  /* Contato e rodapé */
+
+  .contact-scene {
+    flex-direction: column;
+
+    min-height: auto;
+    gap: 54px;
+
+    padding: 80px var(--compact-gutter) 0;
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+    gap: 42px;
+  }
+
+  .contact-content {
+    text-align: center;
+  }
+
+  .contact-content h2 {
+    font-size: clamp(50px, 10vw, 90px);
+    text-wrap: balance;
+  }
+
+  .contact-content h2 br {
+    display: none;
+  }
+
+  .contact-description {
+    margin-inline: auto;
+  }
+
+  .contact-location,
+  .contact-socials {
+    justify-content: center;
+  }
+
+  .contact-socials {
+    margin-top: 24px;
+  }
+
+  .contact-footer {
+    position: static;
+
+    width: 100%;
+    max-width: 620px;
+
+    gap: 14px;
+
+    padding-bottom: max(26px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ==================================================
+   DISPOSITIVOS COM LARGURA INTERMEDIÁRIA
+================================================== */
+
+@media (max-width: 640px) {
+  .development-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .development-container {
+    max-width: 480px;
+  }
+
+  .development-group {
+    padding: 24px;
+  }
+
+  .development-group-heading {
+    justify-content: center;
+  }
+
+  .development-technologies {
+    justify-content: center;
+  }
+
+  .development-competencies {
+    min-height: 0;
+    text-align: center;
+  }
+}
+
+/* ==================================================
+   FORMULÁRIOS E PRIVACIDADE
+================================================== */
+
+@media (max-width: 540px) {
+  .contact-scene {
+    padding-top: 70px;
+  }
+
+  .contact-layout {
+    gap: 32px;
+  }
+
+  .contact-content h2 {
+    font-size: clamp(48px, 11vw, 62px);
+  }
+
+  .contact-description {
+    margin-top: 20px;
+  }
+
+  .contact-socials {
+    gap: 8px 18px;
+  }
+
+  .contact-socials a {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .contact-form-panel {
+    padding: 24px 20px;
+  }
+
+  .contact-field-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .contact-footer {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 4px;
+    padding-top: 18px;
+
+    text-align: center;
+  }
+
+  .contact-footer > span,
+  .contact-footer > .privacy-trigger,
+  .contact-footer > a {
+    justify-self: center;
+  }
+
+  .contact-footer > .privacy-trigger,
+  .contact-footer > a {
+    min-height: 44px;
+  }
+
+  .privacy-dialog {
+    --privacy-max-height: min(
+      90dvh,
+      calc(
+        100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px
+      )
+    );
+
+    width: calc(100% - 24px);
+  }
+
+  .privacy-header {
+    padding: 24px 20px 18px;
+  }
+
+  .privacy-header h2 {
+    font-size: 32px;
+  }
+
+  .privacy-close {
+    top: 16px;
+    right: 16px;
+
+    width: 44px;
+    height: 44px;
+  }
+
+  .privacy-content {
+    padding: 22px 20px;
+    line-height: 1.75;
+  }
+
+  .privacy-content section {
+    margin-bottom: 24px;
+    padding-bottom: 22px;
+  }
+
+  .privacy-footer {
+    padding: 12px 20px;
+  }
+
+  .privacy-footer button {
+    min-height: 44px;
+  }
+}
+
+/* ==================================================
+   SMARTPHONES
+================================================== */
+
+@media (max-width: 480px) {
+  /* Apresentação */
+
+  .hero-content {
+    justify-content: center;
+
+    min-height: max(560px, 100svh);
+    padding-top: max(335px, 46svh);
+  }
+
+  .hero-portrait {
+    top: max(
+      calc(var(--compact-header-height) + 14px + env(safe-area-inset-top)),
+      10svh
+    );
+
+    width: min(89vw, 49svh);
+  }
+
+  .hero-title {
+    font-size: clamp(45px, 12vw, 58px);
+  }
+
+  .hero-button {
+    min-height: 46px;
+    padding: 13px 22px;
+  }
+
+  /* Sobre mim */
+
+  .about-container {
+    gap: 36px;
+  }
+
+  .about-editor-header {
+    padding-inline: 12px;
+  }
+
+  .about-editor-body {
+    padding: 14px 8px;
+  }
+
+  .about-editor-body pre {
+    font-size: 12px;
+  }
+
+  .about-editor-body code {
+    min-width: calc(25px + 32ch);
+  }
+
+  .about-code-line {
+    height: 1.6em;
+    min-height: 1.6em;
+  }
+
+  .about-line-number {
+    width: 25px;
+    padding-right: 8px;
+  }
+
+  /* Tecnologias e competências */
+
+  .development-scene {
+    padding-block: 60px;
+  }
+
+  .development-heading {
+    margin-bottom: 26px;
+  }
+
+  .development-heading h2 {
+    font-size: clamp(38px, 10vw, 48px);
+  }
+
+  .development-heading p {
+    margin-top: 12px;
+
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .development-group {
+    padding: 22px 16px;
+  }
+
+  .development-group-heading h3 {
+    font-size: 29px;
+  }
+
+  .development-technologies {
+    gap: 18px 12px;
+    margin-bottom: 18px;
+  }
+
+  .development-technology {
+    min-width: 52px;
+    gap: 8px;
+  }
+
+  .development-technology img,
+  .development-technology-symbol,
+  .development-concept-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .development-technology > span:last-child {
+    font-size: 11px;
+  }
+
+  .development-competencies {
+    min-height: 0;
+    padding-top: 14px;
+
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* Galeria e cabine */
+
+  .projects-gallery {
+    --gallery-card-width: 75vw;
+    --gallery-neighbor-offset: 31%;
+    --gallery-neighbor-scale: 0.64;
+
+    margin-top: 24px;
+  }
+
+  .projects-controls {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+
+    width: 100%;
+    max-width: 380px;
+
+    gap: 10px;
+  }
+
+  .projects-caption {
+    min-width: 0;
+  }
+
+  .projects-caption h3 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+
+  .projects-caption p {
+    line-height: 1.5;
+  }
+
+  .showcase-shell {
+    padding-inline: 12px;
+  }
+
+  .showcase-panel {
+    padding: 20px 24px 24px;
+  }
+
+  .showcase-header {
+    margin-bottom: 18px;
+  }
+
+  .showcase-header-controls {
+    gap: 10px;
+  }
+
+  .showcase-category {
+    gap: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .showcase-visual {
+    box-shadow:
+      0 0 0 1px #35475e,
+      0 0 0 4px #080e17,
+      0 0 0 5px #263548;
+  }
+
+  .showcase-layout,
+  .showcase-technologies {
+    gap: 20px;
+  }
+}
+
+/* ==================================================
+   SMARTPHONES COMPACTOS
+================================================== */
+
+@media (max-width: 360px) {
+  .hero-role {
+    letter-spacing: 2.6px;
+  }
+
+  .development-group {
+    padding-inline: 14px;
+  }
+
+  .development-technologies {
+    gap: 14px 10px;
+  }
+
+  .development-technology {
+    min-width: 48px;
+  }
+
+  .development-technology img,
+  .development-technology-symbol,
+  .development-concept-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .contact-form-panel {
+    padding-inline: 16px;
+  }
+
+  .privacy-header,
+  .privacy-content,
+  .privacy-footer {
+    padding-inline: 16px;
+  }
+}
+
+/* ==================================================
+   DISPOSITIVOS COMPACTOS EM PAISAGEM
+================================================== */
+
+@media (max-width: 1024px) and (max-height: 500px) {
+  :root {
+    --compact-header-height: 54px;
+  }
+
+  @media (orientation: landscape) {
+    .hero-content {
+      justify-content: center;
+
+      min-height: max(320px, 100svh);
+
+      padding: 80px var(--compact-gutter) 32px 44%;
+    }
+
+    .hero-portrait {
+      top: calc(var(--compact-header-height) + env(safe-area-inset-top));
+
+      right: auto;
+      left: 6%;
+
+      width: min(37vw, 78svh);
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 7.5vw, 64px);
+    }
+
+    .hero-role {
+      margin-top: 12px;
+    }
+
+    .hero-action {
+      margin-top: 18px;
+    }
+  }
+
+  .privacy-header,
+  .privacy-footer {
+    padding-block: 10px;
+  }
+
+  .privacy-header h2 {
+    font-size: 30px;
+  }
+
+  .privacy-header p {
+    margin-top: 6px;
+  }
+
+  .privacy-close {
+    top: 8px;
+  }
+
+  .privacy-content {
+    padding-block: 16px;
+  }
+}
+
+/* ==================================================
+   TECNOLOGIAS — EXPERIÊNCIA TABLET E MOBILE
+================================================== */
+
+@media (max-width: 1024px) {
+  .development-grid {
+    gap: 14px;
+
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .development-group {
+    padding: 22px;
+
+    border: 1px solid rgba(140, 174, 255, 0.18);
+    border-radius: 10px;
+  }
+
+  .development-group-heading {
+    justify-content: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .development-technologies {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px 8px;
+    margin-bottom: 20px;
+  }
+
+  .development-technology {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .development-competencies {
+    min-height: 0;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .development-scene {
+    padding: 44px 20px;
+  }
+
+  .development-container {
+    max-width: 480px;
+  }
+
+  .development-heading {
+    margin-bottom: 24px;
+  }
+
+  .development-heading h2 {
+    font-size: clamp(34px, 9vw, 46px);
+    line-height: 1.08;
+  }
+
+  .development-heading p {
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .development-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .development-group {
+    padding: 20px 18px;
+  }
+
+  .development-group-heading {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .development-group-heading h3 {
+    font-size: 27px;
+  }
+
+  .development-technologies {
+    gap: 16px 8px;
+    margin-bottom: 18px;
+  }
+
+  .development-technology img,
+  .development-technology-symbol,
+  .development-concept-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .development-technology > span:last-child {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .development-competencies {
+    padding-top: 14px;
+
+    font-size: 13px;
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 360px) {
+  .development-scene {
+    padding-inline: 14px;
+  }
+
+  .development-group {
+    padding: 18px 14px;
+  }
+
+  .development-technologies {
+    gap: 14px 6px;
+  }
+}
+
+/* Sobre mim — experiência espacial compacta */
+
+@media (max-width: 1024px) and (orientation: portrait),
+  (max-width: 1024px) and (max-height: 500px) {
+  .about-scene {
+    min-height: auto;
+    padding: 40px var(--compact-gutter) 48px;
+  }
+
+  .about-container {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 580px;
+    gap: 22px;
+  }
+
+  .about-heading {
+    padding-bottom: 6px;
+  }
+
+  .about-heading h2 {
+    font-size: clamp(44px, 9vw, 64px);
+  }
+
+  .about-education {
+    margin-top: 18px;
+    font-size: clamp(27px, 6.8vw, 35px);
+    line-height: 1.2;
+  }
+
+  .about-description {
+    margin-top: 18px;
+  }
+
+  .about-description,
+  .about-direction p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .about-divider {
+    margin: 24px 0;
+  }
+
+  .about-direction h3 {
+    margin-bottom: 10px;
+  }
+
+  .about-location {
+    margin-top: 22px;
+  }
+
+  .about-spatial-dialog .about-editor-body pre {
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .about-spatial-dialog .about-code-line {
+    height: 1.65em;
+    min-height: 1.65em;
+  }
+
+  .about-spatial-dialog .about-line-number {
+    width: 24px;
+    padding-right: 8px;
+  }
+}
+
+/* ==================================================
+   PROJETOS — CARROSSEL MOBILE
+================================================== */
+
+/* Preserva a composição original no desktop */
+
+.projects-mobile-counter,
+.projects-mobile-pagination {
+  display: none;
+}
+
+/* Experiência compacta para smartphones e tablets */
+
+@media (max-width: 1024px) {
+  /* Estrutura da cena */
+
+  .projects-scene {
+    min-height: auto;
+
+    padding: 48px 0 56px;
+
+    justify-content: flex-start;
+  }
+
+  /* Cabeçalho */
+
+  .projects-heading {
+    top: auto;
+
+    width: 100%;
+    padding-inline: var(--compact-gutter);
+  }
+
+  .projects-heading h2 {
+    font-size: clamp(44px, 10vw, 68px);
+    line-height: 1.05;
+  }
+
+  .projects-heading p {
+    margin-top: 10px;
+
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* Área do carrossel */
+
+  .projects-gallery {
+    --gallery-card-width: min(76vw, 540px);
+    --gallery-neighbor-offset: 96%;
+    --gallery-neighbor-scale: 0.88;
+
+    --gallery-transform-duration: 520ms;
+    --gallery-fade-duration: 400ms;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: calc(var(--gallery-card-width) * 0.5625 + 36px);
+
+    margin-top: 20px;
+
+    overflow: hidden;
+    perspective: none;
+
+    touch-action: pan-y;
+  }
+
+  .projects-track {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Estrutura visual dos projetos */
+
+  .project-card {
+    width: var(--gallery-card-width);
+
+    aspect-ratio: 16 / 9;
+
+    border: 1px solid rgba(140, 174, 255, 0.25);
+    border-radius: 9px;
+
+    background: #0b1422;
+
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+
+    transition:
+      transform var(--gallery-transform-duration) cubic-bezier(0.22, 1, 0.36, 1),
+      opacity var(--gallery-fade-duration) ease,
+      border-color 300ms ease;
+  }
+
+  .project-card-image {
+    object-fit: contain;
+
+    transition: none;
+  }
+
+  /* Projeto selecionado */
+
+  .project-card[data-position="0"] {
+    z-index: 5;
+
+    opacity: 1;
+    filter: none;
+
+    border-color: rgba(140, 174, 255, 0.55);
+
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* Projetos adjacentes */
+
+  .project-card[data-position="-1"],
+  .project-card[data-position="1"] {
+    z-index: 3;
+
+    opacity: 0.65;
+    filter: none;
+  }
+
+  .project-card[data-position="-1"] {
+    transform: translate(-50%, -50%)
+      translateX(calc(-1 * var(--gallery-neighbor-offset)))
+      scale(var(--gallery-neighbor-scale));
+  }
+
+  .project-card[data-position="1"] {
+    transform: translate(-50%, -50%) translateX(var(--gallery-neighbor-offset))
+      scale(var(--gallery-neighbor-scale));
+  }
+
+  /* Evita reflexos desnecessários no toque */
+
+  .project-card::after {
+    display: none;
+  }
+
+  /* Organização dos controles */
+
+  .projects-controls {
+    display: grid;
+
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+
+    grid-template-areas:
+      "caption caption caption"
+      "previous pagination next";
+
+    align-items: center;
+
+    width: min(320px, calc(100% - 40px));
+
+    gap: 18px 12px;
+    margin-top: 0;
+  }
+
+  .projects-prev {
+    grid-area: previous;
+  }
+
+  .projects-next {
+    grid-area: next;
+  }
+
+  /* Identificação do projeto */
+
+  .projects-caption {
+    grid-area: caption;
+
+    min-width: 0;
+    min-height: 88px;
+
+    justify-content: center;
+
+    gap: 6px;
+  }
+
+  .projects-mobile-counter {
+    display: block;
+
+    margin-bottom: 2px;
+
+    color: #8294b1;
+
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+  }
+
+  .projects-caption h3 {
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.1;
+  }
+
+  .projects-caption p {
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+  }
+
+  /* Botões de navegação */
+
+  .projects-controls > button {
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid rgba(140, 174, 255, 0.3);
+
+    background: rgba(16, 27, 43, 0.8);
+
+    touch-action: manipulation;
+  }
+
+  /* Indicadores interativos */
+
+  .projects-mobile-pagination {
+    grid-area: pagination;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0;
+  }
+
+  .projects-mobile-pagination button {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 5px;
+
+    background: transparent;
+
+    touch-action: manipulation;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .projects-mobile-pagination button:hover {
+      background: transparent;
+    }
+  }
+
+  .projects-mobile-pagination button span {
+    display: block;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 10px;
+
+    background: #344761;
+
+    transition:
+      width 300ms ease,
+      background 300ms ease;
+  }
+
+  .projects-mobile-pagination button.is-active span {
+    width: 20px;
+
+    background: var(--color-accent);
+  }
+
+  .projects-mobile-pagination button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  /* Oculta os indicadores originais no mobile */
+
+  .projects-pagination {
+    display: none;
+  }
+}
+
+/* Smartphones compactos */
+
+@media (max-width: 360px) {
+  .projects-scene {
+    padding-block: 40px 48px;
+  }
+
+  .projects-gallery {
+    --gallery-card-width: 77vw;
+  }
+
+  .projects-controls {
+    width: calc(100% - 32px);
+
+    gap: 14px 8px;
+  }
+
+  .projects-mobile-pagination button {
+    width: 27px;
+  }
+
+  .projects-caption h3 {
+    font-size: 28px;
+  }
+}
+
+/* Smartphones na horizontal */
+
+@media (max-width: 1024px) and (max-height: 500px) and (orientation: landscape) {
+  .projects-scene {
+    padding-block: 32px 40px;
+  }
+
+  .projects-gallery {
+    --gallery-card-width: min(62vw, 440px);
+
+    margin-top: 12px;
+  }
+}
+
+/* Acessibilidade — movimentos reduzidos */
+
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .project-card,
+  .projects-mobile-pagination button span {
+    transition: none;
+  }
+}
+
+/* ==================================================
+   PROJETOS — MODAL COMPACTO
+================================================== */
+
+@media (max-width: 1024px) {
+  /* Modal centralizado */
+
+  .project-showcase {
+    inset: 0;
+
+    width: min(440px, calc(100% - 28px));
+    height: auto;
+
+    max-height: min(
+      85dvh,
+      calc(
+        100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px
+      )
+    );
+
+    margin: auto;
+    padding: 0;
+
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #35475e transparent;
+  }
+
+  .project-showcase::backdrop {
+    background: rgba(2, 5, 12, 0.78);
+  }
+
+  .project-showcase[open] {
+    animation: showcase-mobile-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes showcase-mobile-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Estrutura da cabine */
+
+  .showcase-shell {
+    display: block;
+
+    min-height: 0;
+    padding: 0;
+  }
+
+  .showcase-panel {
+    --cockpit-shape: polygon(
+      12px 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% calc(100% - 12px),
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0 calc(100% - 12px),
+      0 12px
+    );
+
+    width: 100%;
+    min-height: 0;
+
+    padding: 14px 18px 20px;
+  }
+
+  .showcase-panel-surface::before {
+    inset: 1px;
+  }
+
+  .showcase-panel-surface::after {
+    inset: 4px;
+  }
+
+  .showcase-panel::before,
+  .showcase-panel::after {
+    height: 1px;
+  }
+
+  /* Cabeçalho */
+
+  .showcase-header {
+    position: static;
+
+    min-height: 0;
+
+    gap: 8px;
+    padding: 0 0 10px;
+    margin-bottom: 12px;
+
+    background: transparent;
+  }
+
+  .showcase-category {
+    gap: 6px;
+
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .showcase-header-controls {
+    gap: 10px;
+  }
+
+  .showcase-counter {
+    gap: 5px;
+
+    font-size: 10px;
+  }
+
+  .showcase-close {
+    width: 44px;
+    height: 44px;
+
+    border: 0;
+
+    background: transparent;
+  }
+
+  /* Composição interna */
+
+  .showcase-layout {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 16px;
+  }
+
+  /* Imagem do projeto */
+
+  .showcase-visual {
+    aspect-ratio: 16 / 9;
+
+    border-radius: 5px;
+
+    box-shadow: 0 0 0 1px #35475e;
+  }
+
+  .showcase-image {
+    object-fit: contain;
+  }
+
+  /* Informações */
+
+  .showcase-information {
+    display: flex;
+    flex-direction: column;
+
+    padding: 0;
+    border: 0;
+  }
+
+  .showcase-project-category {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .showcase-title {
+    margin-top: 6px;
+
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.1;
+  }
+
+  .showcase-description {
+    margin-top: 10px;
+
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  /* Seções */
+
+  .showcase-section {
+    margin-top: 16px;
+  }
+
+  .showcase-section h3 {
+    margin-bottom: 10px;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  /* Tecnologias antes das funcionalidades */
+
+  .showcase-technology-section {
+    order: 1;
+  }
+
+  .showcase-technologies {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+
+    gap: 12px 4px;
+  }
+
+  .showcase-technology {
+    min-width: 0;
+
+    gap: 6px;
+    padding: 0;
+  }
+
+  .showcase-technology svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .showcase-technology span {
+    font-size: 9px;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* Funcionalidades expansíveis */
+
+  .showcase-feature-section {
+    order: 2;
+
+    margin-top: 16px;
+
+    border-top: 1px solid rgba(130, 165, 215, 0.13);
+  }
+
+  .showcase-feature-section .showcase-feature-heading {
+    display: block;
+    margin: 0;
+  }
+
+  .showcase-feature-heading::after {
+    display: none;
+  }
+
+  .showcase-feature-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+
+    color: #a6bbd8;
+
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: uppercase;
+
+    cursor: pointer;
+  }
+
+  .showcase-feature-toggle svg {
+    transition: transform 200ms ease;
+  }
+
+  .showcase-feature-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  .showcase-features[hidden] {
+    display: none;
+  }
+
+  .showcase-features {
+    gap: 8px;
+
+    padding-bottom: 12px;
+  }
+
+  .showcase-features li {
+    gap: 8px;
+
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  /* Links externos discretos */
+
+  .showcase-actions {
+    order: 3;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px 22px;
+
+    margin-top: 0;
+    padding-top: 8px;
+
+    border-top: 1px solid rgba(130, 165, 215, 0.13);
+  }
+
+  .showcase-actions:empty {
+    display: none;
+  }
+
+  .showcase-button,
+  .showcase-button--primary {
+    min-height: 44px;
+
+    gap: 7px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 0;
+
+    background: transparent;
+
+    color: #a0bce5;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    box-shadow: none;
+  }
+
+  .showcase-button svg {
+    width: 15px;
+    height: 15px;
+  }
+  .showcase-button:focus-visible {
+    background: transparent;
+    color: #f1ede6;
+
+    box-shadow: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .showcase-button:hover {
+      background: transparent;
+      color: #f1ede6;
+
+      box-shadow: none;
+    }
+  }
+
+  .showcase-button:focus-visible,
+  .showcase-feature-toggle:focus-visible,
+  .showcase-close:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Smartphones compactos */
+
+@media (max-width: 360px) {
+  .project-showcase {
+    width: calc(100% - 20px);
+  }
+
+  .showcase-panel {
+    padding-inline: 14px;
+  }
+
+  .showcase-title {
+    font-size: 28px;
+  }
+
+  .showcase-technologies {
+    grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  }
+
+  .showcase-technology span {
+    font-size: 8px;
+  }
+}
+
+/* Acessibilidade */
+
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .project-showcase[open] {
+    animation: none;
+  }
+
+  .showcase-feature-toggle svg {
+    transition: none;
+  }
+}
+
+/* ==================================================
+   CONTATO — EXPERIÊNCIA MOBILE E TABLET
+================================================== */
+
+@media (max-width: 1024px) {
+  /* Estrutura da cena */
+
+  .contact-scene {
+    flex-direction: column;
+
+    min-height: auto;
+
+    gap: 48px;
+    padding: 48px var(--compact-gutter) 0;
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    max-width: 620px;
+    gap: 0;
+  }
+
+  .contact-content {
+    text-align: center;
+  }
+
+  .contact-content h2 {
+    font-size: clamp(40px, 10vw, 72px);
+    line-height: 1.05;
+
+    text-wrap: balance;
+  }
+
+  .contact-content h2 br {
+    display: none;
+  }
+
+  .contact-description {
+    max-width: 340px;
+    margin: 16px auto 0;
+
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .contact-location {
+    justify-content: center;
+
+    margin-top: 18px;
+  }
+
+  /* Canais de contato */
+
+  .contact-socials {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    width: 100%;
+    max-width: 340px;
+
+    gap: 8px;
+    margin: 28px auto 0;
+  }
+
+  .contact-socials a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 64px;
+
+    gap: 9px;
+    padding: 8px 0;
+
+    font-size: 11px;
+  }
+
+  .contact-socials a svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Abertura do formulário */
+
+  .contact-modal-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+
+    gap: 12px;
+    margin-top: 26px;
+    padding: 12px 24px;
+
+    border: 1px solid rgba(140, 174, 255, 0.35);
+
+    border-radius: 6px;
+
+    background: rgba(16, 27, 43, 0.7);
+
+    color: #d6e2f3;
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .contact-modal-trigger:hover {
+      border-color: #7799d4;
+      color: #f1ede6;
+    }
+  }
+
+  /* Modal compacto */
+
+  .contact-message-dialog {
+    position: fixed;
+    inset: 0;
+
+    box-sizing: border-box;
+
+    width: min(440px, calc(100% - 28px));
+    max-width: none;
+
+    max-height: min(
+      88dvh,
+      calc(
+        100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px
+      )
+    );
+
+    margin: auto;
+    padding: 0;
+
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    border: 1px solid #405573;
+    border-radius: 10px;
+
+    background: #0b1422;
+    color: #f1ede6;
+
+    box-shadow:
+      0 24px 80px rgba(0, 0, 0, 0.55),
+      inset 0 1px rgba(140, 174, 255, 0.1);
+
+    scrollbar-width: thin;
+    scrollbar-color: #354761 transparent;
+  }
+
+  .contact-message-dialog::backdrop {
+    background: rgba(2, 5, 12, 0.78);
+  }
+
+  .contact-message-dialog[open] {
+    animation: contact-modal-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes contact-modal-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .contact-modal-content {
+    position: relative;
+  }
+
+  .contact-modal-close {
+    position: absolute;
+    z-index: 30;
+
+    top: 8px;
+    right: 8px;
+
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 5px;
+
+    background: transparent;
+    color: #a6bbd8;
+
+    cursor: pointer;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .contact-modal-close:hover {
+      color: #f1ede6;
+    }
+  }
+
+  /* Formulário */
+
+  .contact-message-dialog .contact-form-panel {
+    padding: 24px 20px 20px;
+
+    border: 0;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .contact-message-dialog .contact-form-panel::before {
+    display: none;
+  }
+
+  .contact-message-dialog .contact-form-heading {
+    margin-bottom: 20px;
+    padding-right: 34px;
+  }
+
+  .contact-message-dialog .contact-form-heading h3 {
+    font-size: clamp(25px, 7vw, 32px);
+  }
+
+  .contact-message-dialog .contact-form-heading p {
+    margin-top: 8px;
+
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .contact-message-dialog .contact-form {
+    gap: 14px;
+  }
+
+  .contact-message-dialog .contact-field-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .contact-message-dialog .contact-field {
+    gap: 6px;
+  }
+
+  .contact-message-dialog .contact-field label {
+    font-size: 11px;
+  }
+
+  .contact-message-dialog .contact-field input,
+  .contact-message-dialog .contact-field textarea,
+  .contact-message-dialog .contact-select-trigger {
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    font-size: 16px;
+
+    scroll-margin-block: 16px;
+  }
+
+  .contact-message-dialog .contact-select-trigger {
+    font-size: 13px;
+  }
+
+  .contact-message-dialog .contact-field textarea {
+    height: 96px;
+    min-height: 96px;
+
+    line-height: 1.5;
+  }
+
+  .contact-message-dialog .contact-submit {
+    min-height: 46px;
+
+    font-size: 12px;
+  }
+
+  .contact-message-dialog .contact-privacy-note {
+    margin: 0;
+
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* Confirmação e alternativas */
+
+  .contact-message-dialog .contact-feedback-icon {
+    width: 56px;
+    height: 56px;
+
+    margin-bottom: 16px;
+  }
+
+  .contact-message-dialog .contact-feedback h4 {
+    font-size: 28px;
+  }
+
+  .contact-message-dialog .contact-feedback p {
+    font-size: 12px;
+  }
+
+  .contact-message-dialog .contact-fallback-actions {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  /* Rodapé */
+
+  .contact-footer {
+    position: static;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: center;
+
+    width: 100%;
+    max-width: 620px;
+
+    gap: 8px;
+
+    padding: 14px 0 max(16px, env(safe-area-inset-bottom));
+
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .contact-footer > .contact-copyright {
+    justify-self: start;
+
+    text-align: left;
+    line-height: 1.5;
+  }
+
+  .contact-footer > .contact-back-top {
+    justify-self: center;
+
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 44px;
+
+    gap: 5px;
+    padding-inline: 6px;
+
+    font-size: 11px;
+  }
+
+  .contact-footer > .privacy-trigger {
+    justify-self: end;
+
+    min-height: 44px;
+
+    padding: 0;
+
+    font-size: 10px;
+    text-align: right;
+  }
+}
+
+/* Smartphones compactos */
+
+@media (max-width: 360px) {
+  .contact-scene {
+    gap: 36px;
+    padding-inline: 14px;
+  }
+
+  .contact-content h2 {
+    font-size: 38px;
+  }
+
+  .contact-message-dialog {
+    width: calc(100% - 20px);
+  }
+
+  .contact-message-dialog .contact-form-panel {
+    padding-inline: 16px;
+  }
+
+  .contact-footer {
+    gap: 4px;
+  }
+
+  .contact-footer > .contact-copyright,
+  .contact-footer > .privacy-trigger {
+    font-size: 9px;
+  }
+}
+
+/* Movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-message-dialog[open] {
+    animation: none;
+  }
+}
+
+/* ==================================================
+   RODAPÉ — REFINAMENTO FINAL MOBILE
+================================================== */
+
+.privacy-label-desktop {
+  display: inline;
+}
+
+.privacy-label-mobile {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .privacy-label-desktop {
+    display: none;
+  }
+
+  .privacy-label-mobile {
+    display: inline;
+  }
+
+  .contact-footer {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 6px;
+  }
+
+  .contact-footer > .contact-copyright {
+    justify-self: start;
+
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .contact-footer > .contact-back-top {
+    justify-self: center;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+    padding-inline: 0;
+
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .contact-footer > .privacy-trigger {
+    justify-self: end;
+
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact-footer {
+    gap: 4px;
+  }
+
+  .contact-footer > .contact-copyright,
+  .contact-footer > .contact-back-top,
+  .contact-footer > .privacy-trigger {
+    font-size: 9px;
+  }
+}
+@media (max-width: 1024px) {
+  .header {
+    background: #080f1bb3;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  .header-menu-toggle {
+    position: relative;
+    width: 44px;
+    background: transparent;
+  }
+  .header-menu {
+    display: block;
+    width: min(260px, calc(100% - 2 * var(--compact-gutter)));
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top right;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 180ms;
+  }
+  .header-menu[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .header-menu[data-open="true"] .header-nav a {
+    animation: menu-item 220ms both;
+  }
+  .header-nav a:nth-child(2) {
+    animation-delay: 25ms;
+  }
+  .header-nav a:nth-child(3) {
+    animation-delay: 50ms;
+  }
+  .header-nav a:nth-child(4) {
+    animation-delay: 75ms;
+  }
+  .header-nav a:nth-child(5) {
+    animation-delay: 100ms;
+  }
+  .showcase-segments {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin-top: 20px;
+    border: 1px solid #8caeff33;
+    border-radius: 7px;
+  }
+  .showcase-segments button {
+    flex: 1;
+    padding: 10px 4px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #a3b2ca;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .showcase-segments button[aria-pressed="true"] {
+    background: #1c2b3e;
+    color: #f1f5ff;
+  }
+  .showcase-details {
+    display: grid;
+    margin-top: 16px;
+  }
+  .showcase-details > * {
+    grid-area: 1 / 1;
+    margin-top: 0;
+  }
+  .showcase-details > [hidden] {
+    display: block;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .showcase-details > :not([hidden]) {
+    animation: menu-item 160ms ease;
+  }
+}
+@keyframes menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-menu,
+  .header-menu-line {
+    transition: none;
+  }
+  .header-menu[data-open="true"] .header-nav a,
+  .showcase-details > :not([hidden]) {
+    animation: none;
+  }
+}
+
+/* Ícones exclusivos da navegação mobile */
+
+.header-nav-icon {
+  display: none;
+}
+
+/* ==================================================
+   MOBILE — REFINAMENTO FINAL
+================================================== */
+
+@media (max-width: 640px), (max-width: 1024px) and (max-height: 500px) {
+  /* Cabeçalho */
+
+  .header {
+    background: rgba(8, 15, 27, 0.85);
+
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  .header-logo {
+    position: relative;
+
+    width: 52px;
+    height: 44px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .header-logo img {
+    width: 84px;
+    height: 84px;
+
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Botão do menu */
+
+  .header-menu-toggle {
+    position: relative;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 1px solid rgba(140, 174, 255, 0.16);
+    border-radius: 8px;
+
+    background: transparent;
+
+    touch-action: manipulation;
+
+    transition:
+      background 250ms ease,
+      border-color 250ms ease;
+  }
+
+  .header-menu-toggle[aria-expanded="true"] {
+    border-color: rgba(140, 174, 255, 0.35);
+
+    background: rgba(140, 174, 255, 0.06);
+  }
+
+  .header-menu-line {
+    width: 21px;
+    height: 1.5px;
+
+    border-radius: 2px;
+
+    transform: translateY(-4px);
+
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .header-menu-line + .header-menu-line {
+    transform: translateY(4px);
+  }
+
+  /* Painel de navegação */
+
+  .header-menu {
+    top: calc(100% + 8px);
+
+    display: block;
+
+    width: min(240px, calc(100% - 2 * var(--compact-gutter)));
+
+    max-height: calc(
+      100dvh - var(--compact-header-height) - env(safe-area-inset-top) -
+        env(safe-area-inset-bottom) - 24px
+    );
+
+    padding: 8px;
+
+    border: 1px solid rgba(140, 174, 255, 0.2);
+    border-radius: 12px;
+
+    background: linear-gradient(145deg, #142033, #0b1422);
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+
+    visibility: hidden;
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateY(-8px) scale(0.96);
+    transform-origin: top right;
+
+    transition:
+      opacity 240ms ease,
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 320ms;
+  }
+
+  .header-menu[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+
+    transition-delay: 0s;
+  }
+
+  .header-menu[data-open="false"] a {
+    visibility: hidden;
+  }
+
+  /* Links */
+
+  .header-nav {
+    gap: 3px;
+  }
+
+  .header-nav a,
+  .header-nav .header-menu-home {
+    display: flex;
+    align-items: center;
+
+    min-height: 46px;
+
+    gap: 13px;
+    padding: 10px 12px;
+
+    border: 0;
+    border-radius: 6px;
+
+    color: #c5d0e1;
+
+    font-size: 13px;
+
+    transition:
+      background 180ms ease,
+      color 180ms ease;
+  }
+
+  .header-nav-icon {
+    display: block;
+    flex-shrink: 0;
+
+    color: #91a9cf;
+  }
+
+  .header-nav a::after {
+    display: none;
+  }
+
+  .header-nav a:active {
+    background: rgba(140, 174, 255, 0.12);
+    color: #f1ede6;
+  }
+
+  .header-nav a:focus-visible {
+    background: rgba(140, 174, 255, 0.08);
+    transform: none;
+  }
+
+  .header-menu[data-open="true"] .header-nav a {
+    animation: mobile-menu-reveal 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .header-menu[data-open="true"] .header-nav a:nth-child(1) {
+    animation-delay: 20ms;
+  }
+
+  .header-menu[data-open="true"] .header-nav a:nth-child(2) {
+    animation-delay: 45ms;
+  }
+
+  .header-menu[data-open="true"] .header-nav a:nth-child(3) {
+    animation-delay: 70ms;
+  }
+
+  .header-menu[data-open="true"] .header-nav a:nth-child(4) {
+    animation-delay: 95ms;
+  }
+
+  .header-menu[data-open="true"] .header-nav a:nth-child(5) {
+    animation-delay: 120ms;
+  }
+
+  /* Redes profissionais */
+
+  .header-socials {
+    justify-content: center;
+
+    gap: 18px;
+    margin-top: 8px;
+    padding-top: 6px;
+
+    border-top: 1px solid rgba(140, 174, 255, 0.12);
+  }
+
+  .header-socials a {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 6px;
+  }
+
+  /* Rodapé */
+
+  .contact-footer {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    gap: 6px;
+  }
+
+  .contact-footer > .contact-copyright {
+    grid-column: 1;
+    grid-row: 1;
+
+    justify-self: start;
+  }
+
+  .contact-footer > .privacy-trigger {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-self: center;
+
+    text-align: center;
+  }
+
+  .contact-footer > .contact-back-top {
+    grid-column: 3;
+    grid-row: 1;
+
+    justify-self: end;
+
+    text-align: right;
+  }
+}
+
+@keyframes mobile-menu-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-menu[data-open="true"] .header-nav a {
+    animation: none;
+  }
+
+  .header-menu,
+  .header-menu-line,
+  .header-menu-toggle {
+    transition: none !important;
+  }
+}
+
+/* ==================================================
+   MOBILE — SEPARAÇÃO ENTRE CENAS
+================================================== */
+
+@media (max-width: 640px) {
+
+  .about-scene,
+  .development-scene,
+  .projects-scene,
+  .contact-scene {
+    min-height: calc(
+      100svh -
+      var(--compact-header-height) -
+      env(safe-area-inset-top)
+    );
+
+    box-sizing: border-box;
+  }
+
+  .about-scene,
+  .development-scene,
+  .projects-scene {
+    justify-content: center;
+    padding-block: 64px;
+  }
+
+  .contact-scene {
+    justify-content: space-between;
+    padding-top: 64px;
+  }
+}

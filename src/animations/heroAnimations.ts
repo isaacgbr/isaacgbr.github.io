@@ -1,6 +1,9 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { compactViewportQuery } from "../hooks/useMediaQuery";
+import { createAnimatedContent } from "./animatedContent";
+
 gsap.registerPlugin(ScrollTrigger);
 
 /**
@@ -14,15 +17,32 @@ export function createHeroAnimations(container: HTMLElement) {
   media.add(
     {
       motion: "(prefers-reduced-motion: no-preference)",
-      desktop: "(min-width: 769px) and (pointer: fine)",
+      compact: compactViewportQuery,
+      desktop: "(hover: hover) and (pointer: fine)",
       reduced: "(prefers-reduced-motion: reduce)",
     },
     (context) => {
-      const { desktop, reduced } = context.conditions!;
+      const { compact, desktop, reduced } = context.conditions!;
 
       if (reduced) return;
 
       const portrait = select(".hero-portrait-motion");
+
+      // Revelação progressiva em smartphones e tablets.
+      if (compact) {
+        return createAnimatedContent(
+          container,
+          ".hero-portrait-motion, .hero-title, .hero-role, .hero-action",
+          {
+            distance: 16,
+            duration: 0.9,
+            stagger: 0.14,
+            blur: 0,
+            trigger: "mount",
+          },
+        );
+      }
+
       const portraitWrapper = select(".hero-portrait");
 
       const environment = select(".hero-environment");
@@ -176,8 +196,6 @@ export function createHeroAnimations(container: HTMLElement) {
       header?.addEventListener("focusin", finishIntro);
 
       // Saída cinematográfica vinculada à rolagem.
-      // Utiliza elementos externos à animação de abertura
-      // para evitar conflitos entre as duas timelines.
       const exit = gsap.timeline({
         defaults: {
           ease: "none",
@@ -245,7 +263,6 @@ export function createHeroAnimations(container: HTMLElement) {
         const bounds = container.getBoundingClientRect();
 
         const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-
         const y = (event.clientY - bounds.top) / bounds.height - 0.5;
 
         lightX(x * 24);

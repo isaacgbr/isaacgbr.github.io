@@ -1,7 +1,22 @@
-/* Importação local das fontes do portfólio */
+/* Fontes locais — subconjunto latino */
 
-@import '@fontsource-variable/cormorant-garamond';
-@import '@fontsource-variable/inter';
+@font-face {
+  font-family: 'Cormorant Garamond Variable';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    format('woff2');
+}
 
 /* Identidade visual e tipográfica */
 
@@ -75,3 +90,5 @@ a {
   outline: 2px solid var(--color-accent);
   outline-offset: 5px;
 }
+:where(a, button, [role="button"], input, textarea, select) { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) { :where(a, button, [role="button"]):active { filter: brightness(1.15); } }
