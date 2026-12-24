@@ -1,3 +1,4 @@
+/* Define a moldura, a captura e os detalhes do projeto no diálogo ampliado. */
 /* Apresentação expandida */
 
 .project-showcase {
@@ -27,7 +28,7 @@
   overscroll-behavior: contain;
 }
 
-/* Estrutura da cabine */
+/* Moldura do modal. */
 
 .showcase-shell {
   display: grid;
@@ -122,7 +123,7 @@
   border: 1px solid rgba(130, 165, 215, 0.13);
 }
 
-/* Iluminação estrutural */
+/* A animação do GSAP controla as duas linhas de luz pela mesma variável de opacidade. */
 
 .showcase-panel::before,
 .showcase-panel::after {
@@ -269,7 +270,7 @@
   gap: 44px;
 }
 
-/* Visor principal */
+/* A proporção de 16 por 9 acompanha o cartão da galeria durante a expansão. */
 
 .showcase-visual {
   position: relative;

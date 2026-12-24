@@ -1,3 +1,4 @@
+// Compartilha a revelação em sequência na montagem ou na primeira entrada da cena na tela.
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -27,6 +28,7 @@ export function createAnimatedContent(
   const media = gsap.matchMedia();
 
   media.add("(prefers-reduced-motion: no-preference)", () => {
+    // Ignora elementos sem caixa de layout, como controles ocultos pela versão responsiva.
     const elements = Array.from(
       container.querySelectorAll<HTMLElement>(selector),
     ).filter((element) => element.getClientRects().length > 0);
@@ -56,6 +58,7 @@ export function createAnimatedContent(
         paused: trigger === "scroll",
 
         onComplete: () => {
+          // Devolve ao CSS o controle das propriedades temporárias depois da entrada.
           gsap.set(elements, {
             clearProps:
               blur > 0 ? "opacity,transform,filter" : "opacity,transform",
@@ -73,6 +76,7 @@ export function createAnimatedContent(
       });
     }
 
+    // O foco pelo teclado antecipa o fim da animação para tornar o controle visível.
     function finishAnimation() {
       animation.progress(1);
     }

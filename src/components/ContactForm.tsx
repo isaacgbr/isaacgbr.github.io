@@ -1,3 +1,4 @@
+// Valida os dados de contato, envia a mensagem pelo EmailJS e oferece canais alternativos em caso de falha.
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import emailjs from "@emailjs/browser";
@@ -19,6 +20,7 @@ import { SiGmail } from "react-icons/si";
 
 import { compactViewportQuery } from "../hooks/useMediaQuery";
 
+// O navegador usa a chave pública do EmailJS. Os nomes dos campos enviados devem corresponder às variáveis do modelo.
 const EMAILJS_CONFIG = {
   serviceId: "service_portfolio",
   templateId: "template_1xc54ei",
@@ -93,6 +95,7 @@ function validate(data: ContactData): FieldErrors {
   return errors;
 }
 
+// Gmail e WhatsApp compartilham o texto da alternativa e codificam os parâmetros de cada link separadamente.
 function createMessage(data: ContactData) {
   return [
     "Olá, Isaac! Encontrei seu portfólio.",
@@ -155,6 +158,7 @@ export default function ContactForm() {
 
   const firstInteractionRef = useRef<number | null>(null);
 
+  // As referências bloqueiam tentativas simultâneas antes de o React atualizar os controles na tela.
   const sendingRef = useRef(false);
 
   const cooldownRef = useRef(false);
@@ -163,7 +167,7 @@ export default function ContactForm() {
 
   const showFeedback = status === "success" || status === "fallback";
 
-  // Retorno automático após envio confirmado.
+  // O formulário é limpo ao fim da confirmação. A barra em contact.css usa a mesma duração.
 
   useEffect(() => {
     if (status !== "success") return;
@@ -186,7 +190,7 @@ export default function ContactForm() {
     return () => window.clearTimeout(timeout);
   }, [status]);
 
-  // Contagem regressiva entre tentativas.
+  // A contagem encerra o bloqueio local de novas tentativas após o envio ou a falha.
 
   useEffect(() => {
     if (remaining <= 0) return;
@@ -216,7 +220,6 @@ export default function ContactForm() {
     }
   }, [showFeedback]);
 
-  // Fechar o seletor ao clicar fora.
 
   useEffect(() => {
     if (!subjectOpen) return;
@@ -247,7 +250,7 @@ export default function ContactForm() {
     optionRefs.current[Math.max(selectedIndex, 0)]?.focus();
   }, [subjectOpen, data.subject]);
 
-  // Registrar o início da interação com o formulário.
+  // A primeira interação fornece a referência de tempo para a verificação de preenchimento rápido.
 
   function registerInteraction(timeStamp: number) {
     if (firstInteractionRef.current === null) {
@@ -298,6 +301,7 @@ export default function ContactForm() {
     });
   }
 
+  // A validação própria direciona o foco ao primeiro campo inválido antes de consultar a conexão ou enviar dados.
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -305,7 +309,7 @@ export default function ContactForm() {
       return;
     }
 
-    // Honeypot: bloqueia o envio quando preenchido.
+    // O preenchimento do campo oculto aciona as alternativas de contato sem chamar o EmailJS.
 
     if (honeypotRef.current?.value.trim()) {
       startCooldown();
@@ -341,12 +345,13 @@ export default function ContactForm() {
       return;
     }
 
+    // Após uma resposta 429, a instância mantém as alternativas mesmo quando a contagem local termina.
     if (providerLimited) {
       setStatus("fallback");
       return;
     }
 
-    // Proteção básica contra preenchimentos instantâneos.
+    // O intervalo mínimo é uma heurística local para detectar preenchimentos instantâneos.
 
     registerInteraction(event.timeStamp);
 
@@ -367,6 +372,7 @@ export default function ContactForm() {
     setStatus("sending");
 
     try {
+      // O serviço define o provedor de envio e o modelo recebe os quatro campos normalizados.
       await emailjs.send(
         EMAILJS_CONFIG.serviceId,
         EMAILJS_CONFIG.templateId,
@@ -419,7 +425,6 @@ export default function ContactForm() {
           inert={showFeedback}
           aria-busy={isSending}
         >
-          {/* Campo auxiliar de proteção contra bots simples. */}
 
           <div className="contact-honeypot" aria-hidden="true">
             <label htmlFor="contact-website">Deixe este campo em branco</label>

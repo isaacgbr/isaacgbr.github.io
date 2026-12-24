@@ -1,3 +1,4 @@
+/* Organiza as tecnologias e competências em grupos com ícones, nomes e descrições. */
 /* ==================================================
    CENA — TECNOLOGIAS E COMPETÊNCIAS
 ================================================== */
@@ -61,6 +62,7 @@
    PAINEL DE COMPETÊNCIAS
 ================================================== */
 
+/* O fundo da grade forma as divisórias de um pixel entre os grupos. Em telas compactas, cada grupo ganha borda própria. */
 .development-grid {
   display: grid;
 
@@ -187,7 +189,7 @@
   color: #8ebcf4;
 }
 
-/* Fallback para imagens indisponíveis */
+/* Abreviação usada quando a imagem está ausente ou falha. */
 
 .development-technology-symbol {
   display: grid;

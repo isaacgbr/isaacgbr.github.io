@@ -1,3 +1,4 @@
+// Apresenta os grupos de tecnologias e suas competências a partir de developmentData.
 import { useState } from "react";
 
 import { Braces, KeyRound, Database } from "lucide-react";
@@ -10,6 +11,7 @@ const symbolIcons = {
   sql: Database,
 };
 
+// Prioriza símbolos de conceitos e usa uma abreviação quando a imagem está ausente ou falha.
 function TechnologyIcon({ technology }: { technology: Technology }) {
   const [failed, setFailed] = useState(false);
 

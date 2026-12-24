@@ -1,3 +1,4 @@
+/* Estiliza a galeria circular e seus controles a partir da posição relativa calculada em ProjectsScene. */
 /* Estrutura principal da cena */
 .projects-scene {
   position: relative;
@@ -67,7 +68,7 @@
   cursor: grab;
 }
 
-/* Camada independente de deslocamento */
+/* O Draggable desloca a trilha na horizontal. A galeria preserva a rolagem vertical por toque. */
 .projects-track {
   position: relative;
 
@@ -75,7 +76,7 @@
   height: 100%;
 }
 
-/* Estrutura compartilhada dos cards */
+/* Os cartões partem do mesmo centro. O atributo data-position determina a escala, o deslocamento e a visibilidade. */
 .project-card {
   position: absolute;
   top: 50%;

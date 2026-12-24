@@ -1,3 +1,4 @@
+/* Posiciona o fundo espacial atrás das cenas e combina o desenho do Three.js com gradientes e uma vinheta. */
 /* ==================================================
    AMBIENTE ESPACIAL GLOBAL
 ================================================== */
@@ -24,6 +25,7 @@
   );
 }
 
+/* SpaceBackground ajusta a opacidade central da máscara conforme a apresentação sai da tela. */
 .global-space-background canvas {
   display: block;
   width: 100%;

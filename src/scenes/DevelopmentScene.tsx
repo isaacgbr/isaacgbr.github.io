@@ -1,3 +1,4 @@
+// Define a âncora da seção de tecnologias e revela o título e os grupos em sequência ao entrar na tela.
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 

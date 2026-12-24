@@ -1,9 +1,6 @@
+// Anima a passagem entre o cartão da galeria e a imagem ampliada no modal em telas largas.
 import gsap from "gsap";
 
-/**
- * Controla a expansão proporcional da imagem
- * e a revelação da cabine do projeto.
- */
 export function createProjectShowcaseAnimation(
   container: HTMLElement,
   sourceElement: HTMLButtonElement,
@@ -51,6 +48,7 @@ export function createProjectShowcaseAnimation(
     };
   }
 
+  // Compara as caixas na tela para iniciar a imagem ampliada na posição e na largura do cartão.
   const target = visual.getBoundingClientRect();
 
   const scale = target.width > 0 ? sourceBounds.width / target.width : 1;
@@ -63,7 +61,7 @@ export function createProjectShowcaseAnimation(
   let timeline: gsap.core.Timeline | undefined;
 
   context.add(() => {
-    /* Evita conflitos entre CSS e GSAP */
+    // Suspende as transições dos cartões durante a animação. O contexto restaura os estilos ao sair.
 
     gsap.set(galleryCards, {
       transition: "none",
@@ -83,7 +81,6 @@ export function createProjectShowcaseAnimation(
       return;
     }
 
-    /* Posição inicial da imagem */
 
     gsap.set(visual, {
       x: offsetX,
@@ -93,7 +90,6 @@ export function createProjectShowcaseAnimation(
       force3D: false,
     });
 
-    /* Oculta os elementos antes da expansão */
 
     gsap.set([surface, header, information], {
       opacity: 0,
@@ -114,7 +110,7 @@ export function createProjectShowcaseAnimation(
     });
 
     timeline
-      /* Desaparecimento da galeria */
+      // A imagem cresce enquanto a galeria desaparece. A moldura e os detalhes entram antes do fim da expansão.
 
       .to(
         galleryElements,
@@ -125,7 +121,6 @@ export function createProjectShowcaseAnimation(
         0,
       )
 
-      /* Expansão proporcional */
 
       .to(
         visual,
@@ -139,7 +134,6 @@ export function createProjectShowcaseAnimation(
         0,
       )
 
-      /* Revelação da estrutura */
 
       .to(
         surface,
@@ -150,7 +144,6 @@ export function createProjectShowcaseAnimation(
         0.25,
       )
 
-      /* Iluminação da cabine */
 
       .to(
         panel,
@@ -161,7 +154,6 @@ export function createProjectShowcaseAnimation(
         0.35,
       )
 
-      /* Informações do projeto */
 
       .to(
         information,
@@ -173,7 +165,6 @@ export function createProjectShowcaseAnimation(
         0.45,
       )
 
-      /* Cabeçalho e fechamento */
 
       .to(
         header,
@@ -209,6 +200,7 @@ export function createProjectShowcaseAnimation(
     timeline.timeScale(1.25).reverse();
   }
 
+  // O redimensionamento invalida as medidas de origem e destino usadas na animação inversa.
   function handleResize() {
     if (closing) return;
 

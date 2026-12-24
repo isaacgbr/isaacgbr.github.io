@@ -1,3 +1,5 @@
+// Define a ordem dos grupos, os textos de competências e as fontes dos ícones da seção de tecnologias.
+// Cada item pode indicar uma imagem local ou remota, ou um símbolo de conceito do Lucide.
 export interface Technology {
   name: string;
   icon?: string;

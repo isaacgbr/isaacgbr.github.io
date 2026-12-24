@@ -1,3 +1,4 @@
+/* Estiliza os canais de contato, o formulário, as respostas de envio e o rodapé. */
 /* ==================================================
    CENA 05 — CONTATO
 ================================================== */
@@ -238,7 +239,7 @@
     box-shadow 180ms ease;
 }
 
-/* Evita zoom automático no foco dos campos de texto. */
+/* Em dispositivos de toque, o tamanho da fonte reduz a chance de ampliação automática ao focar o campo. */
 @media (pointer: coarse) {
   .contact-field input,
   .contact-field textarea {
@@ -490,6 +491,7 @@
    ESTADOS DE CONFIRMAÇÃO E ALTERNATIVAS
 ================================================== */
 
+/* O formulário oculto preserva a altura do painel enquanto a resposta ocupa a mesma área. */
 .contact-form-hidden {
   visibility: hidden;
   pointer-events: none;
@@ -591,6 +593,7 @@
 
   transform-origin: left;
 
+  /* A duração da barra acompanha SUCCESS_DURATION em ContactForm. */
   animation: contact-countdown 6s linear forwards;
 }
 
@@ -773,7 +776,7 @@
   }
 }
 
-/* Proteção auxiliar contra bots */
+/* Campo oculto usado para detectar preenchimento automatizado. */
 
 .contact-honeypot {
   position: absolute;

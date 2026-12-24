@@ -1,3 +1,4 @@
+// Renderiza o céu compartilhado pelas cenas com Three.js e React Three Fiber.
 import { useEffect, useMemo, useRef } from "react";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
@@ -30,6 +31,7 @@ function Space({ light, reducedMotion }: SpaceProps) {
 
   const starCount = light ? 440 : 900;
 
+  // Distribui três camadas de pontos em espiral com profundidades determinísticas. Recalcula apenas ao mudar a densidade.
   const stars = useMemo(
     () =>
       Array.from({ length: 3 }, (_, layer) => {
@@ -53,6 +55,7 @@ function Space({ light, reducedMotion }: SpaceProps) {
     [starCount],
   );
 
+  // Preserva as coordenadas originais e entrega cópias mutáveis à geometria da GPU.
   const animatedStars = useMemo(
     () => stars.map((positions) => positions.slice()),
     [stars],
@@ -61,6 +64,7 @@ function Space({ light, reducedMotion }: SpaceProps) {
   useEffect(() => {
     const hero = document.getElementById("inicio");
 
+    // A borda inferior da apresentação indica quanto dela ainda ocupa a tela. A mudança solicita um quadro no modo sob demanda.
     function updateVisibility() {
       const bounds = hero?.getBoundingClientRect();
 
@@ -90,7 +94,7 @@ function Space({ light, reducedMotion }: SpaceProps) {
     const visibility = heroVisibility.current;
 
     if (visibility !== lastVisibility.current) {
-      // Reduz as estrelas na região central da Home.
+      // A máscara do CSS atenua o brilho central enquanto o retrato está visível.
 
       gl.domElement.style.setProperty(
         "--space-center-opacity",
@@ -104,7 +108,7 @@ function Space({ light, reducedMotion }: SpaceProps) {
 
     if (reducedMotion || light) return;
 
-    // Movimento ambiente mais lento durante a Home.
+    // A velocidade se ajusta gradualmente. Limitar o intervalo entre quadros evita saltos ao retomar a aba.
 
     const ambientSpeed = THREE.MathUtils.lerp(0.18, 0.055, visibility);
 
@@ -121,6 +125,7 @@ function Space({ light, reducedMotion }: SpaceProps) {
     group.current.rotation.z +=
       step * THREE.MathUtils.lerp(0.003, 0.0008, visibility);
 
+    // O módulo em Z recicla os pontos a cada 190 unidades. Alterar o buffer diretamente evita renderizar o React a cada quadro.
     group.current.children.forEach((child, index) => {
       const points = child as THREE.Points;
 
@@ -175,6 +180,7 @@ export default function SpaceBackground() {
 
   const reducedMotion = useMediaQuery(reducedMotionQuery);
 
+  // Telas compactas ou com ponteiro impreciso usam menos pontos, resolução fixa e renderização sob demanda.
   const light = compact || touch;
 
   return (

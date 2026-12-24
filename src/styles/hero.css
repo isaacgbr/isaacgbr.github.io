@@ -1,3 +1,4 @@
+/* Compõe a apresentação inicial com camadas independentes de luz, retrato, texto e ação. */
 /* Estrutura principal da cena */
 
 .hero {
@@ -8,7 +9,7 @@
   overflow: hidden;
 }
 
-/* Ambiente cinematográfico */
+/* A iluminação ultrapassa os limites da cena para cobrir a área durante o deslocamento pelo ponteiro. */
 
 .hero-environment {
   position: absolute;
@@ -60,7 +61,7 @@
   transform-origin: center 25%;
 }
 
-/* Dissolução natural da fotografia */
+/* A máscara dissolve a base do retrato para integrar a imagem ao fundo. */
 
 .hero-portrait img {
   width: 100%;

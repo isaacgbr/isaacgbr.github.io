@@ -1,3 +1,4 @@
+// Monta as cenas na ordem de leitura e mantém o cabeçalho, o fundo e a transição fora do conteúdo principal.
 import { lazy, Suspense, useEffect } from "react";
 
 import Header from "./components/Header";
@@ -12,6 +13,7 @@ import { createSceneTransition } from "./animations/sceneTransition";
 import "./styles/space-atmosphere.css";
 import "./styles/scene-transition.css";
 
+// O carregamento sob demanda do fundo 3D permite exibir as cenas enquanto o módulo é baixado.
 const SpaceBackground = lazy(() => import("./components/SpaceBackground"));
 
 export default function App() {

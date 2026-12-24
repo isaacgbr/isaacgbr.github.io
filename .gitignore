@@ -1,7 +1,8 @@
+# Exclui do versionamento dependências, saídas de compilação e arquivos locais de trabalho.
 # Dependências
 node_modules/
 
-# Produção e build
+# Saídas de compilação, cobertura e cache
 dist/
 dist-ssr/
 coverage/
@@ -16,7 +17,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Variáveis de ambiente
+# Configurações locais de ambiente com exceção do arquivo de exemplo
 .env
 .env.*
 !.env.example

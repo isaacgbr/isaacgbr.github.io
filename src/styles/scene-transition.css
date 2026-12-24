@@ -1,4 +1,4 @@
-/* Transição cinematográfica entre cenas */
+/* A camada de transição cobre a página durante a navegação por links. O GSAP controla sua visibilidade sem interceptar cliques. */
 
 .scene-transition {
   position: fixed;

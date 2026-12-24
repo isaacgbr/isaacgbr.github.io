@@ -1,3 +1,4 @@
+// Controla a abertura e a leitura da política de privacidade no diálogo nativo do rodapé.
 import { useRef } from "react";
 import { X } from "lucide-react";
 
@@ -9,6 +10,7 @@ export default function PrivacyPolicy() {
   const contentRef = useRef<HTMLDivElement>(null);
   const previousOverflow = useRef("");
 
+  // Cada abertura reinicia a leitura no topo e direciona o foco à região rolável.
   function openPolicy() {
     const dialog = dialogRef.current;
 
@@ -30,6 +32,7 @@ export default function PrivacyPolicy() {
     dialogRef.current?.close();
   }
 
+  // O evento de fechamento cobre também o Escape nativo e restaura a rolagem e o foco.
   function handleClose() {
     document.body.style.overflow = previousOverflow.current;
 

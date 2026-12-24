@@ -1,3 +1,4 @@
+// Exibe os detalhes do projeto selecionado e coordena o ciclo de vida do diálogo com a galeria.
 import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, Check, X } from "lucide-react";
@@ -31,7 +32,7 @@ interface ProjectShowcaseProps {
   onClose: () => void;
 }
 
-/* Identidade visual das tecnologias */
+// O nome cadastrado em projects determina o ícone. Tecnologias sem correspondência mantêm o texto.
 
 const technologyIcons: Record<string, { icon: IconType; color: string }> = {
   React: {
@@ -80,9 +81,6 @@ const technologyIcons: Record<string, { icon: IconType; color: string }> = {
   },
 };
 
-/**
- * Apresentação expandida do projeto selecionado.
- */
 
 export default function ProjectShowcase({
   project,
@@ -97,6 +95,7 @@ export default function ProjectShowcase({
 
   const compact = useMediaQuery(compactViewportQuery);
 
+  // Em telas compactas, a lista de funcionalidades depende da expansão manual.
   const showFeatures = !compact || featuresExpanded;
 
   const projectNumber = String(
@@ -105,7 +104,7 @@ export default function ProjectShowcase({
 
   const totalProjects = String(projects.length).padStart(2, "0");
 
-  /* Animação de abertura e fechamento */
+  // A abertura em tela larga parte do cartão. No layout compacto, o CSS anima a entrada do diálogo.
 
   useGSAP(
     () => {
@@ -130,6 +129,7 @@ export default function ProjectShowcase({
             onClose,
           );
 
+      // O botão e o Escape usam a mesma saída. A desmontagem restaura a rolagem e o foco no cartão.
       closeAnimationRef.current = animation?.close ?? onClose;
 
       return () => {
@@ -202,7 +202,6 @@ export default function ProjectShowcase({
           </header>
 
           <div className="showcase-layout">
-            {/* Captura real do projeto */}
 
             <div className="showcase-visual">
               <img
@@ -213,7 +212,6 @@ export default function ProjectShowcase({
               />
             </div>
 
-            {/* Informações do projeto */}
 
             <div className="showcase-information">
               <span className="showcase-project-category">
@@ -235,7 +233,6 @@ export default function ProjectShowcase({
                   <ul className="showcase-features">{project.features.map(feature => <li key={feature}><Check size={15} aria-hidden="true" /><span>{feature}</span></li>)}</ul>
                 </section>
               </div>
-              {/* Tecnologias */}
 
               {project.technologies.length > 0 && (
                 <section className="showcase-section showcase-technology-section">
@@ -265,7 +262,6 @@ export default function ProjectShowcase({
                 </section>
               )}
 
-              {/* Links externos */}
 
               <div className="showcase-actions">
                 {project.website && (

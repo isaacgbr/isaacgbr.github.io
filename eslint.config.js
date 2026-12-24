@@ -1,3 +1,4 @@
+// Aplica as regras de JavaScript, TypeScript, Hooks e atualização do React aos arquivos TS e TSX no contexto do navegador.
 import js from '@eslint/js'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -6,6 +7,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
+  // Exclui a saída do Vite das verificações do código-fonte.
   globalIgnores(['dist']),
   {
     files: ['**/*.{ts,tsx}'],

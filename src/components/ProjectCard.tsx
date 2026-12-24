@@ -1,3 +1,4 @@
+// Exibe a captura do projeto em um botão e entrega o elemento de origem à galeria quando acionado.
 import type { Project } from "../data/projects";
 
 interface ProjectCardProps {
@@ -6,15 +7,12 @@ interface ProjectCardProps {
   onSelect: (project: Project, element: HTMLButtonElement) => void;
 }
 
-/**
- * Apresenta a captura real do projeto na galeria
- * e fornece a referência para sua expansão.
- */
 export default function ProjectCard({
   project,
   position,
   onSelect,
 }: ProjectCardProps) {
+  // Apenas o cartão central entra na ordem de tabulação e anuncia a abertura de um diálogo.
   const isActive = position === 0;
 
   return (
@@ -29,7 +27,6 @@ export default function ProjectCard({
         isActive ? `Explorar ${project.name}` : `Selecionar ${project.name}`
       }
     >
-      {/* Captura real da interface do projeto */}
       <img
         src={project.image}
         alt={`Interface do projeto ${project.name}`}

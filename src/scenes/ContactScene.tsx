@@ -15,9 +15,11 @@ import { useMediaQuery } from "../hooks/useMediaQuery";
 import { createAnimatedContent } from "../animations/animatedContent";
 
 import "../styles/contact.css";
+// Agrupa os canais de contato, o formulário e o rodapé com acesso à política de privacidade.
 
 const contactCompactQuery = "(max-width: 1024px)";
 
+// Os atalhos diretos abrem mensagens iniciais independentes dos dados preenchidos no formulário.
 const gmailParams = new URLSearchParams({
   view: "cm",
   fs: "1",
@@ -71,7 +73,7 @@ export default function ContactScene() {
 
   const compact = useMediaQuery(contactCompactQuery);
 
-  /* Restaura a rolagem após fechar o formulário. */
+  // O valor nulo evita restaurar a rolagem duas vezes quando closeContact também dispara o evento de fechamento.
 
   function restoreScroll() {
     if (previousOverflow.current !== null) {
@@ -81,7 +83,7 @@ export default function ContactScene() {
     }
   }
 
-  /* Abre o formulário em dispositivos compactos. */
+  // Até 1024 px, o formulário abre em um diálogo nativo. Em telas largas, integra a própria cena.
 
   function openContact() {
     const dialog = dialogRef.current;
@@ -101,7 +103,7 @@ export default function ContactScene() {
     restoreScroll();
   }
 
-  /* Limpeza ao desmontar ou alterar o layout. */
+  // A mudança de layout pode desmontar o diálogo antes do evento de fechamento.
 
   useEffect(() => {
     return () => {
@@ -113,7 +115,7 @@ export default function ContactScene() {
     };
   }, [compact]);
 
-  /* Revelação progressiva inspirada no AnimatedContent. */
+  // A troca de layout recria a animação para incluir os controles visíveis na nova composição.
 
   useGSAP(
     () => {

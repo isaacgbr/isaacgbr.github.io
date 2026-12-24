@@ -7,6 +7,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { compactViewportQuery } from "../hooks/useMediaQuery";
 
 import "../styles/header.css";
+// Reúne as âncoras das cenas e os perfis profissionais em uma navegação com menu compacto.
 
 const navigation = [
   { label: "Início", href: "#inicio", icon: House },
@@ -23,6 +24,7 @@ export default function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    // Os ouvintes de fechamento ficam ativos apenas com o menu aberto.
     if (!menuOpen) return;
 
     const compactViewport = window.matchMedia(compactViewportQuery);
@@ -40,6 +42,7 @@ export default function Header() {
       }
     }
 
+    // Ao fechar com Escape, devolve o foco ao botão se a navegação ainda estiver em uso.
     function dismissWithEscape(event: KeyboardEvent) {
       if (event.key !== "Escape" || event.defaultPrevented) return;
 

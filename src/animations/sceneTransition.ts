@@ -1,3 +1,4 @@
+// Coordena os cliques nos links internos com a rolagem, o histórico do navegador e o ScrollTrigger.
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -27,6 +28,7 @@ export function createSceneTransition() {
     smooth = false,
   ) {
     if (compact) {
+      // No layout compacto, o foco acompanha a navegação e o CSS reserva espaço para o cabeçalho fixo.
       target.focus({ preventScroll: true });
 
       target.scrollIntoView({
@@ -85,6 +87,7 @@ export function createSceneTransition() {
 
     const reducedMotion = window.matchMedia(reducedMotionQuery).matches;
 
+    // Apenas as telas menores com movimento permitido usam rolagem suave.
     if (compact || reducedMotion) {
       navigate(target, hash, compact, mobile && !reducedMotion);
 
@@ -134,6 +137,7 @@ export function createSceneTransition() {
         0,
       )
       .call(() => {
+        // Reposiciona a página no ponto de maior opacidade da cobertura.
         navigate(target, hash, false);
       })
       .to(

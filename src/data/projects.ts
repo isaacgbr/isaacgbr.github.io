@@ -1,4 +1,4 @@
-/* Define a estrutura dos projetos apresentados no portfólio */
+// A galeria e o modal compartilham este catálogo. A ordem define a navegação e a numeração dos projetos.
 export interface Project {
   id: string;
   name: string;
@@ -12,7 +12,7 @@ export interface Project {
   repository?: string;
 }
 
-/* Centraliza as informações dos projetos */
+// Os nomes das tecnologias são usados como chaves no mapa de ícones de ProjectShowcase.
 export const projects: Project[] = [
   {
     id: "projetae",

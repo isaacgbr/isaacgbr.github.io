@@ -1,3 +1,4 @@
+// Gerencia a seleção circular da galeria e a abertura do modal de detalhes.
 import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -14,15 +15,12 @@ import {
 
 import "../styles/projects.css";
 
+// O botão de origem fornece as medidas da expansão e recebe o foco ao fechar o modal.
 interface ProjectSelection {
   project: Project;
   element: HTMLButtonElement;
 }
 
-/**
- * Organiza a galeria cinematográfica, a navegação
- * e a apresentação individual dos projetos.
- */
 export default function ProjectsScene() {
   const projectsRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -33,7 +31,7 @@ export default function ProjectsScene() {
 
   const activeProject = projects[activeIndex];
 
-  /* Inicializa as animações e o arraste */
+  // O arraste calcula o próximo índice a partir do estado mais recente, mesmo após novas renderizações.
 
   useGSAP(
     () => {
@@ -60,7 +58,7 @@ export default function ProjectsScene() {
     { scope: projectsRef },
   );
 
-  /* Navegação circular entre os projetos */
+  // O módulo permite atravessar os extremos da lista em ambos os sentidos.
 
   function navigate(direction: number) {
     if (selection) return;
@@ -70,7 +68,6 @@ export default function ProjectsScene() {
     });
   }
 
-  /* Navegação direta pelos indicadores */
 
   function navigateTo(index: number) {
     if (selection) return;
@@ -78,7 +75,7 @@ export default function ProjectsScene() {
     setActiveIndex(index);
   }
 
-  /* Calcula a posição relativa dos cards */
+  // Converte a distância circular em posição assinada para o CSS. Zero é o centro e os vizinhos ficam em −1 e 1.
 
   function getPosition(index: number) {
     const total = projects.length;
@@ -92,7 +89,7 @@ export default function ProjectsScene() {
     return position;
   }
 
-  /* Seleciona ou abre o projeto central */
+  // O primeiro clique em um cartão lateral o centraliza. Apenas o cartão ativo abre os detalhes.
 
   function handleProjectSelect(project: Project, element: HTMLButtonElement) {
     if (selection) return;
@@ -112,7 +109,7 @@ export default function ProjectsScene() {
     });
   }
 
-  /* Retorna à galeria preservando sua posição */
+  // Fechar o modal limpa a seleção sem alterar o índice central.
 
   function handleShowcaseClose() {
     setSelection(null);
@@ -127,11 +124,9 @@ export default function ProjectsScene() {
         className="projects-scene"
         aria-labelledby="projects-title"
       >
-        {/* Iluminação ambiental */}
 
         <div className="projects-environment" aria-hidden="true" />
 
-        {/* Identidade da cena */}
 
         <div className="projects-heading">
           <h2 id="projects-title">Projetos</h2>
@@ -139,7 +134,6 @@ export default function ProjectsScene() {
           <p>Conheça meu trabalho na prática.</p>
         </div>
 
-        {/* Galeria interativa */}
 
         <div ref={galleryRef} className="projects-gallery">
           <div className="projects-track">
@@ -154,7 +148,6 @@ export default function ProjectsScene() {
           </div>
         </div>
 
-        {/* Controles e identificação do projeto */}
 
         <div className="projects-controls">
           <button
@@ -187,7 +180,7 @@ export default function ProjectsScene() {
             <ArrowRight size={19} strokeWidth={1.5} />
           </button>
 
-          {/* Indicadores interativos mobile */}
+          {/* Os indicadores compactos permitem selecionar o projeto diretamente. */}
 
           <div
             className="projects-mobile-pagination"
@@ -209,7 +202,7 @@ export default function ProjectsScene() {
           </div>
         </div>
 
-        {/* Indicadores desktop */}
+        {/* Indicadores da versão ampla. */}
 
         <div className="projects-pagination" aria-hidden="true">
           {projects.map((project, index) => (
@@ -221,7 +214,6 @@ export default function ProjectsScene() {
         </div>
       </section>
 
-      {/* Apresentação imersiva do projeto selecionado */}
 
       {selection && (
         <ProjectShowcase

@@ -1,3 +1,4 @@
+// Apresenta o perfil profissional em texto e em um editor que simula a digitação de um trecho TypeScript.
 import { memo, useEffect, useRef, useState } from "react";
 
 import { useGSAP } from "@gsap/react";
@@ -17,6 +18,7 @@ import { createAnimatedContent } from "../animations/animatedContent";
 
 import "../styles/about.css";
 
+// A versão com cartão e diálogo atende telas compactas em retrato ou com até 500 px de altura.
 const spatialViewportQuery =
   "(max-width: 1024px) and (orientation: portrait), " +
   "(max-width: 1024px) and (max-height: 500px)";
@@ -54,7 +56,7 @@ type SourceLine = {
   length: number;
 };
 
-/** Prepara o destaque de sintaxe. */
+// Calcula uma vez as cores e os deslocamentos dos trechos para recortar cada linha durante a digitação.
 function prepareSource(): SourceLine[] {
   let lineStart = 0;
 
@@ -160,7 +162,7 @@ function CodeEditor({ floating = false, onClose }: CodeEditorProps) {
   const compact = useMediaQuery(compactViewportQuery);
   const reducedMotion = useMediaQuery(reducedMotionQuery);
 
-  // A digitação automática permanece exclusiva do desktop.
+  // O editor flutuante, as telas compactas e a preferência por movimento reduzido exibem o código completo.
   const showFullCode = reducedMotion || compact || floating;
 
   const complete = position >= sourceCode.length;
@@ -183,7 +185,7 @@ function CodeEditor({ floating = false, onClose }: CodeEditorProps) {
     return () => observer.disconnect();
   }, [showFullCode]);
 
-  // Reinicia a digitação desktop após sua conclusão.
+  // A digitação avança um caractere por vez e mantém o texto completo por seis segundos antes de reiniciar.
   useEffect(() => {
     if (showFullCode || !visible || paused) return;
 
@@ -283,7 +285,7 @@ function CodeEditor({ floating = false, onClose }: CodeEditorProps) {
   );
 }
 
-/** Inclinação interativa do editor desktop. */
+// A posição do mouse na área de perspectiva controla a inclinação do editor interno, sem alterar a área de medição.
 function InteractiveEditor() {
   const perspectiveRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -372,7 +374,7 @@ function InteractiveEditor() {
   );
 }
 
-/** Artefato espacial interativo para dispositivos compactos. */
+// O cartão abre o editor em um diálogo. A limpeza do efeito restaura a rolagem e devolve o foco ao botão ainda montado.
 function SpatialEditorCard() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -456,13 +458,11 @@ function SpatialEditorCard() {
   );
 }
 
-/** Cena de apresentação profissional. */
 export default function AboutScene() {
   const sceneRef = useRef<HTMLElement>(null);
 
   const spatialLayout = useMediaQuery(spatialViewportQuery);
 
-  // Revelação progressiva inspirada no AnimatedContent.
   useGSAP(
     () => {
       if (!sceneRef.current) return;

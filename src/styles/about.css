@@ -1,3 +1,4 @@
+/* Organiza o perfil, o editor de código e sua apresentação em diálogo nas telas compactas. */
 ﻿/* Estrutura principal */
 
 .about-scene {
@@ -143,7 +144,7 @@
   color: #8caeff;
 }
 
-/* Movimento tridimensional */
+/* A perspectiva fica no contêiner externo. O GSAP gira a camada interna em resposta ao mouse. */
 
 .about-perspective {
   position: relative;
@@ -337,7 +338,7 @@
   white-space: pre;
 }
 
-/* Destaque de sintaxe */
+/* As classes de cor correspondem aos tipos de trecho identificados por prepareSource. */
 
 .about-token-default {
   color: #c2cee1;
@@ -363,7 +364,7 @@
   color: #67c7c4;
 }
 
-/* Cursor de digitação desktop */
+/* Cursor de digitação em telas largas. */
 
 .about-code-cursor {
   position: absolute;
@@ -659,7 +660,7 @@
   }
 }
 
-/* Estabilidade gráfica da flutuação */
+/* As camadas animadas sinalizam ao navegador que suas transformações mudam com frequência. */
 
 .about-spatial-card,
 .about-spatial-dialog .about-editor {

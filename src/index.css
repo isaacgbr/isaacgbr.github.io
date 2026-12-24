@@ -1,4 +1,5 @@
-/* Fontes locais — subconjunto latino */
+/* Define a tipografia, a paleta e os estilos básicos compartilhados pelas cenas. */
+/* As fontes variáveis locais reúnem vários pesos por família. O texto usa a fonte de reserva durante o carregamento. */
 
 @font-face {
   font-family: 'Cormorant Garamond Variable';
@@ -43,7 +44,7 @@
   padding: 0;
 }
 
-/* Evita deslocamentos ao bloquear a rolagem */
+/* Reserva espaço para a barra de rolagem ao abrir os modais. */
 html {
   scrollbar-gutter: stable;
 }
@@ -90,5 +91,6 @@ a {
   outline: 2px solid var(--color-accent);
   outline-offset: 5px;
 }
+/* Resposta visual ao toque em dispositivos sem suporte a efeitos de passagem do ponteiro. */
 :where(a, button, [role="button"], input, textarea, select) { -webkit-tap-highlight-color: transparent; }
 @media (hover: none) { :where(a, button, [role="button"]):active { filter: brightness(1.15); } }

@@ -1,3 +1,4 @@
+/* Define a disposição dos links de navegação, da marca e dos perfis profissionais. */
 /* Estrutura principal */
 
 .header {
@@ -18,6 +19,7 @@
   padding: 28px 64px;
 }
 
+/* Em telas largas, os filhos do menu participam diretamente da grade. O layout compacto transforma o contêiner em painel. */
 .header-menu {
   display: contents;
 }

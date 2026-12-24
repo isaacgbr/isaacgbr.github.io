@@ -1,3 +1,4 @@
+// Coordena a entrada da apresentação e sua saída conforme o visitante rola a página.
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -6,10 +7,6 @@ import { createAnimatedContent } from "./animatedContent";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Controla a abertura cinematográfica e a transição
- * entre a apresentação e a seção Sobre mim.
- */
 export function createHeroAnimations(container: HTMLElement) {
   const select = gsap.utils.selector(container);
   const media = gsap.matchMedia();
@@ -28,7 +25,7 @@ export function createHeroAnimations(container: HTMLElement) {
 
       const portrait = select(".hero-portrait-motion");
 
-      // Revelação progressiva em smartphones e tablets.
+      // Até 1024 px, a entrada começa na montagem e dispensa a sequência vinculada à rolagem.
       if (compact) {
         return createAnimatedContent(
           container,
@@ -57,7 +54,6 @@ export function createHeroAnimations(container: HTMLElement) {
 
       const header = document.querySelector(".header");
 
-      // Estado inicial da abertura.
       gsap.set(portrait, {
         opacity: 0,
         filter: "brightness(0.15) saturate(0.5)",
@@ -90,7 +86,7 @@ export function createHeroAnimations(container: HTMLElement) {
         });
       }
 
-      // Abertura cinematográfica.
+      // Os tempos absolutos sobrepõem a iluminação do retrato, a abertura da máscara do título e a entrada dos controles.
       const intro = gsap.timeline({
         defaults: {
           ease: "power3.out",
@@ -173,7 +169,6 @@ export function createHeroAnimations(container: HTMLElement) {
           1.6,
         );
 
-      // O Header inclui os links profissionais.
       if (header) {
         intro.to(
           header,
@@ -186,6 +181,7 @@ export function createHeroAnimations(container: HTMLElement) {
         );
       }
 
+      // O foco ou o início da rolagem conclui a abertura para evitar disputas pelas mesmas propriedades.
       function finishIntro() {
         if (intro.progress() < 1) {
           intro.progress(1);
@@ -195,7 +191,7 @@ export function createHeroAnimations(container: HTMLElement) {
       container.addEventListener("focusin", finishIntro);
       header?.addEventListener("focusin", finishIntro);
 
-      // Saída cinematográfica vinculada à rolagem.
+      // O ScrollTrigger vincula o progresso da saída à rolagem e suaviza a resposta com scrub.
       const exit = gsap.timeline({
         defaults: {
           ease: "none",
@@ -242,7 +238,7 @@ export function createHeroAnimations(container: HTMLElement) {
           0,
         );
 
-      // Movimento ambiental discreto após a abertura.
+      // As funções quickTo reutilizam as animações da luz a cada movimento do ponteiro.
       const lightX = gsap.quickTo(environment, "x", {
         duration: 2,
         ease: "power3.out",
@@ -280,7 +276,6 @@ export function createHeroAnimations(container: HTMLElement) {
         container.addEventListener("pointerleave", handlePointerLeave);
       }
 
-      // Limpeza dos eventos ao desmontar a cena.
       return () => {
         container.removeEventListener("focusin", finishIntro);
 

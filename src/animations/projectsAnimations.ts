@@ -1,3 +1,4 @@
+// Configura a entrada da galeria e traduz o arraste horizontal em mudanças de projeto.
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
 
@@ -6,9 +7,6 @@ import { createAnimatedContent } from "./animatedContent";
 
 gsap.registerPlugin(Draggable);
 
-/**
- * Revelação progressiva da cena de projetos.
- */
 export function createProjectsAnimations(container: HTMLElement) {
   return createAnimatedContent(
     container,
@@ -38,6 +36,7 @@ export function createProjectsDrag(
 
   let suppressClick = false;
 
+  // Bloqueia o clique após o arraste, preservando a ativação pelo teclado, que chega com event.detail igual a zero.
   function handleClick(event: MouseEvent) {
     if (!suppressClick || event.detail === 0) return;
 
@@ -47,6 +46,7 @@ export function createProjectsDrag(
 
   gallery.addEventListener("click", handleClick, true);
 
+  // O GSAP desloca a trilha inteira enquanto o CSS posiciona cada cartão em relação ao centro.
   const [draggable] = Draggable.create(track, {
     type: "x",
     trigger: gallery,
@@ -83,6 +83,7 @@ export function createProjectsDrag(
 
       gallery.classList.remove("is-dragging");
 
+      // Só muda a seleção ao cruzar o limite de 65 px. A trilha sempre retorna à origem.
       if (Math.abs(distance) >= 65) {
         onNavigate(distance < 0 ? 1 : -1);
       }
