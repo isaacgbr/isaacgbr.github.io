@@ -49,6 +49,36 @@ html {
   scrollbar-gutter: stable;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  html::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: #080f1b;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: #526b94;
+    border-radius: 999px;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: #738db7;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #526b94 #080f1b;
+    }
+
+    body {
+      scrollbar-color: auto;
+    }
+  }
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
