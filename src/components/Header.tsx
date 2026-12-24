@@ -84,7 +84,13 @@ export default function Header() {
           aria-label="Isaac Gabriel - Início"
           onClick={() => setMenuOpen(false)}
         >
-          <img src="/images/brand/logo.png" alt="" draggable={false} />
+          <img
+            src="/images/brand/logo.webp"
+            alt=""
+            width={192}
+            height={192}
+            draggable={false}
+          />
         </a>
 
         <button

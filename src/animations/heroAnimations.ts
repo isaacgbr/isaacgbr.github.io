@@ -25,15 +25,15 @@ export function createHeroAnimations(container: HTMLElement) {
 
       const portrait = select(".hero-portrait-motion");
 
-      // Até 1024 px, a entrada começa na montagem e dispensa a sequência vinculada à rolagem.
+      // Mantém o retrato visível desde a montagem e anima os demais elementos.
       if (compact) {
         return createAnimatedContent(
           container,
-          ".hero-portrait-motion, .hero-title, .hero-role, .hero-action",
+          ".hero-title, .hero-role, .hero-action",
           {
-            distance: 16,
-            duration: 0.9,
-            stagger: 0.14,
+            distance: 12,
+            duration: 0.6,
+            stagger: 0.1,
             blur: 0,
             trigger: "mount",
           },

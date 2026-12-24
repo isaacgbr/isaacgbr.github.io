@@ -36,11 +36,25 @@ export default function HeroScene() {
       {/* A camada externa acompanha a rolagem e a interna recebe a iluminação de abertura. */}
       <div className="hero-portrait">
         <div className="hero-portrait-motion">
-          <img
-            src={`${import.meta.env.BASE_URL}images/profile/hero-portrait.png`}
-            alt="Retrato de Isaac Gabriel"
-            fetchPriority="high"
-          />
+          {/* Carrega a versão otimizada do retrato conforme a largura da tela. */}
+          <picture>
+            <source
+              media="(max-width: 640px)"
+              srcSet={`${import.meta.env.BASE_URL}images/profile/hero-portrait-mobile.webp`}
+              type="image/webp"
+              width={640}
+              height={633}
+            />
+
+            <img
+              src={`${import.meta.env.BASE_URL}images/profile/hero-portrait.webp`}
+              alt="Retrato de Isaac Gabriel"
+              width={1000}
+              height={989}
+              fetchPriority="high"
+              loading="eager"
+            />
+          </picture>
         </div>
       </div>
 

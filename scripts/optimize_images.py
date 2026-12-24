@@ -1,4 +1,6 @@
-# Otimiza imagens selecionadas de public com Pillow e preserva a primeira cópia em uma pasta externa ao projeto.
+# Otimiza os recursos visuais do portfólio com Pillow.
+# Preserva os arquivos originais em uma pasta externa ao projeto.
+
 from pathlib import Path
 from shutil import copy2
 from PIL import Image, ImageOps
@@ -7,85 +9,117 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 BACKUP = ROOT.parent / "backup-imagens-portfolio"
 
-# Cada item define o caminho, os limites de largura e altura e a qualidade usada apenas para WebP.
+# Origem, destino, dimensões máximas e qualidade WebP.
 images = [
-    ("favicon.png", (48, 48), 95),
-    ("images/brand/logo.png", (256, 256), 95),
-    ("images/brand/og-image.png", (1200, 630), 90),
-    ("images/profile/hero-portrait.png", (1000, 1400), 95),
-    ("images/projects/projetae.webp", (1280, 720), 85),
-    ("images/projects/studio-voce-bonita.webp", (1280, 720), 85),
-    ("images/projects/edivaldo-bebidas.webp", (1280, 720), 85),
+    ("favicon.png", "favicon.png", (48, 48), 95),
+    (
+        "images/brand/logo.png",
+        "images/brand/logo.webp",
+        (192, 192),
+        95,
+    ),
+    (
+        "images/brand/og-image.png",
+        "images/brand/og-image.png",
+        (1200, 630),
+        90,
+    ),
+    (
+        "images/profile/hero-portrait.png",
+        "images/profile/hero-portrait.webp",
+        (1000, 1000),
+        90,
+    ),
+    (
+        "images/profile/hero-portrait.png",
+        "images/profile/hero-portrait-mobile.webp",
+        (640, 640),
+        90,
+    ),
+    (
+        "images/projects/projetae.webp",
+        "images/projects/projetae.webp",
+        (1280, 720),
+        85,
+    ),
+    (
+        "images/projects/studio-voce-bonita.webp",
+        "images/projects/studio-voce-bonita.webp",
+        (1280, 720),
+        85,
+    ),
+    (
+        "images/projects/edivaldo-bebidas.webp",
+        "images/projects/edivaldo-bebidas.webp",
+        (1280, 720),
+        85,
+    ),
 ]
-
-total_before = 0
-total_after = 0
 
 print("\nOTIMIZACAO DE IMAGENS\n")
 
-for relative_path, dimensions, quality in images:
-    source = PUBLIC / relative_path
+for source_path, output_path, dimensions, quality in images:
+    source = PUBLIC / source_path
+    output = PUBLIC / output_path
+    backup = BACKUP / source_path
 
-    if not source.exists():
-        print(f"Ignorado: {source.name}")
-        continue
-
-    backup = BACKUP / relative_path
-    backup.parent.mkdir(parents=True, exist_ok=True)
-
+    # Preserva a primeira copia disponivel da imagem original.
     if not backup.exists():
+        if not source.exists():
+            print(f"Origem indisponivel: {source_path}")
+            continue
+
+        backup.parent.mkdir(parents=True, exist_ok=True)
         copy2(source, backup)
 
-    before = source.stat().st_size
+    output.parent.mkdir(parents=True, exist_ok=True)
 
-    temporary = source.with_name(
-        f"{source.stem}.tmp{source.suffix}"
+    before = output.stat().st_size if output.exists() else None
+
+    temporary = output.with_name(
+        f"{output.stem}.tmp{output.suffix}"
     )
 
-    # Parte da cópia inicial para evitar perdas sucessivas. Corrige a orientação e reduz sem ampliar nem deformar.
-    with Image.open(backup) as original:
-        image = ImageOps.exif_transpose(original)
-        image.thumbnail(dimensions, Image.Resampling.LANCZOS)
+    try:
+        # Redimensiona sem ampliar ou deformar a imagem.
+        with Image.open(backup) as original:
+            image = ImageOps.exif_transpose(original)
+            image.thumbnail(dimensions, Image.Resampling.LANCZOS)
 
-        if source.suffix.lower() == ".webp":
-            image.save(
-                temporary,
-                format="WEBP",
-                quality=quality,
-                method=6
-            )
-        else:
-            image.save(
-                temporary,
-                format="PNG",
-                optimize=True
-            )
+            if output.suffix.lower() == ".webp":
+                image = image.convert("RGBA")
 
-    # Substitui a versão atual somente se o arquivo temporário ocupar menos espaço.
-    if temporary.stat().st_size < before:
-        temporary.replace(source)
-    else:
-        temporary.unlink()
+                image.save(
+                    temporary,
+                    format="WEBP",
+                    quality=quality,
+                    method=6,
+                    alpha_quality=100,
+                )
+            else:
+                image.save(
+                    temporary,
+                    format="PNG",
+                    optimize=True,
+                )
 
-    after = source.stat().st_size
-    reduction = (1 - after / before) * 100
+        # Evita substituir uma versao existente por outra maior.
+        if before is None or temporary.stat().st_size < before:
+            temporary.replace(output)
 
-    total_before += before
-    total_after += after
+        after = output.stat().st_size
 
-    print(f"{source.name}")
-    print(f"  Antes:   {before / 1024:.2f} KB")
-    print(f"  Depois:  {after / 1024:.2f} KB")
-    print(f"  Reducao: {reduction:.1f}%\n")
+        print(f"{output.name}")
+        print(f"  Tamanho: {after / 1024:.2f} KB")
 
-print("-" * 40)
-print(f"Total antes:  {total_before / 1024:.2f} KB")
-print(f"Total depois: {total_after / 1024:.2f} KB")
+        if before:
+            reduction = (1 - after / before) * 100
+            print(f"  Reducao adicional: {reduction:.1f}%")
 
-if total_before:
-    print(
-        f"Reducao total: "
-        f"{(1 - total_after / total_before) * 100:.1f}%"
-    )
+        print()
 
-print(f"\nBackup: {BACKUP}")
+    finally:
+        if temporary.exists():
+            temporary.unlink()
+
+print(f"Backup: {BACKUP}")
