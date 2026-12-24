@@ -80,6 +80,8 @@ export default function ProjectsScene() {
   function getPosition(index: number) {
     const total = projects.length;
 
+    if (total === 2) return index - activeIndex;
+
     let position = (index - activeIndex + total) % total;
 
     if (position > total / 2) {
@@ -135,7 +137,10 @@ export default function ProjectsScene() {
         </div>
 
 
-        <div ref={galleryRef} className="projects-gallery">
+        <div
+          ref={galleryRef}
+          className={projects.length === 2 ? "projects-gallery projects-gallery--pair" : "projects-gallery"}
+        >
           <div className="projects-track">
             {projects.map((project, index) => (
               <ProjectCard

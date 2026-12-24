@@ -159,6 +159,25 @@
     scale(0.7);
 }
 
+/* Com dois projetos, cada captura mantém seu lado ao trocar o destaque. */
+@media (width > 1024px) {
+  .projects-gallery--pair .project-card {
+    --pair-offset: -45%;
+  }
+
+  .projects-gallery--pair .project-card:last-child {
+    --pair-offset: 45%;
+  }
+
+  .projects-gallery--pair .project-card[data-position='0'] {
+    transform: translate(-50%, -50%) translateX(var(--pair-offset));
+  }
+
+  .projects-gallery--pair .project-card:not([data-position='0']) {
+    transform: translate(-50%, -50%) translateX(var(--pair-offset)) scale(0.82);
+  }
+}
+
 /* Projetos fora do campo principal */
 .project-card:not([data-position='0']):not(
   [data-position='-1']

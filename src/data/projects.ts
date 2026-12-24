@@ -15,29 +15,6 @@ export interface Project {
 // Os nomes das tecnologias são usados como chaves no mapa de ícones de ProjectShowcase.
 export const projects: Project[] = [
   {
-    id: "projetae",
-    name: "Projetaê",
-    category: "Ferramenta de Briefing",
-    type: "personal",
-    image: "/images/projects/projetae.webp",
-
-    description:
-      "Aplicação web para receber solicitações de projetos digitais por meio de um briefing interativo, organizando as respostas em uma ficha de projeto.",
-
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
-
-    features: [
-      "Briefing interativo em etapas",
-      "Revisão e organização da ficha de projeto",
-      "Seleção de referências visuais",
-    ],
-
-    website: "https://projetae.pages.dev/",
-
-    repository: "https://github.com/isaacgbr/projetae",
-  },
-
-  {
     id: "studio-voce-bonita",
     name: "Studio Você Bonita",
     category: "Landing Page — Beleza e Estética",
