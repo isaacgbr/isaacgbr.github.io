@@ -37,12 +37,6 @@ images = [
         90,
     ),
     (
-        "images/projects/projetae.webp",
-        "images/projects/projetae.webp",
-        (1280, 720),
-        85,
-    ),
-    (
         "images/projects/studio-voce-bonita.webp",
         "images/projects/studio-voce-bonita.webp",
         (1280, 720),
