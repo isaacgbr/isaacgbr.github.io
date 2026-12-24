@@ -1,32 +1,79 @@
 ﻿<!doctype html>
 <html lang="pt-BR">
   <head>
-    <!-- Define os metadados do portfólio e o ponto de montagem da aplicação React. -->
+    <!-- Configurações básicas do documento. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050B18" />
 
-    <!-- Título e descrição disponíveis antes da execução do JavaScript. -->
+    <!-- Identificação profissional e otimização para mecanismos de busca. -->
     <title>Isaac Gabriel | Desenvolvedor Web</title>
     <meta
       name="description"
-      content="Portfólio profissional de Isaac Gabriel. Desenvolvimento web, projetos e contato profissional."
+      content="Portfólio de Isaac Gabriel, desenvolvedor web freelancer em Teresina, PI. Conheça meus projetos, tecnologias e soluções em sites e aplicações web."
+    />
+    <meta name="author" content="Isaac Gabriel" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://isaacgbr.github.io/" />
+
+    <!-- Identidade visual do navegador. -->
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+
+    <!-- Antecipa o carregamento do retrato conforme a largura da tela. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/profile/hero-portrait-mobile.webp"
+      type="image/webp"
+      media="(max-width: 640px)"
+      fetchpriority="high"
     />
 
-    <meta name="theme-color" content="#050B18" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-<!-- Prévia de compartilhamento em redes sociais. -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Isaac Gabriel | Desenvolvedor Web" />
-<meta property="og:description" content="Desenvolvimento web, projetos e contato profissional de Isaac Gabriel." />
-<meta property="og:image" content="/images/brand/og-image.png" />
-<meta property="og:image:alt" content="Isaac Gabriel ? Desenvolvedor Web" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Isaac Gabriel | Desenvolvedor Web" />
-<meta name="twitter:description" content="Desenvolvimento web, projetos e contato profissional de Isaac Gabriel." />
-<meta name="twitter:image" content="/images/brand/og-image.png" />
-</head>
+    <link
+      rel="preload"
+      as="image"
+      href="/images/profile/hero-portrait.webp"
+      type="image/webp"
+      media="(width > 640px)"
+      fetchpriority="high"
+    />
+
+    <!-- Prévia de compartilhamento em redes sociais. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Isaac Gabriel" />
+    <meta property="og:url" content="https://isaacgbr.github.io/" />
+    <meta property="og:title" content="Isaac Gabriel | Desenvolvedor Web" />
+    <meta
+      property="og:description"
+      content="Conheça meus projetos, tecnologias e soluções em desenvolvimento web."
+    />
+    <meta
+      property="og:image"
+      content="https://isaacgbr.github.io/images/brand/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Isaac Gabriel — Desenvolvedor Web" />
+
+    <!-- Prévia de compartilhamento no X (Twitter). -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Isaac Gabriel | Desenvolvedor Web" />
+    <meta
+      name="twitter:description"
+      content="Conheça meus projetos, tecnologias e soluções em desenvolvimento web."
+    />
+    <meta
+      name="twitter:image"
+      content="https://isaacgbr.github.io/images/brand/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Isaac Gabriel — Desenvolvedor Web"
+    />
+  </head>
 
   <body>
+    <!-- Ponto de montagem da aplicação React. -->
     <div id="root"></div>
 
     <script type="module" src="/src/main.tsx"></script>
