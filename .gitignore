@@ -55,3 +55,9 @@ temp/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Python — scripts auxiliares
+__pycache__/
+*.py[cod]
+.venv/
+venv/
